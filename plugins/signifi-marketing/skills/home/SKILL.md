@@ -16,14 +16,14 @@ This runs in the main session, so you can ask the user questions and start agent
 |---|---|
 | Empty, vague, or "help" | Show the menu below, then ask one question with AskUserQuestion |
 | Status, "what's going on", "what needs me" | Invoke the `signifi-marketing:status` skill |
-| A deck or collateral: new, change, review, or a brief | Invoke the `signifi-marketing:write-collateral` skill with the request |
+| A deck or collateral: new, change, review, or a brief. Includes an email that is a reusable piece (a campaign email, a sequence, a template reps will send) | Invoke the `signifi-marketing:write-collateral` skill with the request |
 | Positioning, a messaging guide, a sales process | Invoke the `signifi-marketing:messaging-guide` skill |
 | A fact, approval, source, brand change, or new product line | Invoke the `signifi-marketing:update-knowledge` skill |
 | Config or the work folder | Invoke the `signifi-marketing:setup` skill |
 | Register a finished piece | Read `${CLAUDE_PLUGIN_ROOT}/procedures/register.md` and follow it |
-| A quick rewrite of a message or email | Invoke the `signifi-marketing:write-copy` skill |
+| One message the user is sending themselves (a reply, follow-up, cold email, Slack note), drafted or rewritten now with no review | Invoke the `signifi-marketing:write-copy` skill |
 
-Pass the user's words through unchanged. If a request fits two rows, ask which one with AskUserQuestion.
+Pass the user's words through unchanged. For an email, ask: will it be reused or sent by others? If yes, it's collateral; if it's one person sending one message, it's copy. If a request fits two rows, ask which one with AskUserQuestion.
 
 ## Menu
 
