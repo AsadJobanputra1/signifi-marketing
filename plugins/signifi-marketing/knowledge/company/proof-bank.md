@@ -32,6 +32,7 @@ Use only in Refrigerated BOPIS Locker material; never cross-line. Full rules: `p
 |---|---|---|---|
 | Driver wait fell from 30+ minutes to under 6 (about 80% less) | "A Canadian grocer" only. Signifi's measured figure | Signifi account team, 14 Dec 2026 (guide P1) | Confirmed (Harry, Dec 2026) |
 | Driver wait cut by "nearly half"; most orders ready on arrival | "A Canadian grocer" only. The grocer's own average across its first pilot stores, not Signifi's measurement. Use P1 or this per piece; if both, say what each measures | The grocer's published pilot, May 2026 (guide P2) | Confirmed (Harry, Dec 2026) |
+| Staff found loading the lockers much easier than staging orders in carts (qualitative) | "A Canadian grocer" only. Anecdote from the account team, no number; never quantify it | Asad, 15 Dec 2026 (guide P10) | Anecdote |
 
 ## Product
 

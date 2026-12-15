@@ -159,6 +159,7 @@ Value = (Dream outcome × Perceived likelihood) ÷ (Time delay × Effort & sacri
 | P7 | SOC 2 compliant | Company proof bank | Don't say "Type II" until confirmed | Confirmed |
 | P8 | SignifiVISION™ for this locker: live temperature, humidity, locker, door and order status; time-stamped load and pickup per order; door-fault alerts; cross-store reports; trends and forecasts from transactions; encryption; data residency; enterprise integration and APIs | Asad, 15 Dec 2026 | No cameras. Don't claim temperature alerts | Confirmed |
 | P9 | Service scope: site review, white-glove delivery, installation, integration, staff training, service and remote support, all in-house with no third parties; the program is co-designed and co-planned with the grocer's store operations team | Asad, 15 Dec 2026 | No install, training or go-live times | Confirmed |
+| P10 | Staff found loading the lockers much easier than staging orders in carts | Asad, 15 Dec 2026 | "A Canadian grocer" only; qualitative, never quantify | Anecdote |
 
 ## Guidelines
 - **Customer:** "a Canadian grocer" only. Never Loblaws, Loblaw, PC Express, their logo or URL without express written consent.
