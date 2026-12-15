@@ -4,6 +4,13 @@ The only numbers and claims any document may use. Each one carries its caveat. H
 
 Status: **Confirmed** (safe to publish with caveat) · **Internal** (sales conversations only) · **Open** (do not publish yet).
 
+## Company
+
+| Claim | Caveat | Source | Status |
+|---|---|---|---|
+| Canadian HQ; 20+ years; Signifi designs, builds, installs and services its own systems in-house | — | Asad, 15 Dec 2026 (Refrigerated BOPIS Locker guide P5) | Confirmed |
+| Signifi patents: US 10,968,681 (smart locker system); US 11,875,628 (automatic asset management system); CA 3,186,806 (automatic bulk material dispensing system), all granted to Signifi Solutions Inc. | Say "Signifi patents in smart lockers, asset management and automated dispensing", with numbers where space allows. Never "patent pending". Never say or imply the cooling or the double-sided design is patented | Google Patents; Asad, 15 Dec 2026 (guide P6) | Confirmed |
+
 ## Customer results (Lowe's; public label "a major North American home-improvement retailer")
 
 | Claim | Caveat that must travel with it | Source | Status |
@@ -16,6 +23,15 @@ Status: **Confirmed** (safe to publish with caveat) · **Internal** (sales conve
 | 3–6 manager hours a week saved | One store manager's report, not an average | Same | Confirmed, label as one manager |
 | 200+ stores live; rollout planned to 1,700 | Device and return stats come from the Nov 2026 report | User, 8 Dec 2026 | Confirmed |
 
+## Customer results: Refrigerated BOPIS Locker (public label "a Canadian grocer")
+
+Use only in Refrigerated BOPIS Locker material; never cross-line. Full rules: `product-lines/refrigerated-bopis-locker/messaging-guide.md`.
+
+| Claim | Caveat that must travel with it | Source | Status |
+|---|---|---|---|
+| Driver wait fell from 30+ minutes to under 6 (about 80% less) | "A Canadian grocer" only. Signifi's measured figure | Signifi account team, 14 Dec 2026 (guide P1) | Confirmed (Harry, Dec 2026) |
+| Driver wait cut by "nearly half"; most orders ready on arrival | "A Canadian grocer" only. The grocer's own average across its first pilot stores, not Signifi's measurement. Use P1 or this per piece; if both, say what each measures | The grocer's published pilot, May 2026 (guide P2) | Confirmed (Harry, Dec 2026) |
+
 ## Product
 
 | Claim | Caveat | Status |
@@ -24,6 +40,7 @@ Status: **Confirmed** (safe to publish with caveat) · **Internal** (sales conve
 | Works with Zebra docking cradles or direct charging (USB-C, AC); any device make | — | Confirmed |
 | Zebra partner | Use the official partner badge from Zebra's partner portal only; text badge until then | Confirmed; logo file and tier open |
 | SignifiVISION; AI-powered Vision Insight, live and demo-ready | Keep AI claims specific and demonstrable | Confirmed |
+| SignifiVISION™ for the Refrigerated BOPIS Locker: live temperature, humidity, locker, door and order status; time-stamped load and pickup per order; door-fault alerts; cross-store reports; trends and forecasts from transactions; encryption; data residency; enterprise integration and APIs | No cameras; an order record, never staff tracking. Don't claim temperature alerts. Asad, 15 Dec 2026 (guide P8) | Confirmed |
 | Slot sensors and a latch log of every door opening; every checkout tied to a person | — | Confirmed |
 | SOC 2 compliant | Type to confirm (see conflict 2) | Confirmed |
 | FedRAMP 20x Class C (Moderate level) in progress | Never say certified or compliant until granted; target date to confirm | Open |

@@ -21,13 +21,12 @@ BANNED = {
     r"\bSignifi Vision\b(?!\s*Insight)": "write SignifiVISION™",
     r"\bSignifi VISION\b": "write SignifiVISION™",
     r"where (a|the|each) device is located": "say who has a device and when it was last returned",
-    r"\bsmart lockers?\b": "the category is intelligent enterprise device management, not smart lockers",
     r"!": "no exclamation marks",
 }
 RISKY = {
     r"FedRAMP[^.\n]{0,40}\b(certified|compliant|authori[sz]ed)\b|\b(certified|compliant|authori[sz]ed)\b[^.\n]{0,40}FedRAMP": "FedRAMP is in progress/expected, never certified or compliant",
     r"\b(Arc|ChargeItSpot)\b": "name Arc only in internal and sales-only material, never public",
-    r"\b(Lowe'?s|Southwest|Amazon|Penguin Random House|NBCUniversal|Best Buy)\b": "customer name: public material uses the label in customers-and-competition.md",
+    r"\b(Lowe'?s|Southwest|Amazon|Penguin Random House|NBCUniversal|Best Buy|Loblaw'?s?|PC Express)\b": "customer name: public material uses the label in customers-and-competition.md",
     r"\b170\s+(stores|lockers)\b": "stale figure: 200+ stores live",
     r"\b100\s+devices\b|\b6\s?sq\.?\s?ft\b": "stale footprint figure: see proof-bank conflict 1",
     r"\b(annual|per year|a year|yearly)\b[^.\n]{0,40}\b0\.(75|63)\s?%|\b0\.(75|63)\s?%[^.\n]{0,40}\b(annual|per year|a year|yearly)\b": "0.75% loss is cumulative since enrollment, never annual",

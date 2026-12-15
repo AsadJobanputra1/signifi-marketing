@@ -13,6 +13,7 @@ Names are for internal documents only. Public material uses the label until the 
 | Canadian Tire | BOPIS lockers, 1,800+ towers; named case study exists with a named quote | Canadian Tire | Yes (existing case study) |
 | Micron | Vending and lockers on lab and fab floors | Micron | Yes (approved, `company/product.md`) |
 | NBCUniversal | — | — | Open |
+| Loblaw (Loblaws, PC Express) | Refrigerated BOPIS lockers for online grocery orders; source of guide P1 and P2 | A Canadian grocer | No: never the name, logo or URL without express written consent (call, 14 Dec 2026) |
 
 ## Competition: Arc (ChargeItSpot)
 

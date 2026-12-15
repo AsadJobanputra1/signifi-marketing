@@ -1,6 +1,6 @@
 # Messaging
 
-Short version of the positioning guide. Full guide: `knowledge/product-lines/hd-locker/messaging-guide.md`. Brand voice rules: `brand/README.md` section 2.
+Short version of each product line's messaging guide. Everything above "Refrigerated BOPIS Locker" is the High-Density Locker (full guide: `knowledge/product-lines/hd-locker/messaging-guide.md`). Never mix one line's pillars or proof into another. Brand voice rules: `brand/README.md` section 2.
 
 ## Core
 
@@ -47,3 +47,22 @@ Never use retail loss numbers in the warehouse or airline story.
 | Signifi, Signifi Solutions Inc., SignifiVISION™ | "Signify" | Brand name |
 
 Voice: short declarative pairs and threes, sentence case, number big and unit small, no exclamation marks or emoji.
+
+## Refrigerated BOPIS Locker
+
+Full guide: `knowledge/product-lines/refrigerated-bopis-locker/messaging-guide.md` (approved 2026-12-15). Its rules override the HD Locker lines above for this product.
+
+- **Headline / tagline:** Load from the back. Collect from the front. / Two sides. Three temperatures. One intelligent solution.
+- **Category:** refrigerated pickup lockers for online grocery orders.
+- **Proof line:** From 30 minutes to under 6 (guide P1; "a Canadian grocer" only).
+- **The ask:** "Let us walk you through your pickup flow." No free pilots.
+
+| # | Pillar | Lead line |
+|---|---|---|
+| 01 | Faster pickups, higher re-order rates | "From 30 minutes to under 6." |
+| 02 | Fewer errors, fewer returns | "Load from the back. Collect from the front." |
+| 03 | Labor saved, revenue won | "Lower cost per order. More orders kept." |
+| 04 | Engineered for food safety | "Pantry, chilled and frozen: one order, held at temperature." |
+| 05 | Intelligent operations, enterprise-grade security | "Every locker, every store, in view." |
+
+Never: the customer's name; "integrated with" a delivery app (say "works with"); "no doors" or "refrigerated room"; "ice-free"; "patent pending" or patented cooling; any ROI dollar figure, payback or price; HD Locker proof.

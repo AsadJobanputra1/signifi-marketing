@@ -3,10 +3,10 @@ SRC-001,Signifi High-Density Locker Messaging Guide,messaging-guide,hd-locker,kn
 SRC-002,Signifi Device Management – Sales Process & ICP Assumptions,sales-process,all,knowledge/sales-process/sales-process-icp.md,2026-12-14,2026-12-14,Asad,Every line is an assumption until confirmed
 SRC-003,Signifi Design System,design-system,all,brand/,2026-12-14-merged,2026-12-14,Asad,Brand Guidelines v1.0 (Oct 2026) as tokens | guides | components | logos | photos
 SRC-004,Signifi HD Locker — Airline Deck,reference-work,hd-locker,knowledge/product-lines/hd-locker/reference-work/airline-deck/,2026-12-14,2026-12-14,Asad,Claude Slides project files + OUTLINE.md; PPTX in knowledge/sources/pdf/
-SRC-005,Proof bank,proof-bank,all,knowledge/company/proof-bank.md,2026-12-14,2026-12-14,Asad,The only numbers any document may use; open conflicts at the bottom
-SRC-006,Messaging summary,messaging,all,knowledge/company/messaging.md,2026-12-14,2026-12-14,Asad,Short version of the guide: core lines and five pillars
+SRC-005,Proof bank,proof-bank,all,knowledge/company/proof-bank.md,2026-12-15,2026-12-15,Asad,The only numbers any document may use; open conflicts at the bottom
+SRC-006,Messaging summary,messaging,all,knowledge/company/messaging.md,2026-12-15,2026-12-15,Asad,Short version of each line's guide: HD Locker and Refrigerated BOPIS Locker
 SRC-007,Audiences and buying committee,audiences,all,knowledge/company/audiences.md,2026-12-14,2026-12-14,Asad,Segments A–F and committee roles mapped to personas
-SRC-008,Customers and competition,customers,all,knowledge/company/customers-and-competition.md,2026-12-14,2026-12-14,Asad,Internal name → public label; Arc summary
+SRC-008,Customers and competition,customers,all,knowledge/company/customers-and-competition.md,2026-12-15,2026-12-15,Asad,Internal name → public label; Arc summary
 SRC-009,Product and brand commitments,product,all,knowledge/company/product.md,2026-11-03,2026-12-14,Asad,Older than the proof bank; the proof bank wins where they differ
 SRC-010,Writing principles,writing,all,knowledge/company/writing-principles.md,2026-12-14,2026-12-14,Asad,Feature → which means → benefit → impact ladder
 SRC-011,Lessons learned,lessons,all,knowledge/company/lessons-learned.md,2026-12-14,2026-12-14,Asad,Standing preferences from the Airline deck
@@ -19,3 +19,6 @@ SRC-018,Pilot results report,pdf,hd-locker,knowledge/sources/pdf/Smartphone Lock
 SRC-023,HD Locker TCO and ROI,pdf,hd-locker,knowledge/sources/pdf/Signifi HD Locker — TCO and ROI.pdf,2026-12-08,2026-12-14,Asad,
 SRC-024,TCO one-pager,pdf,hd-locker,knowledge/sources/pdf/Signifi TCO One-Pager.pdf,2026-12-08,2026-12-14,Asad,
 SRC-025,Canadian Tire BOPIS case study,pdf,bopis,knowledge/sources/pdf/CTCxSignifi_BOPIS_Lockers_Case Study.pdf,,2026-12-14,Asad,Named customer; approved for use
+SRC-026,Signifi Refrigerated BOPIS Locker Messaging Guide,messaging-guide,refrigerated-bopis-locker,knowledge/product-lines/refrigerated-bopis-locker/messaging-guide.md,2026-12-15,2026-12-15,Asad,Approved 2026-12-15 (draft v5.1); appendix with ROI formulas beside it
+SRC-027,Refrigerated Locker call transcript (14 Dec 2026),transcript,refrigerated-bopis-locker,knowledge/sources/refrigerated-locker-call-2026-12-14.md,2026-12-14,2026-12-15,Asad,Internal only: names the customer; raw speech-to-text
+SRC-028,Grocery BOPIS deck (text and notes),deck,refrigerated-bopis-locker,knowledge/sources/grocery-bopis-deck.md,2026-12,2026-12-15,Asad,Extracted from Signifi _ Grocery BOPIS.pptx (PPTX not copied); internal

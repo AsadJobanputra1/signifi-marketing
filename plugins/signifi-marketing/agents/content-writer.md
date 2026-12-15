@@ -14,7 +14,7 @@ Input: a document folder `<doc>/` (absolute path, in the user's work folder). Th
 1. `<doc>/brief.md`, and `<doc>/outline.md` if it exists.
 2. From `${CLAUDE_PLUGIN_ROOT}/knowledge/`:
    - `company/writing-principles.md`, `company/messaging.md`, `company/proof-bank.md`, `company/customers-and-competition.md` and `company/audiences.md`.
-   - The product line's `product-lines/<line>/messaging-guide.md`. Read its one-minute summary, headline bank, the problem in depth, why now, positioning (problem, benefit, advantage), the pillars, objections, the one ask, "By audience", the story and proof banks, and Guidelines (older guides: the scenario for the segment, "Message by audience", the ROI drivers and "Words to use and words to avoid"). The guide holds only usable content; there are no placeholders to copy from it.
+   - The product line's `product-lines/<line>/messaging-guide.md`. Read its one-minute summary, headline bank, the problem in depth, why now, positioning (problem, benefit, advantage), the pillars, objections, the one ask, "Communication Pillars by Role", the story and proof banks, and Guidelines (older guides: the scenario for the segment, "Message by audience", the ROI drivers and "Words to use and words to avoid"). The guide holds only usable content; there are no placeholders to copy from it.
    - `sales-process/sales-process-icp.md`: the stage, the buying-committee row for the audience, and "Numbers to confirm".
 3. `${CLAUDE_PLUGIN_ROOT}/brand/README.md` section 2 (voice and copy).
 4. If revising: the latest `<doc>/reviews/summary-r<N>.md` and its review files, and the notes and change requests in `<doc>/status.md`. For a change request, edit only the section ids it lists.

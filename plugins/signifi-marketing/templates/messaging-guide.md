@@ -49,7 +49,7 @@ For <who> who <pain>, <product> is <category> that <key benefit>. Unlike <altern
 - **Benefit:** <what the customer can now do or avoid>
 - **Advantage:** <why Signifi over the alternatives (a staffed counter, conventional products), with proof>
 
-## Before → after (max 5 rows)
+## Before → after 
 | | Before | After |
 | --- | --- | --- |
 
@@ -83,7 +83,7 @@ Value = (Dream outcome × Perceived likelihood) ÷ (Time delay × Effort & sacri
 - **We ask for beforehand:** <what the buyer brings>
 - **They leave with:** <what they get from it>
 
-## By audience
+## Communication Pillars by Role
 | Role | Lead pillar (by name) | Their line |
 | --- | --- | --- |
 
