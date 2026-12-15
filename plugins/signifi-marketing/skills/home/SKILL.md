@@ -16,19 +16,19 @@ This runs in the main session, so you can ask the user questions and start agent
 |---|---|
 | Empty, vague, or "help" | Show the menu below, then ask one question with AskUserQuestion |
 | Status, "what's going on", "what needs me" | Invoke the `signifi-marketing:status` skill |
-| A deck or collateral: new, change, review, or a brief | Invoke the `signifi-marketing:document` skill with the request |
+| A deck or collateral: new, change, review, or a brief | Invoke the `signifi-marketing:write-collateral` skill with the request |
 | Positioning, a messaging guide, a sales process | Invoke the `signifi-marketing:messaging-guide` skill |
 | A fact, approval, source, brand change, or new product line | Invoke the `signifi-marketing:update-knowledge` skill |
 | Config or the work folder | Invoke the `signifi-marketing:setup` skill |
 | Register a finished piece | Read `${CLAUDE_PLUGIN_ROOT}/procedures/register.md` and follow it |
-| A quick rewrite of a message or email | Invoke the `signifi-marketing:write` skill |
+| A quick rewrite of a message or email | Invoke the `signifi-marketing:write-copy` skill |
 
 Pass the user's words through unchanged. If a request fits two rows, ask which one with AskUserQuestion.
 
 ## Menu
 
 ```
-document         make, change or review a deck, brochure, one-pager, case study, web page or email
+write-collateral make, change or review a deck, brochure, one-pager, case study, web page or email
 messaging-guide  write, condense or review a product line's guide, or review a sales process
 update-knowledge settle a fact, approve a name, add a source or product line, change the brand
 status           status of all work and what needs you

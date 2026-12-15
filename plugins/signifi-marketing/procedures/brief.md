@@ -1,6 +1,6 @@
 # Procedure: brief
 
-The lead follows this to write a short, high-quality design brief (under 750 words) for any Signifi marketing or sales piece: deck, brochure, one-pager, case study, web page, email. `/signifi-marketing:document` uses it for new pieces, adapted pieces and brief-only requests, and when a change request alters the reader or the message.
+The lead follows this to write a short, high-quality design brief (under 750 words) for any Signifi marketing or sales piece: deck, brochure, one-pager, case study, web page, email. `/signifi-marketing:write-collateral` uses it for new pieces, adapted pieces and brief-only requests, and when a change request alters the reader or the message.
 
 A good brief is short and single-minded: one reader, one message, one action. It gives a real insight about the reader (a tension or a moment), not a demographic. It states the response we want: what they should think, feel and do. Everything else is support.
 

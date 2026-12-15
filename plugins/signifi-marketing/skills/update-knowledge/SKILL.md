@@ -41,4 +41,4 @@ Update the `version` and `updated` columns of the touched rows in `M/knowledge/r
 
 ## 4. Knock-on effects
 
-Search the work folder (`work_folder` in the config) for documents that use the old fact. Check `copy.md`, `index.html`, slides and `brief.md`. List each one with its path and the line, and suggest re-running `content-writer` on it. Don't edit deliverables from this skill; changes to them go through `/signifi-marketing:document`.
+Search the work folder (`work_folder` in the config) for documents that use the old fact. Check `copy.md`, `index.html`, slides and `brief.md`. List each one with its path and the line, and suggest re-running `content-writer` on it. Don't edit deliverables from this skill; changes to them go through `/signifi-marketing:write-collateral`.

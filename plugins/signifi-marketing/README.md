@@ -43,21 +43,21 @@ Teammates you add to the repo can install the plugin with /plugin marketplace ad
 |---|---|
 | `/signifi-marketing:home` | Start here. Routes any request to the right command |
 | `/signifi-marketing:status` | The board: stages, blockers, claim problems, decisions for you. Also run by `home` |
-| `/signifi-marketing:document <what, for whom \| path or piece>` | Any deck or collateral. New, revise, adapt ("like X but for Y"), resume, review, or just a brief. The mode comes from what already exists |
+| `/signifi-marketing:write-collateral <what, for whom \| path or piece>` | Any deck or collateral. New, revise, adapt ("like X but for Y"), resume, review, or just a brief. The mode comes from what already exists |
 | `/signifi-marketing:messaging-guide <line> new\|condense\|review\|sales-process` | Write, condense or review a messaging guide, or review a sales process and its content gaps |
 | `/signifi-marketing:update-knowledge <what changed>` | Settle a fact, approve a name, add a source or product line, change the brand |
 | `/signifi-marketing:setup` | Choose the work folder, turn on agent teams, check Python and Chrome |
 
-The `write` and `minimalist-slide-design` skills are used by the agents and don't appear in the `/` menu. The steps shared by the commands (brief, review, revise, register) are in `procedures/`.
+The `write-copy` and `design-slide` skills are used by the agents and don't appear in the `/` menu. The steps shared by the commands (brief, review, revise, register) are in `procedures/`.
 
 ### Old command → new
 
 | Old command | Now |
 |---|---|
-| `/signifi-marketing:new-deck` | `/signifi-marketing:document` |
-| `/signifi-marketing:new-document` | `/signifi-marketing:document` |
-| `/signifi-marketing:review-document` | `/signifi-marketing:document review <piece>` |
-| `/signifi-marketing:design-brief` | `/signifi-marketing:document just a brief for <what>` |
+| `/signifi-marketing:new-deck` | `/signifi-marketing:write-collateral` |
+| `/signifi-marketing:new-document` | `/signifi-marketing:write-collateral` |
+| `/signifi-marketing:review-document` | `/signifi-marketing:write-collateral review <piece>` |
+| `/signifi-marketing:design-brief` | `/signifi-marketing:write-collateral just a brief for <what>` |
 | `/signifi-marketing:register-deliverable` | `/signifi-marketing:home register <piece>` |
 | `/signifi-marketing:write-messaging-guide` | `/signifi-marketing:messaging-guide <line> new\|condense` |
 | `/signifi-marketing:review-messaging-guide` | `/signifi-marketing:messaging-guide <line> review` |

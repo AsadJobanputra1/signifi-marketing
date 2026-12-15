@@ -45,4 +45,4 @@ Deliverables never live inside the plugin. This skill records where they go.
    - Chrome, for PDF export: `/Applications/Google Chrome.app` on macOS, or `chrome.exe` under Program Files on Windows.
    - `check_claims.py` should be on PATH while the plugin is enabled. Run `check_claims.py` with no arguments; it prints its usage.
 
-8. **Report** in a few lines: the work folder, the repo path, agent teams on or off, the tools. Then show the next commands: `/signifi-marketing:home` (start here), `/signifi-marketing:status`, `/signifi-marketing:document`, `/signifi-marketing:messaging-guide`.
+8. **Report** in a few lines: the work folder, the repo path, agent teams on or off, the tools. Then show the next commands: `/signifi-marketing:home` (start here), `/signifi-marketing:status`, `/signifi-marketing:write-collateral`, `/signifi-marketing:messaging-guide`.

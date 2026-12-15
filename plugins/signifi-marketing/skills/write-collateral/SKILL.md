@@ -1,10 +1,10 @@
 ---
-name: document
+name: write-collateral
 description: "Make, change or review any Signifi deck or collateral: sales deck, brochure, one-pager, case study, web page, email, battlecard or ROI piece. Creates new pieces with the Content agent team (brief, copy, design, buyer and sales-rep review), revises or adapts existing ones, resumes work in progress, reviews a piece or outside file, or writes just a brief. Use whenever someone asks for, changes, or wants feedback on a Signifi deck or document."
 argument-hint: "<what, for whom; or a path or piece to change or review>"
 ---
 
-# /signifi-marketing:document
+# /signifi-marketing:write-collateral
 
 Arguments: $ARGUMENTS (what it is, for whom, sales stage, public or internal; or a path or existing piece plus what to change).
 

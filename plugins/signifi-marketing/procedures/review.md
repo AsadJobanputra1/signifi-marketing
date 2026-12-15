@@ -1,6 +1,6 @@
 # Procedure: review
 
-The lead follows this to review an existing piece without rebuilding it: a deck or document (from `/signifi-marketing:document`, in review mode or at stage 4 of a build), a messaging guide or a sales process (from `/signifi-marketing:messaging-guide`). Reviewers, rounds and file names follow WORKFLOW.md, section Rules; read it first.
+The lead follows this to review an existing piece without rebuilding it: a deck or document (from `/signifi-marketing:write-collateral`, in review mode or at stage 4 of a build), a messaging guide or a sales process (from `/signifi-marketing:messaging-guide`). Reviewers, rounds and file names follow WORKFLOW.md, section Rules; read it first.
 
 ## 1. Find the piece and its review folder
 

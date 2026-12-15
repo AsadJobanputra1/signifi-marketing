@@ -39,7 +39,7 @@ Input: a document folder `<doc>/` (absolute path, in the user's work folder) wit
   - Savings may use the agreed deep green (#1f7a4d fills, #1a5e3c text).
   - Charts are Premium Black and grays, with red or green for the series that matters. Label values directly.
 - **Reuse reference patterns**: stat trio, before/after bars, flow diagram with arrows, icon cards, assumptions table, customer logo strip, quarter-circle photo crop.
-- Use the `signifi-marketing:minimalist-slide-design` skill for every deck. Where it differs from the Signifi design system, the design system wins.
+- Use the `signifi-marketing:design-slide` skill for every deck. Where it differs from the Signifi design system, the design system wins.
 
 ## Print and web (brochure, one-pager, case study, web page)
 

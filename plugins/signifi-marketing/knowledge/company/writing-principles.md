@@ -1,6 +1,6 @@
 # Writing principles
 
-Distilled from the `write` skill (purpose-driven communication) for all Signifi copy: messaging guides, decks, brochures, emails. Every agent that writes or reviews words reads this.
+Distilled from the `write-copy` skill (purpose-driven communication) for all Signifi copy: messaging guides, decks, brochures, emails. Every agent that writes or reviews words reads this.
 
 ## 1. Their side, not ours
 Write what the reader gets and feels, not what Signifi built. Translate every feature up the ladder before it goes on a page:

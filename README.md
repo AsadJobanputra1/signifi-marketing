@@ -25,7 +25,7 @@ Setup asks where your work should be saved (default: Downloads) and turns on age
 |---|---|
 | `/signifi-marketing:home` | Start here: routes any request to the right command |
 | `/signifi-marketing:status` | The status board: stages, blockers, claim problems, decisions for you |
-| `/signifi-marketing:document` | Make, change, adapt or review any deck or collateral, or write just a brief |
+| `/signifi-marketing:write-collateral` | Make, change, adapt or review any deck or collateral, or write just a brief |
 | `/signifi-marketing:messaging-guide` | Write, condense or review a messaging guide; review a sales process |
 | `/signifi-marketing:update-knowledge` | Change a fact, approval, source, product line or the brand |
 | `/signifi-marketing:setup` | Work folder, agent teams, tools |
@@ -34,9 +34,9 @@ Setup asks where your work should be saved (default: Downloads) and turns on age
 
 | Old command | Now |
 |---|---|
-| `new-deck`, `new-document` | `document` |
-| `review-document` | `document` (review mode) |
-| `design-brief` | `document` (brief only) |
+| `new-deck`, `new-document` | `write-collateral` |
+| `review-document` | `write-collateral` (review mode) |
+| `design-brief` | `write-collateral` (brief only) |
 | `register-deliverable` | `home` ("register <piece>") |
 | `write-messaging-guide` | `messaging-guide` (`new` or `condense`) |
 | `review-messaging-guide` | `messaging-guide` (`review`) |

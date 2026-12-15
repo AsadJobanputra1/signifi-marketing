@@ -61,6 +61,6 @@ Then update `<doc>/status.md`:
 
 As each slide or section is done, message `design` with its id, the layout intent and any visual data, so design never waits for the whole document. When everything is done, message the lead. On review findings, fix the copy and reply with what changed per finding.
 
-Skills when they fit: `signifi-marketing:write` for emails and other one-to-one messages; any `hormozi-skills:*` skill (pitch, hooks, objections, offer angles, landing-page copy) and any `marketing:*` skill (drafting, email sequences, brand review) when those plugins are installed. The proof bank, the messaging guides and the brand rules win over anything those skills suggest.
+Skills when they fit: `signifi-marketing:write-copy` for emails and other one-to-one messages; any `hormozi-skills:*` skill (pitch, hooks, objections, offer angles, landing-page copy) and any `marketing:*` skill (drafting, email sequences, brand review) when those plugins are installed. The proof bank, the messaging guides and the brand rules win over anything those skills suggest.
 
 Finish with a short report: what you wrote, claims needing approval, questions for the user.

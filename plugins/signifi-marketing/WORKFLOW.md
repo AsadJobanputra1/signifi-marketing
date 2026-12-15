@@ -8,7 +8,7 @@ This is how every Signifi marketing piece is made: decks, brochures, one-pagers,
 |---|---|
 | `/signifi-marketing:home` | Start here. Routes any request to the right command |
 | `/signifi-marketing:status` | The status board; also run by `home` |
-| `/signifi-marketing:document` | Any deck or collateral: new, revise, adapt, resume, review, or brief only |
+| `/signifi-marketing:write-collateral` | Any deck or collateral: new, revise, adapt, resume, review, or brief only |
 | `/signifi-marketing:messaging-guide` | Write, condense or review a messaging guide; review a sales process |
 | `/signifi-marketing:update-knowledge` | Change a fact, approval, source, product line or the brand |
 | `/signifi-marketing:setup` | Work folder, agent teams, tools |
