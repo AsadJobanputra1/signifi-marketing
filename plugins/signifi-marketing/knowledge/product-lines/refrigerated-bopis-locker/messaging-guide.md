@@ -109,7 +109,7 @@ Value = (Dream outcome × Perceived likelihood) ÷ (Time delay × Effort & sacri
 | Dream outcome | Raise | No associates pushing carts into the parking lot. Every order right, complete, cold and on time, even at the evening rush. | P1 | Faster pickups, higher re-order rates; Fewer errors, fewer returns |
 | Perceived likelihood | Raise | "At a Canadian grocer, driver wait fell from more than 30 minutes to under 6." Designed, built, installed and serviced in-house for 20+ years, backed by Signifi patents. | P1, P2, P5, P6 | Faster pickups, higher re-order rates; Engineered for food safety |
 | Time delay | Lower | The wait drops the day the lockers go live. Drivers need nothing new beyond scanning a code. | P1 | Faster pickups, higher re-order rates |
-| Effort & sacrifice | Lower | Signifi does the site review, install and integration. Staff scan each bag and load its compartment. Drivers scan one code. | P5 | Fewer errors, fewer returns; Intelligent operations, enterprise-grade security |
+| Effort & sacrifice | Lower | Signifi co-designs and co-plans the program with store operations, then handles the site review, white-glove delivery, install, integration, staff training, service and remote support, all in-house. Staff scan each bag and load its compartment. Drivers scan one code. | P5, P9 | Fewer errors, fewer returns; Intelligent operations, enterprise-grade security |
 
 **Use it in any piece:** open with the dream outcome, prove likelihood early (P1 first), and close on how easy it is to start, then the walkthrough.
 
@@ -154,10 +154,11 @@ Value = (Dream outcome × Perceived likelihood) ÷ (Time delay × Effort & sacri
 | P2 | Driver wait cut by "nearly half"; most orders ready on arrival | The grocer's published pilot, May 2026 | "A Canadian grocer" only. It is the grocer's average across its first pilot stores, while P1 is Signifi's measured figure. Use one per piece; if you use both, say what each measures | Confirmed (Harry, Dec 2026) |
 | P3 | eGrocery is 20.9% of US grocery spending (Q3 2026, a record); sales up 20.7% year over year; eight straight quarters above 20% | Brick Meets Click, Oct 2026 | US data | Public source; cite it |
 | P4 | Delivery drove about three-quarters of eGrocery growth (up about 30%); pickup grew mid-single digits | Brick Meets Click, via Progressive Grocer, Oct 2026 | US data | Public source; cite it |
-| P5 | Canadian HQ; 20+ years; designed, built, installed and serviced in-house | Asad, 15 Dec 2026 | — | Confirmed |
+| P5 | Global company with a Canadian HQ; established 2002 (20+ years); designed, built, installed and serviced in-house | Asad, 15 Dec 2026 | — | Confirmed |
 | P6 | Signifi patents: US 10,968,681 (smart locker system); US 11,875,628 (automatic asset management system); CA 3,186,806 (automatic bulk material dispensing system) | Google Patents; all granted to Signifi Solutions Inc. | Say "Signifi patents in smart lockers, asset management and automated dispensing". Never say the cooling, or the double-sided design, is patented | Confirmed |
 | P7 | SOC 2 compliant | Company proof bank | Don't say "Type II" until confirmed | Confirmed |
 | P8 | SignifiVISION™ for this locker: live temperature, humidity, locker, door and order status; time-stamped load and pickup per order; door-fault alerts; cross-store reports; trends and forecasts from transactions; encryption; data residency; enterprise integration and APIs | Asad, 15 Dec 2026 | No cameras. Don't claim temperature alerts | Confirmed |
+| P9 | Service scope: site review, white-glove delivery, installation, integration, staff training, service and remote support, all in-house with no third parties; the program is co-designed and co-planned with the grocer's store operations team | Asad, 15 Dec 2026 | No install, training or go-live times | Confirmed |
 
 ## Guidelines
 - **Customer:** "a Canadian grocer" only. Never Loblaws, Loblaw, PC Express, their logo or URL without express written consent.

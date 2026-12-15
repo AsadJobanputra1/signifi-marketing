@@ -9,6 +9,7 @@ Persona: <role> at <segment, size>. Score 1 (poor) to 5 (convincing).
 | Credibility: sourced, caveated, believable numbers | | |
 | Clarity: each slide's point in five seconds | | |
 | My fears answered | | |
+| Goals and incentives: I can say how it advances my goals and what I'm measured on | | |
 | Value: the outcome matters to me, I believe I'll get it, soon, without much effort | | |
 | The ask is small and safe enough to say yes | | |
 

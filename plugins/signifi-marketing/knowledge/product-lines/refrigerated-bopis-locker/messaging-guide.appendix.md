@@ -14,7 +14,7 @@
 | Patents | Confirmed (guide P6) | US 10,968,681 (smart locker system); US 11,875,628 (automatic asset management system); CA 3,186,806 (automatic bulk material dispensing system). Never "patent pending"; never imply the cooling or the double-sided design is patented |
 | SignifiVISION™ | Confirmed (guide P8) | Live temperature, humidity, locker, door and order status; time-stamped load and pickup per order; door-fault alerts; cross-store reports; trends and forecasts; encryption, data residency, enterprise integration and APIs. Holds the ready message until the last bag is scanned, sends the code, records pickup and releases compartments. No cameras; never staff tracking; don't claim temperature alerts |
 | Delivery apps | Decided (Asad, 15 Dec 2026) | "Works with" or "compatible with" drivers from Instacart, Uber Eats and DoorDash. Never "integrated with": integration depends on each customer's setup |
-| Service | Internal | Signifi designs, builds, installs and services in-house (guide P5). The deck's 54 Canadian service depots and 24/7 support are not in the proof bank: don't publish |
+| Service | Confirmed (guide P9) | Site review, white-glove delivery, install, integration, staff training, service and remote support, all in-house with no third parties; program co-designed and co-planned with store operations (guide P5, P9). The deck's 54 Canadian service depots and 24/7 support are not in the proof bank: don't publish |
 | Uniqueness | Internal | Double-sided refrigerated design believed unique; the main competitor is one-sided (call). Never "unique" in public |
 
 ## B. Where the grocer loses money (14 Dec call)

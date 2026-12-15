@@ -24,6 +24,7 @@ Full assumptions: `knowledge/sales-process/sales-process-icp.md`.
 | Finance / FP&A | Approves the case | Payback, capex vs opex | Savings that never show up | `knowledge/personas/finance.md` |
 | Procurement | Runs the contract | Price, terms, vendor risk | Lock-in | `knowledge/personas/procurement.md` |
 | Warehouse site GM / VP Operations | Decides with IT | Scanners ready, throughput | Downtime at shift start | `knowledge/personas/warehouse-gm.md` |
+| VP / Product lead, Online Delivery (grocery) | Primary buyer; builds the case for finance | Delivery promise kept at peak, online order growth, partner service levels | Late, wrong and cancelled orders | `knowledge/personas/vp-online-delivery.md` |
 | Airline technical operations | Decides with quality and compliance | Traceability, aircraft ready | An audit finding | `knowledge/personas/airline-tech-ops.md` |
 
 Story at three heights: one store's bad morning → multiplied across the chain → a line on the P&L.
