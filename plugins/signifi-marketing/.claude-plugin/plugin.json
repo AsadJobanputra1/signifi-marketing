@@ -1,7 +1,7 @@
 {
   "name": "signifi-marketing",
-  "version": "0.1.2",
-  "description": "Signifi marketing team for Claude Code: agent teams that write, design and review sales decks, brochures, one-pagers, case studies and messaging guides, with Signifi's positioning, messaging, proof bank, buyer personas, sales process and brand design system built in. Deliverables go to a work folder of your choice.",
+  "version": "0.1.3",
+  "description": "Signifi marketing agent teams that write, design and review sales decks, brochures, one-pagers, case studies and messaging guides, with Signifi's positioning, messaging, proof bank, buyer personas, sales process and brand design system built in. Deliverables go to a work folder of your choice.",
   "author": {
     "name": "Signifi Marketing"
   },

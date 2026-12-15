@@ -7,7 +7,7 @@ The plugin holds the rules and the knowledge. **Everything you make goes to your
 Install it from the `signifi-marketing` marketplace (see the repo README):
 
 ```
-/plugin install signifi-marketing@signifi-marketing
+Teammates you add to the repo can install the plugin with /plugin marketplace add AsadJobanputra1/signifi-marketing.
 ```
 
 ## The team
@@ -71,6 +71,7 @@ The operating procedure (stages, file owners, gates, hand-offs) is in [WORKFLOW.
 - **Agent teams** (experimental): `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the `env` block of `~/.claude/settings.json`. `/signifi-marketing:setup` offers to add it. Without it, the skills run the same agents as ordinary subagents.
 - **Python 3**, for `check_claims.py`. Optional; without it the check is done by reading.
 - **Google Chrome**, for PDF export. Optional.
+- **The `hormozi-skills` and `marketing` plugins.** Optional. The content writer uses their skills when they're installed.
 
 Optional: to stop being asked each time the team writes to the work folder, allow it in `~/.claude/settings.json`:
 
