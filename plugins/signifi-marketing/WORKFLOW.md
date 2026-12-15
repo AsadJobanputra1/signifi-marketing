@@ -67,6 +67,9 @@ Every command, procedure and agent follows these. Other files point here instead
 - **Review files.** `reviews/<who>-r<N>.md`, where `<who>` is `buyer-<persona>`, `rep` or `strategist`, and N is the round. The lead merges each round into `reviews/summary-r<N>.md`.
 - **Approvals.** The user approves the piece. Harry approves every new number before it's published.
 - **New product line.** The messaging guide comes first: draft it with `/signifi-marketing:messaging-guide`, and when the user approves it, `/signifi-marketing:update-knowledge` creates `knowledge/product-lines/<slug>/` from `_TEMPLATE/` and saves the guide there. No deliverable is built for a line without a guide.
+- **Messaging guides.** A guide follows `templates/messaging-guide.md`.
+  - No length cap: it carries as much depth as content creators need, but every section stays scannable (tables, short lines) and no section restates another. ROI math, research, scripts and long quote banks go in `messaging-guide.appendix.md`.
+  - No placeholders: a guide holds only what is known and usable. Anything unknown is left out, with no `[add: …]`, `[confirm: …]`, `[decide: …]` or `[draft]` markers, so placeholders never reach decks and brochures. Proof rows are Confirmed, Public source or Anecdote only. Open questions and gaps go in the project's `status.md`, under "Open items".
 - **Stages.** A document moves `brief` → `copy-draft` → `reviewed` → `copy-revised` → `designed` → `final-review` → `approved` → `published`. `revising` means a change request is open on an existing piece (see `procedures/revise.md`); `status.md` names the change, the affected section ids and the stage the work re-enters at.
 
 ## Stages (document)
@@ -119,11 +122,11 @@ These are the foundation every deliverable is built on, so they get their own lo
 
 | Mode | Team |
 | --- | --- |
-| `new` or `condense` a guide | strategist drafts and self-checks → rep + buyer review → user approves |
+| `new` or `condense` a guide (condense removes repetition and moves detail to the appendix) | strategist drafts and self-checks → rep + buyer review → user approves |
 | `review` a guide | strategist + rep + buyer, `templates/review-rubric-messaging.md` |
 | `sales-process` review | strategist + rep, `templates/review-rubric-sales-process.md`, plus a content-gap map |
 
-Format rule: the main guide is short and dense (~900 words, `templates/messaging-guide.md`), and detail lives in an appendix. Approved drafts go into the plugin with `/signifi-marketing:update-knowledge`.
+Format and placeholder rules are in Rules (Messaging guides). Approved drafts go into the plugin with `/signifi-marketing:update-knowledge`.
 
 ## Changing what the plugin knows
 

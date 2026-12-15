@@ -7,7 +7,7 @@ The lead follows this to review an existing piece without rebuilding it: a deck 
 | Artifact | Where it is | Where the reviews go |
 |---|---|---|
 | Document | A folder in the work folder (`work_folder` in `${CLAUDE_PLUGIN_DATA}/config.json`), or files the user names. A PDF, PPTX or HTML file from elsewhere is copied into a new `<work>/<slug>/` first. Read PDFs with the pdf skill and PPTX with the pptx skill. | `<work>/<slug>/reviews/` |
-| Messaging guide | A draft in a work-folder project, or `${CLAUDE_PLUGIN_ROOT}/knowledge/product-lines/<line>/messaging-guide.md`. Note its word count. | The project's `reviews/`, or `<work>/<line>-messaging-review/reviews/` when reviewing the plugin's copy |
+| Messaging guide | A draft in a work-folder project, or `${CLAUDE_PLUGIN_ROOT}/knowledge/product-lines/<line>/messaging-guide.md`. | The project's `reviews/`, or `<work>/<line>-messaging-review/reviews/` when reviewing the plugin's copy |
 | Sales process | `${CLAUDE_PLUGIN_ROOT}/knowledge/product-lines/<line>/sales-process.md` if it exists, else `${CLAUDE_PLUGIN_ROOT}/knowledge/sales-process/sales-process-icp.md`, or a draft the user points to | `<work>/sales-process-<line>-review/reviews/` |
 
 Reviews never go inside the plugin.
@@ -23,7 +23,7 @@ Create an agent team (or use parallel subagents if teams are off). Give each rev
 | Artifact | Reviewers | Rubric |
 |---|---|---|
 | Document | one `buyer-<persona>` (`signifi-marketing:buyer-reviewer`), a second only for a named blocker; `rep` (`signifi-marketing:sales-rep-reviewer`) for sales material | `templates/review-rubric-customer.md`, `templates/review-rubric-sales.md` |
-| Messaging guide | `strategist` (`signifi-marketing:messaging-strategist`): craft, density, the ladder, the value levers, and contradictions with other lines and with the proof bank. `rep`: can a rep run a first meeting and a leadership pitch from this page alone? `buyer-<persona>` with the line's primary buyer: do I recognise my problem, and do I believe the claims? | `templates/review-rubric-messaging.md` |
+| Messaging guide | `strategist` (`signifi-marketing:messaging-strategist`): craft, the template's sections, scannability, no placeholders, the ladder, the value levers, and contradictions with other lines and with the proof bank. `rep`: can a rep run a first meeting and a leadership pitch from this page alone? `buyer-<persona>` with the line's primary buyer: do I recognise my problem, and do I believe the claims? | `templates/review-rubric-messaging.md` |
 | Sales process | `strategist`: structure, gaps, and consistency with the line's messaging guide and the proof bank. `rep`: is each stage workable, are the exit criteria checkable, is the offer ladder sellable? | `templates/review-rubric-sales-process.md` |
 
 Have reviewers challenge each other's top three issues once. Each writes `reviews/<who>-r<N>.md`.

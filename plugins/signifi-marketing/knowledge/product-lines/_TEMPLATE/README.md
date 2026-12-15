@@ -2,7 +2,7 @@
 
 A product line starts with its messaging guide (see `WORKFLOW.md`, Rules):
 
-1. Run `/signifi-marketing:messaging-guide <line> new` to draft the guide in the short format (`templates/messaging-guide.md`). It is reviewed in the same run.
+1. Run `/signifi-marketing:messaging-guide <line> new` to draft the guide from `templates/messaging-guide.md`. It is reviewed in the same run.
 2. When the user approves it, run `/signifi-marketing:update-knowledge new product line <name>`. It copies this folder to `knowledge/product-lines/<slug>/` (lowercase, hyphens), saves the guide there as `messaging-guide.md`, and then:
 3. Add a row to `knowledge/registry/sources.csv` (kind `messaging-guide`, product_line `<slug>`).
 4. Optional extras:

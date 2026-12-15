@@ -25,7 +25,7 @@ A real person, a moment, a number made human, what someone said. Not adjectives.
 - Shapes: Before → After → Bridge; Situation → Complication → Resolution; **customer as hero, Signifi as guide**; "Picture this" (clearly hypothetical).
 
 ## 5. Honesty rule
-Stories, quotes, names, numbers and offers must be true and sourced. Never invent them. A hypothetical scene must read as hypothetical. Missing detail → ask for it, or mark `[add: …]` in working drafts only.
+Stories, quotes, names, numbers and offers must be true and sourced. Never invent them. A hypothetical scene must read as hypothetical. Missing detail → ask for it, or mark `[add: …]` in working drafts only. Messaging guides are the exception: unknowns are left out and tracked in `status.md` (`WORKFLOW.md`, Rules).
 
 ## 6. Orient, then inform
 First line says what this is about and the problem it solves. Readers switch in from other work and don't share our shorthand.

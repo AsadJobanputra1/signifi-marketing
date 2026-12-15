@@ -5,14 +5,16 @@ Reviewers: messaging-strategist (craft; a self-check when it wrote the draft), s
 | Criterion | Score | Notes |
 | --- | --- | --- |
 | Core idea fits in one sentence, in the customer's words | | |
-| Short and dense: ≤ ~900 words in the main guide; no section restates another | | |
+| Every template section present (one-minute summary, headline bank, problem in depth, why now, positioning with problem, benefit and advantage, pillars, value equation, objections, the one ask, guidelines) | | |
+| Scannable (tables, short lines); no section restates another; long detail in the appendix | | |
+| No placeholders; open items live in `status.md` (`WORKFLOW.md`, Rules) | | |
 | Every pillar climbs the full ladder (feature → benefit → impact) | | |
 | Value levers table complete: outcome and likelihood raised, time and effort lowered, each with proof | | |
 | Written from the customer's side; customer is the hero | | |
 | Specific, not adjectival (real moments, human-scale numbers) | | |
-| Every number in the proof bank, with source, caveat and status | | |
+| Every number in the proof bank, with source, caveat and a usable status | | |
 | Numbers consistent everywhere (same figure, same caveat, same unit) | | |
-| One line per buying-committee role, matching the sales process | | |
+| One line per buying-committee role, matching the sales process; lead pillars named, not numbered | | |
 | Stories are true, sourced, and naming rules are clear | | |
 | Competitive claims safe for public use | | |
 | Consistent with the design-system voice (short pairs and threes, sentence case) | | |

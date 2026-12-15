@@ -1,6 +1,6 @@
 ---
 name: messaging-guide
-description: "Create a new messaging guide for a Signifi product line, condense an existing one into the short, dense one-guide format, review a guide, or review a product line's sales process and ICP, with the Messaging agent team. Use when someone starts a new product line, asks to write, rewrite or review positioning or messaging, says a guide is too long, or wants the sales process checked for gaps."
+description: "Create a new messaging guide for a Signifi product line, condense an existing one (remove repetition, move detail to the appendix, fit the template), review a guide, or review a product line's sales process and ICP, with the Messaging agent team. Use when someone starts a new product line, asks to write, rewrite or review positioning or messaging, says a guide repeats itself, or wants the sales process checked for gaps."
 argument-hint: "<line> new|condense|review|sales-process"
 ---
 
@@ -31,9 +31,8 @@ You are the lead. Read `${CLAUDE_PLUGIN_ROOT}/WORKFLOW.md` (especially Rules). I
 3. **Draft.** Create an agent team and spawn `strategist` (`signifi-marketing:messaging-strategist`). It drafts `messaging-guide.draft.md` (and an appendix) from `templates/messaging-guide.md`, following `knowledge/company/writing-principles.md`, and runs its self-check.
 4. **Review.** Follow `${CLAUDE_PLUGIN_ROOT}/procedures/review.md` on the draft with `rep` and one `buyer-<persona>` (the strategist is the author, so it self-checks and doesn't review). Do one revision round; open questions then go to the user.
 5. **Hand over.** Give the user the draft with:
-   - the word count;
    - what changed or was cut;
-   - the open `[add: …]` items;
+   - the open items from `status.md` (unknowns are kept out of the guide; see `WORKFLOW.md`, Rules);
    - the decisions needed.
 
    When they approve, run `/signifi-marketing:update-knowledge` to save it as `knowledge/product-lines/<line>/messaging-guide.md` in the plugin repo. For a new line, that also creates its folder from `_TEMPLATE/` and adds its `sources.csv` row.

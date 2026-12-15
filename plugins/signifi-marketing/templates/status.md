@@ -28,6 +28,9 @@
 ## Open placeholders (need a real number or source)
 - 
 
+## Open items (messaging guides: questions and gaps kept out of the guide)
+- 
+
 ## Decisions for the user
 - 
 
