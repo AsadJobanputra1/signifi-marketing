@@ -1,0 +1,49 @@
+# Messaging
+
+Short version of the positioning guide. Full guide: `knowledge/product-lines/hd-locker/messaging-guide.md`. Brand voice rules: `brand/README.md` section 2.
+
+## Core
+
+- **Headline:** Device Management. Reimagined.
+- **Tagline:** More devices. Less space. Greater intelligence.
+- **Category:** intelligent enterprise device management (never "smart lockers").
+- **Proof line:** 96 devices. About 14 square feet. Every transaction accounted for. (Footprint figure has an open conflict: `proof-bank.md`.)
+- **Brand idea:** people want easy access; businesses need greater control. Show both the human benefit and the business outcome.
+
+## Five pillars (use these names everywhere)
+
+| # | Pillar | Claim | Lead line |
+|---|---|---|---|
+| 01 | Space Efficiency | More devices in less space, dual-sided; Zebra cradles or direct charging | "Make every square foot count." |
+| 02 | Intelligence Beyond Automation | SignifiVISION and AI-powered Vision Insight: who has it, who touched it last, for how long | "Don't just manage your devices. Understand your operations." |
+| 03 | Intelligent Asset Governance | Every device, user and transaction accounted for | "Every device. Every user. Every transaction. Accounted for." |
+| 04 | Superior Operational Economics | Lower cost than comparable lockers, less loss, more productive hours | "Less waiting. More working." |
+| 05 | Engineered for Enterprise Scale | One platform, proven across many locations; SOC 2, integrations live | "One intelligent platform. Every location." |
+
+## Three proven scenarios (lead with the buyer's own pain)
+
+| Scenario | Pain | Lead pillars | Line |
+|---|---|---|---|
+| Retail stores | Devices go missing, broken ones reach the next associate, managers hand devices out | 03, 04 | "Every device. Every user. Every transaction. Accounted for." |
+| Warehouses and DCs | Not loss but time: finding charged scanners at shift start, charging benches, flexibility for other devices | 01, 02 | "Not losing scanners? You're still losing time." |
+| Airline maintenance | Traceability of maintenance equipment and replacement parts across crews | 03, 02 | "Every tool. Every part. Every technician. Accounted for." |
+
+Never use retail loss numbers in the warehouse or airline story.
+
+## Competition
+
+- Foil 1: the status quo (sign-out sheets, charging carts, manager-held devices).
+- Foil 2: one-device-per-door cabled lockers. Be direct: we cost less, take less space, know far more.
+- Public material compares to the category; reps name Arc in conversation. Details: `customers-and-competition.md`.
+
+## Words
+
+| Use | Avoid | Why |
+|---|---|---|
+| Reimagined, intelligent, accounted for, every square foot | "Unprecedented", "revolutionary", "smallest on the market" | Unprovable; brand system bans "revolutionary" |
+| Possible device loss, cumulative | Any annual loss rate for our customer | 0.75% is cumulative |
+| "A major North American home-improvement retailer" | Customer names without approval | See `customers-and-competition.md` |
+| FedRAMP 20x Class C in progress | FedRAMP compliant / certified | Not granted yet |
+| Signifi, Signifi Solutions Inc., SignifiVISION™ | "Signify" | Brand name |
+
+Voice: short declarative pairs and threes, sentence case, number big and unit small, no exclamation marks or emoji.

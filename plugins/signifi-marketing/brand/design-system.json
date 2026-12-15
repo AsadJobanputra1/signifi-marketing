@@ -1,0 +1,193 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Graphic elements": {
+      "files": {
+        "element-pair.svg": {
+          "blob": "1b8520a2ef90544a19d9cbe76c87a14f",
+          "name": "element-pair.svg",
+          "size": 593,
+          "type": "image/svg+xml"
+        },
+        "element-pattern-warm.svg": {
+          "blob": "a2c9440c47af082d3070918c61b2be8d",
+          "name": "element-pattern-warm.svg",
+          "size": 3419,
+          "type": "image/svg+xml"
+        },
+        "element-pattern.svg": {
+          "blob": "b724677628b90cba303f834d89d0d901",
+          "name": "element-pattern.svg",
+          "size": 3566,
+          "type": "image/svg+xml"
+        },
+        "element-single-warm.svg": {
+          "blob": "99401c2156d2caa2119ac1a8d33fe435",
+          "name": "element-single-warm.svg",
+          "size": 385,
+          "type": "image/svg+xml"
+        },
+        "element-single.svg": {
+          "blob": "dce72a6dbab0e2f34b2abd657b90a203",
+          "name": "element-single.svg",
+          "size": 532,
+          "type": "image/svg+xml"
+        },
+        "element-wide.svg": {
+          "blob": "a2d556e540c0a1ec5db14596964cb2b8",
+          "name": "element-wide.svg",
+          "size": 685,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Graphic elements",
+      "order": [
+        "element-single.svg",
+        "element-pair.svg",
+        "element-wide.svg",
+        "element-pattern.svg",
+        "element-single-warm.svg",
+        "element-pattern-warm.svg"
+      ]
+    },
+    "Logos": {
+      "files": {
+        "signifi-logo-reversed.svg": {
+          "blob": "05d0104931780c923966387123c9572f",
+          "name": "signifi-logo-reversed.svg",
+          "size": 5093,
+          "type": "image/svg+xml"
+        },
+        "signifi-logo-tagline-reversed-web.svg": {
+          "blob": "71f412da9a900116cea154af49771d18",
+          "name": "signifi-logo-tagline-reversed-web.svg",
+          "size": 6403,
+          "type": "image/svg+xml"
+        },
+        "signifi-logo-tagline-reversed.svg": {
+          "blob": "64a19c5d8e88252dc64054c72607816f",
+          "name": "signifi-logo-tagline-reversed.svg",
+          "size": 19059,
+          "type": "image/svg+xml"
+        },
+        "signifi-logo-tagline-white.svg": {
+          "blob": "8739e79dcab38aec0dbf092c4e7ba802",
+          "name": "signifi-logo-tagline-white.svg",
+          "size": 19059,
+          "type": "image/svg+xml"
+        },
+        "signifi-logo-tagline.svg": {
+          "blob": "b79d64bbc4cf1b017847a54c88608537",
+          "name": "signifi-logo-tagline.svg",
+          "size": 19059,
+          "type": "image/svg+xml"
+        },
+        "signifi-logo-white.svg": {
+          "blob": "291e70e61673017da644e3a6d2ad0153",
+          "name": "signifi-logo-white.svg",
+          "size": 5093,
+          "type": "image/svg+xml"
+        },
+        "signifi-logo.svg": {
+          "blob": "a54a89c102e5180191b8b30aaffe65a6",
+          "name": "signifi-logo.svg",
+          "size": 5093,
+          "type": "image/svg+xml"
+        },
+        "signifi-mark-black.svg": {
+          "blob": "ffe1113f2bf0273bb53da692aa1b2fb4",
+          "name": "signifi-mark-black.svg",
+          "size": 320,
+          "type": "image/svg+xml"
+        },
+        "signifi-mark-gradient.svg": {
+          "blob": "6258eed847d6eca3ebfbc04a5848b72f",
+          "name": "signifi-mark-gradient.svg",
+          "size": 491,
+          "type": "image/svg+xml"
+        },
+        "signifi-mark-red.svg": {
+          "blob": "cd5215e1d33007f555a3a9cb74156483",
+          "name": "signifi-mark-red.svg",
+          "size": 320,
+          "type": "image/svg+xml"
+        },
+        "signifi-mark-white.svg": {
+          "blob": "fea0ea5fb179ea3974a1e7f56333a7c2",
+          "name": "signifi-mark-white.svg",
+          "size": 320,
+          "type": "image/svg+xml"
+        }
+      },
+      "name": "Logos",
+      "order": [
+        "signifi-logo.svg",
+        "signifi-logo-reversed.svg",
+        "signifi-logo-white.svg",
+        "signifi-logo-tagline.svg",
+        "signifi-logo-tagline-reversed.svg",
+        "signifi-logo-tagline-white.svg",
+        "signifi-logo-tagline-reversed-web.svg",
+        "signifi-mark-red.svg",
+        "signifi-mark-white.svg",
+        "signifi-mark-black.svg",
+        "signifi-mark-gradient.svg"
+      ],
+      "tile": "l"
+    },
+    "Product photography": {
+      "files": {
+        "hd-locker-office.jpg": {
+          "blob": "489376d08f404b69a22a07d94236dd58",
+          "name": "hd-locker-office.jpg",
+          "size": 135399,
+          "type": "image/jpeg"
+        },
+        "hd-locker-warehouse-wide.jpg": {
+          "blob": "f7f98ca2faef75ff6262a647e83253c1",
+          "name": "hd-locker-warehouse-wide.jpg",
+          "size": 317430,
+          "type": "image/jpeg"
+        },
+        "hd-locker-warehouse.jpg": {
+          "blob": "8dd93ed43eac01e8e27108ccca15fad6",
+          "name": "hd-locker-warehouse.jpg",
+          "size": 327281,
+          "type": "image/jpeg"
+        }
+      },
+      "name": "Product photography",
+      "order": [
+        "hd-locker-warehouse.jpg",
+        "hd-locker-warehouse-wide.jpg",
+        "hd-locker-office.jpg"
+      ],
+      "tile": "l"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-08T23:57:23Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [
+    "Logos",
+    "Graphic elements",
+    "Product photography"
+  ],
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-12-09T01:43:14Z",
+    "via": "Claude",
+    "note": "Design review fixes: web logo, themed and on-red styles, button contrast, 7 sq. ft. and other contradictions"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "Signifi",
+  "sections": {},
+  "title": "Signifi"
+}

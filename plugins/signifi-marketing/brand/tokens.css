@@ -1,0 +1,193 @@
+/* Signifi — generated from tokens.json */
+:root, [data-theme="light"] {
+  --pure-white: #ffffff; /* Core brand color. Pure White: clarity and simplicity. The primary background for documents, web pages and light slides. */
+  --warm-white: #e9e8e4; /* Core brand color. Warm White: human warmth and approachability. Softer alternative background; balances the technical feel of the products. */
+  --premium-black: #0e1314; /* Core brand color. Premium Black: strength and precision. Dark backgrounds, headlines and body text on light grounds. */
+  --signifi-red: #e12e4a; /* Core accent. Signifi Red: innovation and energy. Use selectively: key messages, the logo accent, the one action on a page, graphic elements. Text in this red only at 24px+, or 18.66px+ at bold 700 (4.48:1 on white, 4.18:1 on Premium Black: under AA for smaller text). Never as text on gray-800. */
+  --signifi-calm-red: #a71f38; /* Calm Red solid: the mid-point of the Calm Red gradient. Deeper, more mature red; safe for small red text and links on white (7.3:1). */
+  --red-900: #6d0f26; /* Signifi Red shade 3. Dark end of the Calm Red gradient. */
+  --red-700: #a71f38; /* Signifi Red shade 2. Hover/pressed state for red buttons; small red text. */
+  --red-600: #d22a45; /* Signifi Red shade 1. */
+  --red-500: #e12e4a; /* Signifi Red, the base value. */
+  --warm-900: #a09787; /* Warm White shade 4. Decorative only (2.9:1 on white): rules, graphic fills. */
+  --warm-800: #bfb7a9; /* Warm White shade 3. Decorative fills. */
+  --warm-700: #d3d1c7; /* Warm White shade 2. Hairlines and dividers on white. */
+  --warm-600: #e0dfda; /* Warm White shade 1. Borders on Warm White grounds. */
+  --warm-500: #e9e8e4; /* Warm White, the base value. */
+  --warm-400: #f0efec; /* Warm White tint 1. Card and panel backgrounds on white. */
+  --warm-300: #f4f3f1; /* Warm White tint 2. Subtle section bands. */
+  --warm-200: #fbfafa; /* Warm White tint 3. Barely-there background, table zebra rows. */
+  --gray-900: #0e1314; /* Premium Black, the base value. */
+  --gray-800: #303235; /* Premium Black tint 1. Top of the Gradient Mood; secondary dark surface; secondary text on light grounds (12.9:1). */
+  --gray-600: #7f8285; /* Premium Black tint 2. Middle of the Gradient Mood. As text on white: 24px+, or 18.66px+ at bold 700, only (3.86:1). Any size on Premium Black (4.84:1). */
+  --gray-400: #c2c7ca; /* Premium Black tint 3. Bottom of the Gradient Mood; muted text on Premium Black (11.0:1). */
+  --surface: var(--pure-white); /* Page / slide background. */
+  --surface-alt: var(--warm-white); /* Alternate section band, cards, image mats. */
+  --surface-raised: var(--warm-400); /* Panels inside a section (feature cards, form fields). */
+  --ink: var(--premium-black); /* Headlines and body text on surface and surface-alt. */
+  --ink-muted: var(--gray-800); /* Secondary text: subheads, captions, spec labels. 4.5:1+ on surface and surface-alt in both themes. */
+  --ink-subtle: var(--gray-600); /* Tertiary text and decoration. Large text only (24px+, or 18.66px+ at bold 700) on surface and surface-alt in light (3.86:1, 3.15:1) and surface-alt in dark (3.33:1); any size on Premium Black (4.84:1). Legal lines and other small text use ink-muted. */
+  --line: var(--warm-700); /* Hairlines, dividers, table rules. */
+  --accent: var(--signifi-red); /* The brand accent: highlight bars, graphic elements. Primary button fills use accent-fill. Text in accent only at 24px+, or 18.66px+ at bold 700, and not on gray-800. */
+  --accent-fill: var(--red-600); /* Fill of the primary button, with on-accent labels (5.05:1, passes AA at any size). Logo and graphic elements keep Signifi Red. */
+  --accent-hover: var(--red-700); /* Hover / pressed state of accent-fill. White on it measures 7.25:1. */
+  --accent-text: var(--signifi-calm-red); /* Red text at body size: links, inline emphasis. 4.5:1+ on surface in each theme (dark value is 4.2:1 on surface-alt: keep it off grey bands). */
+  --on-accent: var(--pure-white); /* Text and logo on accent fills and the Calm Red gradient. Any size on accent-fill (5.05:1) and on the gradient's dark half. On flat Signifi Red (4.48:1): 24px+, or 18.66px+ at bold 700, only. */
+  --on-dark: var(--pure-white); /* Text on Premium Black and on the dark top of Gradient Mood (limits in gradient-mood), in either theme. */
+  --shadow-card: 0 1px 2px rgba(14,19,20,0.06), 0 8px 24px rgba(14,19,20,0.08); /* Web cards over photography or Warm White. */
+  --shadow-contact: 0 24px 32px -16px rgba(14,19,20,0.35); /* Soft contact shadow under a cut-out product render. */
+}
+[data-theme="dark"] {
+  --surface: var(--premium-black);
+  --surface-alt: var(--gray-800);
+  --surface-raised: #1c2124;
+  --ink: var(--pure-white);
+  --ink-muted: var(--gray-400);
+  --ink-subtle: var(--gray-600);
+  --line: var(--gray-800);
+  --accent: var(--signifi-red);
+  --accent-fill: var(--red-600);
+  --accent-hover: var(--red-700);
+  --accent-text: #f0647a;
+  --on-accent: var(--pure-white);
+  --on-dark: var(--pure-white);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gaps, tight lists. */
+  --space-2: 8px; /* Inline gaps, bullet indent. */
+  --space-3: 12px; /* Title-to-description inside a feature item. */
+  --space-4: 16px; /* Paragraph spacing, button padding (vertical). */
+  --space-5: 24px; /* Card padding, button padding (horizontal), grid gutters on web. */
+  --space-6: 40px; /* From the guide: heading-to-body gap and the 1920x1080 slide margin. */
+  --space-7: 64px; /* Between feature rows; web section padding (mobile). */
+  --space-8: 96px; /* Web section padding (desktop); brochure column gutter. */
+  --space-9: 160px; /* Hero padding, large negative space around product renders. */
+  --radius-none: 0; /* Default: color blocks, photos, panels, slides, buttons on print. */
+  --radius-sm: 4px; /* Buttons and inputs on web (the 'Learn more' button). */
+  --radius-md: 8px; /* Social media cards only. */
+  --radius-full: 9999px; /* Status dots, avatars. Never on blocks. */
+  --gradient-calm-red: linear-gradient(45deg, #6d0f26 0%, #e12e4a 100%); /* Signifi Calm Red: dark bottom-left to bright top-right. Cover panels (brochure cover), graphic elements, social tiles. White text and logo on it. */
+  --gradient-mood: linear-gradient(180deg, #303235 0%, #7f8285 50%, #c2c7ca 100%); /* Gradient Mood: top to bottom. Backgrounds behind product renders and dark hero bands. White text at body size only in the top 40% (4.5:1 or better); large white text down to about 60% (3:1). None below that. */
+  --font-display: "Neue Montreal", "Inter Tight", Aptos, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-text: "DIN 2014", Barlow, Bahnschrift, Grandview, "DIN Next", Arial, sans-serif;
+  --text-slide-h1: 500 90px/85px var(--font-display); /* Neue Montreal Medium, 90/85. Slide titles and cover statements. Source: Type Rules. */
+  --text-slide-h2: 500 64px/72px var(--font-display); /* Neue Montreal Medium, 64/72. Key brand statements, section openers. */
+  --text-slide-h3: 400 44px/52px var(--font-display); /* Neue Montreal Regular, 44/52. Slide headlines, brochure headlines. */
+  --text-slide-h4: 600 30px/36px var(--font-text); /* DIN 2014 Demi, 30/36. Subheadings, feature titles. */
+  --text-slide-body: 400 22px/36px var(--font-text); /* DIN 2014 Regular, 22/36. Body copy on slides and brochure pages. */
+  --text-slide-small: 400 18px/28px var(--font-text); /* DIN 2014 Regular, 18/28 (range 16-18). Feature descriptions, captions, footnotes. */
+  --text-web-display: 500 64px/64px var(--font-display); /* Hero headline. Derived from slide-h1 at the same 0.94 leading; drop to 44px under 720px wide. */
+  --text-web-h1: 500 48px/54px var(--font-display); /* Page and section titles. Derived from slide-h2 ratio. */
+  --text-web-h2: 400 32px/38px var(--font-display); /* Section headlines, Neue Montreal Regular. Derived from slide-h3. */
+  --text-web-h3: 600 22px/28px var(--font-text); /* DIN 2014 Demi. Feature and card titles. */
+  --text-web-body: 400 18px/29px var(--font-text); /* DIN 2014 Regular. Running text; keep the guide's generous ~1.6 leading. */
+  --text-web-small: 400 15px/23px var(--font-text); /* Captions, card body, footers. */
+  --text-label: 600 13px/16px var(--font-text); /* DIN 2014 Demi, uppercase, tracked. Eyebrows above headlines, nav, button text at small sizes. */
+  --text-stat: 400 64px/64px var(--font-text); /* DIN 2014 Regular. Hero numbers in sales material (96 Devices, 7 sq. ft.). DIN carries every number and spec. */
+  --text-stat-label: 400 30px/36px var(--font-text); /* DIN 2014 Regular, under or beside a stat; unit suffixes (sq. ft.) at half size. */
+}
+.slide-h1 {
+  font-family: var(--font-display);
+  font-size: 90px;
+  line-height: 85px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.slide-h2 {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 72px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.slide-h3 {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 52px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.slide-h4 {
+  font-family: var(--font-text);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.slide-body {
+  font-family: var(--font-text);
+  font-size: 22px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.slide-small {
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.web-display {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.web-h1 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 54px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.web-h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.web-h3 {
+  font-family: var(--font-text);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.web-body {
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 29px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.web-small {
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-text);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.stat {
+  font-family: var(--font-text);
+  font-size: 64px;
+  line-height: 64px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.stat-label {
+  font-family: var(--font-text);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}

@@ -1,0 +1,87 @@
+/* Signifi components: HTML/CSS patterns on top of tokens.css. Prefix: sg- */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Barlow:wght@300;400;600&display=swap");
+
+.sg { font-family: var(--font-text); color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; }
+.sg *, .sg *::before, .sg *::after { box-sizing: border-box; }
+
+/* Button */
+.sg-btn { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-text); font-weight: 600; font-size: 16px; line-height: 20px; letter-spacing: 0.02em; padding: 14px var(--space-5); border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out; }
+.sg-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.sg-btn--primary { background: var(--accent-fill); color: var(--on-accent); }
+.sg-btn--primary:hover { background: var(--accent-hover); }
+.sg-btn--dark { background: var(--premium-black); color: var(--on-dark); }
+.sg-btn--dark:hover { background: var(--gray-800); }
+[data-theme="dark"] .sg-btn--dark, .sg-on-dark .sg-btn--dark { background: var(--pure-white); color: var(--premium-black); }
+.sg-btn--outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+.sg-btn--outline:hover { background: var(--ink); color: var(--surface); }
+.sg-btn--text { background: transparent; color: var(--accent-text); padding-left: 0; padding-right: 0; }
+.sg-btn--text::after { content: "\2192"; transition: transform .15s ease-out; }
+.sg-btn--text:hover::after { transform: translateX(3px); }
+.sg-btn--sm { font-size: 14px; padding: 9px var(--space-4); }
+
+/* Section heading */
+.sg-heading { max-width: 760px; }
+.sg-eyebrow { display: block; font-family: var(--font-text); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-4); }
+.sg-heading__title { font-family: var(--font-display); font-weight: 500; color: var(--ink); margin: 0; }
+.sg-heading__body { font-family: var(--font-text); color: var(--ink-muted); margin: var(--space-6) 0 0; }
+
+/* The label type style is uppercase (type tokens cannot carry text-transform) */
+.label { text-transform: uppercase; }
+
+/* Stat */
+.sg-stats { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.sg-stat { display: flex; flex-direction: column; gap: var(--space-1); }
+.sg-stat__value { font-family: var(--font-text); font-weight: 400; font-size: 64px; line-height: 64px; color: var(--ink); }
+.sg-stat__unit { font-size: 0.45em; line-height: 1; margin-left: 0.15em; }
+.sg-stat__label { font-family: var(--font-text); font-size: 26px; line-height: 32px; color: var(--ink); }
+
+/* Feature grid */
+.sg-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7) var(--space-6); }
+.sg-feature__title { font-family: var(--font-text); font-weight: 600; font-size: 22px; line-height: 26px; margin: 0 0 var(--space-3); color: var(--ink); }
+.sg-feature__body { font-family: var(--font-text); font-size: 16px; line-height: 23px; color: var(--ink-muted); margin: 0; }
+@media (max-width: 900px) { .sg-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .sg-features { grid-template-columns: 1fr; } }
+
+/* Bullet list */
+.sg-bullets { list-style: none; margin: 0; padding: 0; font-family: var(--font-text); font-size: 18px; line-height: 28px; color: var(--ink); }
+.sg-bullets li { position: relative; padding-left: 18px; }
+.sg-bullets li + li { margin-top: var(--space-2); }
+.sg-bullets li::before { content: "\00B7"; position: absolute; left: 2px; font-weight: 600; }
+
+/* Hero panel (brochure cover) */
+.sg-hero { display: grid; grid-template-columns: 1fr 2fr; min-height: 420px; background: var(--premium-black); }
+.sg-hero__panel { background: var(--gradient-calm-red); color: var(--on-accent); padding: var(--space-6); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-7); }
+.sg-hero__logo { width: 160px; height: auto; display: block; }
+.sg-hero__title { font-family: var(--font-display); font-weight: 400; font-size: 36px; line-height: 42px; margin: 0; }
+.sg-hero__intro { font-family: var(--font-text); font-size: 17px; line-height: 26px; margin: var(--space-4) 0 0; }
+.sg-hero__media { background-size: cover; background-position: center; min-height: 100%; }
+
+/* Graphic element */
+.sg-shape { display: block; }
+.sg-q { width: 100%; aspect-ratio: 1; background: var(--gradient-calm-red); }
+.sg-q--tr { border-top-right-radius: 100%; }
+.sg-q--tl { border-top-left-radius: 100%; }
+.sg-q--br { border-bottom-right-radius: 100%; }
+.sg-q--bl { border-bottom-left-radius: 100%; }
+.sg-q--warm { background: var(--warm-white); }
+
+/* Product card */
+.sg-product { display: flex; flex-direction: column; background: var(--surface-alt); max-width: 360px; }
+.sg-product__media { aspect-ratio: 4 / 5; background: var(--gradient-mood); overflow: hidden; }
+.sg-product__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sg-product__body { padding: var(--space-5); }
+.sg-product__name { font-family: var(--font-display); font-weight: 500; font-size: 26px; line-height: 30px; margin: 0; color: var(--ink); }
+.sg-product__spec { font-family: var(--font-text); font-size: 15px; line-height: 23px; color: var(--ink-muted); margin: var(--space-2) 0 var(--space-4); }
+
+/* Themed containers paint their own ground. Zero specificity, so component fills still win. */
+:where([data-theme]) { background-color: var(--surface); color: var(--ink); }
+[data-theme="dark"] [data-theme="light"] .sg-btn--dark { background: var(--premium-black); color: var(--on-dark); }
+
+/* On red: the hero panel, or any red-filled container with .sg-on-red */
+.sg-hero__panel, .sg-on-red { --ink: var(--pure-white); --ink-muted: var(--pure-white); --ink-subtle: var(--pure-white); --accent-text: var(--pure-white); --surface: var(--signifi-calm-red); color: var(--on-accent); }
+.sg-hero__panel .sg-btn.sg-btn--dark, .sg-on-red .sg-btn.sg-btn--dark { background: var(--pure-white); color: var(--premium-black); }
+.sg-hero__panel .sg-btn.sg-btn--dark:hover, .sg-on-red .sg-btn.sg-btn--dark:hover { background: var(--warm-white); }
+.sg-hero__panel :focus-visible, .sg-on-red :focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
+
+/* On dark grounds set with .sg-on-dark */
+.sg-on-dark :focus-visible { outline: 2px solid var(--on-dark); outline-offset: 2px; }

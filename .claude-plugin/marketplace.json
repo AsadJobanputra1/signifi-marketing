@@ -1,0 +1,25 @@
+{
+  "name": "signifi-marketing",
+  "description": "Signifi marketing plugins for Claude Code",
+  "owner": {
+    "name": "Signifi Marketing"
+  },
+  "plugins": [
+    {
+      "name": "signifi-marketing",
+      "source": "./plugins/signifi-marketing",
+      "description": "Signifi marketing team: agent teams for decks, brochures, one-pagers, case studies and messaging guides, with Signifi's positioning, proof bank, personas, sales process and brand design system built in.",
+      "author": {
+        "name": "Signifi Marketing"
+      },
+      "category": "productivity",
+      "keywords": [
+        "signifi",
+        "marketing",
+        "sales",
+        "brand",
+        "agent-teams"
+      ]
+    }
+  ]
+}
