@@ -8,7 +8,7 @@ Status: **Confirmed** (safe to publish with caveat) · **Internal** (sales conve
 
 | Claim | Caveat | Source | Status |
 |---|---|---|---|
-| Global company with a Canadian HQ; established 2002 (20+ years); Signifi designs, builds, installs and services its own systems in-house | — | Asad, 15 Dec 2026 (Refrigerated BOPIS Locker guide P5) | Confirmed |
+| Global company with a Canadian HQ; established 2005 (20+ years); Signifi designs, builds, installs and services its own systems in-house | — | Asad, 15 Dec 2026 (Refrigerated BOPIS Locker guide P5); year corrected from 2002 to 2005 by Asad, 15 Dec 2026 | Confirmed |
 | Service scope: Signifi handles site review, white-glove delivery, installation, integration, staff training, service and remote support, all in-house with no third parties. The program is co-designed and co-planned with the customer's store operations team | Don't publish install, training or go-live times. 24/7 support and the service-depot count are not confirmed | Asad, 15 Dec 2026 (Refrigerated BOPIS Locker guide P9) | Confirmed |
 | Signifi patents: US 10,968,681 (smart locker system); US 11,875,628 (automatic asset management system); CA 3,186,806 (automatic bulk material dispensing system), all granted to Signifi Solutions Inc. | Say "Signifi patents in smart lockers, asset management and automated dispensing", with numbers where space allows. Never "patent pending". Never say or imply the cooling or the double-sided design is patented | Google Patents; Asad, 15 Dec 2026 (guide P6) | Confirmed |
 
