@@ -25,7 +25,7 @@ Deliverables never live inside the plugin. This skill records where they go.
    ```
 
 5. **Seed the work folder.** Don't overwrite anything that already exists.
-   - `<work>/STATUS.md`: headings `# Status`, `## Board`, `## Needs the user`, `## Claim problems`, `## Review summary`, `## Open conflicts`, and the line "Kept by the program-manager agent. Run /signifi-marketing:status to refresh."
+   - `<work>/STATUS.md`: headings `# Status`, `## Board`, `## Needs the user`, `## Claim problems`, `## Review summary`, `## Open conflicts`, and the line "Kept by the program-manager agent. Run /signifi-marketing:home to refresh."
    - `<work>/registry/deliverables.csv` with this header:
      `id,title,type,product_line,segment,audience,status,version,date,owner,final_location,local_path,design_system_version,notes`
    - `<work>/registry/README.md`:
@@ -45,4 +45,4 @@ Deliverables never live inside the plugin. This skill records where they go.
    - Chrome, for PDF export: `/Applications/Google Chrome.app` on macOS, or `chrome.exe` under Program Files on Windows.
    - `check_claims.py` should be on PATH while the plugin is enabled. Run `check_claims.py` with no arguments; it prints its usage.
 
-8. **Report** in a few lines: the work folder, the repo path, agent teams on or off, the tools. Then show the next commands: `/signifi-marketing:design-brief`, `/signifi-marketing:new-deck`, `/signifi-marketing:new-document`, `/signifi-marketing:status`.
+8. **Report** in a few lines: the work folder, the repo path, agent teams on or off, the tools. Then show the next commands: `/signifi-marketing:home` (start here), `/signifi-marketing:status`, `/signifi-marketing:document`, `/signifi-marketing:messaging-guide`.

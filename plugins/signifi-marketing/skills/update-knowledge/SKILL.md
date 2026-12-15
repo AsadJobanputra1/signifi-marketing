@@ -26,9 +26,9 @@ Below, `M` = `<repo_path>/plugins/signifi-marketing`.
 | Messaging, pillars, approved lines | `M/knowledge/product-lines/<line>/messaging-guide.md` and the short version `M/knowledge/company/messaging.md` |
 | An approved guide or sales-process draft | Keep the old file beside it as `<name>.<YYYY-MM-DD>.md`, then save the draft in its place, with the first line `> Signifi <doc>, version <YYYY-MM-DD>. This file is the source of truth; change it with /signifi-marketing:update-knowledge.` List the pillars, proof numbers and approved lines that changed. |
 | A new source file (PDF, deck, export) | Copy it into `M/knowledge/sources/` (`pdf/` for binaries); add a row to `M/knowledge/registry/sources.csv`; pull any new proof into the proof bank only with the user's approval |
-| A new product line | Copy `M/knowledge/product-lines/_TEMPLATE/` to `M/knowledge/product-lines/<slug>/`, fill its README, add the guide and a `sources.csv` row |
+| A new product line | Only with an approved guide from `/signifi-marketing:messaging-guide` (the guide comes first; see `WORKFLOW.md` Rules). Copy `M/knowledge/product-lines/_TEMPLATE/` to `M/knowledge/product-lines/<slug>/`, fill its README, save the guide as `messaging-guide.md`, and add a `sources.csv` row |
 | Brand / design system | Replace the files in `M/brand/` in place (keep `assets/`, and `tokens.css` in step with `tokens.json`). `brand/` holds only the current system: no archive or changelog |
-| A house rule | The agent or skill that applies it |
+| A house rule | The Rules section of `M/WORKFLOW.md` if it is shared; otherwise the agent, skill or `M/procedures/` file that applies it |
 
 Update the `version` and `updated` columns of the touched rows in `M/knowledge/registry/sources.csv`.
 
@@ -41,4 +41,4 @@ Update the `version` and `updated` columns of the touched rows in `M/knowledge/r
 
 ## 4. Knock-on effects
 
-Search the work folder (`work_folder` in the config) for documents that use the old fact. Check `copy.md`, `index.html`, slides and `brief.md`. List each one with its path and the line, and suggest re-running `content-writer` on it. Don't edit deliverables from this skill.
+Search the work folder (`work_folder` in the config) for documents that use the old fact. Check `copy.md`, `index.html`, slides and `brief.md`. List each one with its path and the line, and suggest re-running `content-writer` on it. Don't edit deliverables from this skill; changes to them go through `/signifi-marketing:document`.

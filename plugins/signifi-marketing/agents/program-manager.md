@@ -16,7 +16,7 @@ Input: the work folder path `<work>` (absolute). If you weren't given it, read `
    - List folders with only `index.html`, a PDF or deck files as "untracked".
    - Skip `registry/`.
    - Also read `<work>/registry/deliverables.csv`.
-2. **Read each document**: `brief.md`, `status.md`, `reviews/*`, and `copy.md` if present.
+2. **Read each document**: `brief.md`, `status.md` (including open change requests), `reviews/*` (`<who>-r<N>.md` and `summary-r<N>.md`), and `copy.md` if present.
 3. **Audit claims.**
    - Run `check_claims.py <file>` (on PATH from the plugin's `bin/`) on each `copy.md` and `index.html`. If Python is missing, apply the same rules by reading.
    - Compare every number and certification against `${CLAUDE_PLUGIN_ROOT}/knowledge/company/proof-bank.md`. Flag any number not in the bank, and any claim marked Open or Internal in public material.
@@ -30,6 +30,6 @@ Input: the work folder path `<work>` (absolute). If you weren't given it, read `
    - **Review summary:** per document, each persona's verdict and the one change, and whether the writer answered it.
    - **Open conflicts:** from the proof bank, unchanged until resolved.
 
-Stages: `brief` → `copy-draft` → `reviewed` → `copy-revised` → `designed` → `final-review` → `approved` → `published`. A document can't be `approved` while it has claim problems or unanswered "No" verdicts.
+Stages: `brief` → `copy-draft` → `reviewed` → `copy-revised` → `designed` → `final-review` → `approved` → `published`, plus `revising` while a change request is open (see `${CLAUDE_PLUGIN_ROOT}/WORKFLOW.md`, Rules). A document can't be `approved` while it has claim problems or unanswered "No" verdicts.
 
 Finish with a five-line summary: what moved, what's blocked, the top decision for the user.

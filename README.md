@@ -17,7 +17,32 @@ Then restart Claude Code and run:
 /signifi-marketing:setup
 ```
 
-Setup asks where your work should be saved (default: Downloads) and turns on agent teams.
+Setup asks where your work should be saved (default: Downloads) and turns on agent teams. After that, start any request with `/signifi-marketing:home`.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/signifi-marketing:home` | Start here: routes any request to the right command |
+| `/signifi-marketing:status` | The status board: stages, blockers, claim problems, decisions for you |
+| `/signifi-marketing:document` | Make, change, adapt or review any deck or collateral, or write just a brief |
+| `/signifi-marketing:messaging-guide` | Write, condense or review a messaging guide; review a sales process |
+| `/signifi-marketing:update-knowledge` | Change a fact, approval, source, product line or the brand |
+| `/signifi-marketing:setup` | Work folder, agent teams, tools |
+
+### Old command → new
+
+| Old command | Now |
+|---|---|
+| `new-deck`, `new-document` | `document` |
+| `review-document` | `document` (review mode) |
+| `design-brief` | `document` (brief only) |
+| `register-deliverable` | `home` ("register <piece>") |
+| `write-messaging-guide` | `messaging-guide` (`new` or `condense`) |
+| `review-messaging-guide` | `messaging-guide` (`review`) |
+| `review-sales-process` | `messaging-guide` (`sales-process`) |
+
+All commands are prefixed `/signifi-marketing:`.
 
 Examples of the marketplace source:
 
@@ -43,7 +68,7 @@ To change a fact, approve a customer name, add a product line or update the bran
 3. Run `/signifi-marketing:update-knowledge <what changed>`. It edits the files, bumps the version in `plugins/signifi-marketing/.claude-plugin/plugin.json` and offers a commit.
 4. Push or open a pull request. Teammates get the change with `/plugin marketplace update`.
 
-To change how the team works (agents, skills, house rules), edit `plugins/signifi-marketing/agents/`, `skills/` or `WORKFLOW.md` in the same way, and bump the version.
+To change how the team works (agents, skills, procedures, house rules), edit `plugins/signifi-marketing/agents/`, `skills/`, `procedures/` or `WORKFLOW.md` in the same way, and bump the version. Shared rules (reviewers, rounds, approvals) live once, in the Rules section of `WORKFLOW.md`.
 
 Check the plugin before pushing:
 
@@ -55,7 +80,7 @@ claude plugin validate .
 
 ```
 .claude-plugin/marketplace.json   the marketplace
-plugins/signifi-marketing/        the plugin (agents, skills, hooks, knowledge, brand, templates, bin)
+plugins/signifi-marketing/        the plugin (agents, skills, procedures, knowledge, brand, templates, bin)
 ```
 
 Deliverables are never stored here. They live in each user's work folder.

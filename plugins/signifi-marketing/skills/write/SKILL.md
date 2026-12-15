@@ -3,6 +3,7 @@ name: "write"
 description: Write or rewrite messages with purpose-driven resonance and vivid storytelling, centered on what the recipient gets and feels rather than what the sender does. Uses a feature → benefit → impact ladder and turns dry facts into short, concrete stories, prompting the user for the specific details a story needs. Use this skill whenever the user asks to draft, rewrite, polish, or respond to any one-to-one message, including sales outreach, follow-ups, cold emails, pitches, work emails, Slack or text messages, notes to family or friends, apologies, asks, thank-yous, bad news, or difficult conversations. Also use it for "how should I say this", "help me reply to", "make this land better", "make this less dry", "make this more compelling", and for product documentation, release notes, case studies, or announcements where the reader's outcome matters. Trigger even if the user never says "purpose", "story", or "resonance".
 argument-hint: "<message to draft or rewrite>"
 model: sonnet
+user-invocable: false
 ---
 
 # Purpose-Driven Communication

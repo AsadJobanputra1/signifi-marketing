@@ -22,6 +22,8 @@
 ## 4. Single-minded message
 <One sentence. The thing to remember if they remember nothing else. Use an approved line where one fits.>
 
+**Lever this piece pulls:** <one of dream outcome ↑ · likelihood ↑ · time delay ↓ · effort ↓ (`writing-principles.md` §9), and how>
+
 **Reasons to believe (max 3, from the proof bank, with caveat):**
 1. 
 2. 
@@ -40,7 +42,7 @@
 ## 7. Distribution and review
 **Public, sales-only or internal:** <public = anonymized customers, compare to "one-device-per-door cabled lockers"; sales-only or internal may name approved customers and Arc>
 **Scenario and lead pillars:** <retail / warehouse / airline; pillars 01–05>
-**Personas to review:** <1–3 files from knowledge/personas/, e.g. vp-store-ops, finance, it-security>
+**Reviewers:** <one buyer persona from knowledge/personas/, e.g. vp-store-ops> · second buyer only for a blocker: <finance / it-security, and why> · `rep` for sales material (see WORKFLOW.md, Rules)
 
 ## 8. Logistics
-**Owner / approver:** <names; Harry approves any new number> · **Review:** sales rep + the personas above · **Final file lives at:** <folder or link> (registered in the work folder's `registry/deliverables.csv`)
+**Owner / approver:** <names; Harry approves any new number> · **Review:** the reviewers above · **Final file lives at:** <folder or link> (registered in the work folder's `registry/deliverables.csv`)

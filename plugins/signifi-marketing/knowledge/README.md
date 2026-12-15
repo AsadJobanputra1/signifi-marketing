@@ -9,9 +9,9 @@ What the marketing team knows about Signifi. These files are the source of truth
 | `company/audiences.md` | Segments A–F and the buying committee, mapped to personas | Writing a brief |
 | `company/customers-and-competition.md` | Internal customer name → public label; Arc summary | Naming anyone |
 | `company/product.md` | Product, users, brand commitments, accessibility rules (older; the proof bank wins) | Design and positioning |
-| `company/writing-principles.md` | Feature → which means → benefit → impact; specifics; one ask | Writing anything |
+| `company/writing-principles.md` | Feature → which means → benefit → impact; specifics; one ask; the value equation | Writing anything |
 | `company/lessons-learned.md` | Standing preferences from building the Airline deck | Decks and ROI |
-| `product-lines/<line>/` | Messaging guide per product line (`hd-locker/` today), reference work, `_TEMPLATE/` | Every piece for that line |
+| `product-lines/<line>/` | Messaging guide per product line (`hd-locker/` today), reference work, `_TEMPLATE/`. A new line starts with its guide (`/signifi-marketing:messaging-guide`); `update-knowledge` then creates the folder | Every piece for that line |
 | `sales-process/sales-process-icp.md` | Stages, committee, ICP, qualification, offer ladder (all assumptions until confirmed) | Sales material, reviews |
 | `personas/` | One buyer per file, for `buyer-reviewer` | Reviews |
 | `sources/` | Raw inputs: Arc research, battlecard, retention analysis, brochure copy, PDFs | Research; never quote a number from here unless it is in the proof bank |

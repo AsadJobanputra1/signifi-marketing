@@ -1,6 +1,7 @@
 ---
 name: "minimalist-slide-design"
 description: "Design rules, imagery and speaker notes for any slides, deck, presentation or HTML slide page: one idea per slide, groups of 1/2/3/5, generous whitespace, vivid visuals, the user's brand. Use for pitch decks, report-to-slides and restyles."
+user-invocable: false
 ---
 
 # Minimalist Slide Design

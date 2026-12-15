@@ -36,5 +36,18 @@ First line says what this is about and the problem it solves. Readers switch in 
 ## 8. Dense and high-signal
 Cut anything that only makes Signifi look good. Cut set-up sentences. If a line doesn't change what the reader knows, feels or does, delete it.
 
+## 9. Value equation
+From Alex Hormozi, *$100M Offers*:
+
+**Value = (Dream outcome × Perceived likelihood of achievement) ÷ (Time delay × Effort & sacrifice)**
+
+Raise the top two, lower the bottom two:
+- **Dream outcome:** the result the reader actually wants, in their terms (a calm shift start, a loss line that drops), not our feature.
+- **Perceived likelihood:** proof they will get it: peer customers, sourced numbers, a pilot with a scorecard.
+- **Time delay:** how soon they see it: first week, first audit, payback period.
+- **Effort & sacrifice:** what it costs them beyond money: IT work, training, floor space, change to the routine.
+
+Each piece pulls one lever hardest (its brief names it). Every claim behind a lever still needs a proof-bank row.
+
 ## Avoid
 Sender-centred openers, feature lists without "which means", hype adjectives (revolutionary, seamless, amazing), invented proof, Signifi as hero, manufactured urgency.

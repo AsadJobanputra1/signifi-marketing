@@ -32,9 +32,12 @@ Check:
 - **Credibility.** Are numbers sourced and caveated? Would I believe them? Is anything too good to be true?
 - **Clarity.** Can I get each section's point in five seconds? Is there jargon without a payoff?
 - **My fears.** Does it answer them? For example: a stalled rollout, another system to support, unvetted hardware on the network, savings that never show up, tracking employees.
+- **Value.** Is the outcome big enough for me to care, do I believe I'll actually get it, how soon would I see it, and how much work is it for me and my team?
 - **Next step.** Is the ask small and safe enough that I'd say yes?
 
-## Output: `<doc>/reviews/<p>.md` (add `-r2` and so on for later rounds)
+## Output: `<doc>/reviews/buyer-<p>-r<N>.md`
+
+N is the round the lead gives you. In round 2, review only the sections the lead lists.
 
 ```
 # <Persona name, title> — review of <doc>

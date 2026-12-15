@@ -9,6 +9,7 @@ Score 1 (poor) to 5 (ready). Give a slide id for anything below 4.
 | Committee coverage for this stage's blockers | | |
 | Objections answered (cost, space, IT/security, adoption, status quo) | | |
 | Competitive framing safe for public use | | |
+| Value equation: big outcome, believable, fast, low effort for the buyer; the brief's lever lands | | |
 | Proof: peer evidence early, every number sourced | | |
 | Talk track: notes, transitions, timing fit the slot | | |
 | Nothing I couldn't defend (claims, names, certifications) | | |

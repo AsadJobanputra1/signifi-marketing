@@ -29,9 +29,12 @@ Input: a document folder `<doc>/` (absolute path). The plugin is at `${CLAUDE_PL
 - **Committee coverage.** Is there a slide, section or note for each role who can block this stage? IT and InfoSec matter at stage 6, finance at stages 9–10.
 - **Objections.** Are the five common ones answered: cost, space, IT/security, adoption, "we already have a process"? Is the competitive comparison safe to say in public?
 - **Talk track (decks).** Do the speaker notes give you something to say, a transition and timing? Does the total time fit the slot?
+- **Value.** Can I show the buyer a big outcome, make them believe they'll get it, and show it comes fast and with little effort on their side? Which of the four levers is weakest?
 - **Risk.** Any claim you'd be embarrassed to defend? Any number outside the proof bank? Any unapproved customer name? Any "certified"?
 
-## Output: `<doc>/reviews/sales-rep-r<N>.md`
+## Output: `<doc>/reviews/rep-r<N>.md`
+
+N is the round the lead gives you. In round 2, review only the sections the lead lists.
 
 Follow the rubric:
 

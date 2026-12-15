@@ -1,5 +1,5 @@
 # <Product line> messaging guide
-> Owner: <name> · Version <n> · <date> · Live: <Claude link> · Target length: one screen per section, ~900 words total. Detail (full quote bank, ROI math, scripts) goes in `messaging-guide.appendix.md`.
+> Owner: <name> · Version <n> · <date> · Target length: one screen per section, ~900 words total. Detail (full quote bank, ROI math, scripts) goes in `messaging-guide.appendix.md`.
 
 ## Core idea
 **One sentence:** <what changes for the customer, in their words>
@@ -16,6 +16,16 @@ For <who> who <pain>, <product> is <category> that <key benefit>. Unlike <altern
 ## Pillars (3–5): the ladder
 | Pillar | Feature (proof) | Which means (benefit) | Impact (what they feel / how they're seen) | Approved line |
 | --- | --- | --- | --- | --- |
+
+## Value levers
+Value = (Dream outcome × Perceived likelihood) ÷ (Time delay × Effort & sacrifice). See `knowledge/company/writing-principles.md` §9.
+
+| Lever | Raise / lower | What we say | Proof | Pillar |
+| --- | --- | --- | --- | --- |
+| Dream outcome | Raise | | | |
+| Perceived likelihood of achievement | Raise | | | |
+| Time delay | Lower | | | |
+| Effort & sacrifice | Lower | | | |
 
 ## By audience (one line each)
 | Role | Lead pillar | Their line |

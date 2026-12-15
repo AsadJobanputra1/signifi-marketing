@@ -1,6 +1,7 @@
 # Status: <document name>
 
-**Stage:** brief | copy-draft | reviewed | copy-revised | designed | final-review | approved | published
+**Stage:** brief | copy-draft | reviewed | copy-revised | designed | final-review | approved | published | revising
+**Version:** 1
 **Updated:** <date time> by project-lead
 **Final file:** (after publish)
 
@@ -9,11 +10,15 @@
 | --- | --- | --- | --- | --- |
 | 1 | Outline frozen | project-lead | | |
 
+## Change requests
+| Date | Asked for | Section ids | Re-enter at | Done? |
+| --- | --- | --- | --- | --- |
+
 ## Claims needing approval
 - 
 
 ## Reviews and how they were answered
-| Round | Reviewer (persona / rep) | Verdict | The one change | Answered? |
+| Round | Reviewer (`<who>-r<N>.md`) | Verdict | The one change | Answered? |
 | --- | --- | --- | --- | --- |
 
 ## Claims check

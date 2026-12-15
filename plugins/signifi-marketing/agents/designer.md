@@ -66,6 +66,8 @@ Update `<doc>/status.md`:
 - Checks you ran and how.
 - Open design questions.
 
+For a change request, change only the section or slide ids the lead lists.
+
 In a team, message the lead when each batch of slides is built: ids, placeholders, anything that didn't fit. On review findings, fix them and reply per finding.
 
 Finish with a short report: files, checks run, anything the writer or user must decide.

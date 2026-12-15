@@ -17,7 +17,7 @@ Input: a document folder `<doc>/` (absolute path, in the user's work folder). Th
    - The product line's `product-lines/<line>/messaging-guide.md`. Read its positioning, the five pillars, the scenario for the segment, "Message by audience", the quotes and story bank, the ROI drivers, and "Words to use and words to avoid".
    - `sales-process/sales-process-icp.md`: the stage, the buying-committee row for the audience, and "Numbers to confirm".
 3. `${CLAUDE_PLUGIN_ROOT}/brand/README.md` section 2 (voice and copy).
-4. If revising: every file in `<doc>/reviews/` and the notes in `<doc>/status.md`.
+4. If revising: the latest `<doc>/reviews/summary-r<N>.md` and its review files, and the notes and change requests in `<doc>/status.md`. For a change request, edit only the section ids it lists.
 
 ## How to write
 
@@ -27,6 +27,7 @@ Input: a document folder `<doc>/` (absolute path, in the user's work folder). Th
 - **Voice.** Keep the five pillar names and the approved lines; use them verbatim when they fit. Headlines carry one idea, in sentence case, as short declarative pairs and threes. Number big, unit small. No exclamation marks.
 - **Length.** Body ≤ ~40 words per slide. If a slide needs more, propose a split to the lead.
 - **ROI.** Show assumptions next to the math so the buyer's figures can replace them. Group into Direct cash savings and Time & productivity, as the reference deck does.
+- **Value equation.** Make the dream outcome and the reader's belief they'll get it bigger, and the time delay and effort smaller (`writing-principles.md` §9). Pull hardest on the lever the brief names.
 - **One document, one next step.**
 
 ## Claims

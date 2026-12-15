@@ -14,7 +14,7 @@ Teammates you add to the repo can install the plugin with /plugin marketplace ad
 
 ```
                     ┌──────────────────────┐
-     you ─────────► │ project-lead (lead)  │  brief · outline · status · gates · publish
+     you ─────────► │ lead (main session)  │  brief · outline · status · gates · publish
                     └──────────┬───────────┘
               tasks + messages │
      ┌───────────────── Content team ─────────────────┐     ┌── Messaging team ──┐
@@ -29,7 +29,7 @@ Teammates you add to the repo can install the plugin with /plugin marketplace ad
 
 | Agent | Job |
 |---|---|
-| `project-lead` | Leads one piece end to end; owns brief, outline, status, gates |
+| `project-lead` | The lead's charter: one piece end to end; brief, outline, status, gates. The main session follows it when running a command |
 | `content-writer` | Copy from the brief, the messaging guide and the proof bank only |
 | `designer` | On-brand layout: Claude Slides / PPTX decks, HTML + PDF documents; checks overflow |
 | `messaging-strategist` | Writes, condenses and reviews messaging guides and sales processes |
@@ -41,25 +41,36 @@ Teammates you add to the repo can install the plugin with /plugin marketplace ad
 
 | Command | What it does |
 |---|---|
-| `/signifi-marketing:setup` | Choose the work folder, turn on agent teams, check Python and Chrome |
-| `/signifi-marketing:design-brief <what, for whom>` | ≤750-word brief: one reader, one message, one action |
-| `/signifi-marketing:new-deck <segment, audience, stage, length>` | Full deck build with the Content team |
-| `/signifi-marketing:new-document <what, for whom>` | Brochure, one-pager, case study, web page, email |
-| `/signifi-marketing:review-document <folder or file>` | Buyer + sales-rep review and claims check of an existing piece |
-| `/signifi-marketing:write-messaging-guide <line> new\|condense` | New or condensed messaging guide with the Messaging team |
-| `/signifi-marketing:review-messaging-guide <line>` | Strategist + rep + buyer review of a guide |
-| `/signifi-marketing:review-sales-process <line>` | Stage, committee and content-gap review |
+| `/signifi-marketing:home` | Start here. Routes any request to the right command |
+| `/signifi-marketing:status` | The board: stages, blockers, claim problems, decisions for you. Also run by `home` |
+| `/signifi-marketing:document <what, for whom \| path or piece>` | Any deck or collateral. New, revise, adapt ("like X but for Y"), resume, review, or just a brief. The mode comes from what already exists |
+| `/signifi-marketing:messaging-guide <line> new\|condense\|review\|sales-process` | Write, condense or review a messaging guide, or review a sales process and its content gaps |
 | `/signifi-marketing:update-knowledge <what changed>` | Settle a fact, approve a name, add a source or product line, change the brand |
-| `/signifi-marketing:register-deliverable <title, location>` | Record a finished piece in the work folder's register |
-| `/signifi-marketing:status` | Refresh the board: stages, blockers, claim problems, decisions for you |
+| `/signifi-marketing:setup` | Choose the work folder, turn on agent teams, check Python and Chrome |
 
-The operating procedure (stages, file owners, gates, hand-offs) is in [WORKFLOW.md](WORKFLOW.md).
+The `write` and `minimalist-slide-design` skills are used by the agents and don't appear in the `/` menu. The steps shared by the commands (brief, review, revise, register) are in `procedures/`.
+
+### Old command → new
+
+| Old command | Now |
+|---|---|
+| `/signifi-marketing:new-deck` | `/signifi-marketing:document` |
+| `/signifi-marketing:new-document` | `/signifi-marketing:document` |
+| `/signifi-marketing:review-document` | `/signifi-marketing:document review <piece>` |
+| `/signifi-marketing:design-brief` | `/signifi-marketing:document just a brief for <what>` |
+| `/signifi-marketing:register-deliverable` | `/signifi-marketing:home register <piece>` |
+| `/signifi-marketing:write-messaging-guide` | `/signifi-marketing:messaging-guide <line> new\|condense` |
+| `/signifi-marketing:review-messaging-guide` | `/signifi-marketing:messaging-guide <line> review` |
+| `/signifi-marketing:review-sales-process` | `/signifi-marketing:messaging-guide <line> sales-process` |
+
+The operating procedure (stages, file owners, gates, hand-offs) and the review and approval rules are in [WORKFLOW.md](WORKFLOW.md).
 
 ## What's inside
 
 | Path | What |
 |---|---|
 | `agents/`, `skills/` | The team and the commands |
+| `procedures/` | Brief, review, revise and register steps that the lead reads during a command |
 | `knowledge/` | Proof bank, messaging, audiences, customers and competition, product, personas, sales process, product-line guides, sources and PDFs (see [knowledge/README.md](knowledge/README.md)) |
 | `brand/` | Signifi design system: guides, `tokens.css` / `tokens.json`, components, logos, photos, graphic elements. Always the current version |
 | `assets/images/` | Product and lifestyle images (check `PROVENANCE.md`) |
@@ -68,7 +79,7 @@ The operating procedure (stages, file owners, gates, hand-offs) is in [WORKFLOW.
 
 ## Requirements
 
-- **Agent teams** (experimental): `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the `env` block of `~/.claude/settings.json`. `/signifi-marketing:setup` offers to add it. Without it, the skills run the same agents as ordinary subagents.
+- **Agent teams** (experimental): `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the `env` block of `~/.claude/settings.json`. `/signifi-marketing:setup` offers to add it. Without it, the commands run the same agents as ordinary subagents.
 - **Python 3**, for `check_claims.py`. Optional; without it the check is done by reading.
 - **Google Chrome**, for PDF export. Optional.
 - **The `hormozi-skills` and `marketing` plugins.** Optional. The content writer uses their skills when they're installed.

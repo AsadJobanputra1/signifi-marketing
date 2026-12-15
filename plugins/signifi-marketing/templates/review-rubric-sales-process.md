@@ -10,6 +10,7 @@
 | Assumptions have status, confidence and a way to validate | | |
 | Numbers to confirm match the messaging guide's proof bank | | |
 | Offer ladder terms are clear; open points named with owners | | |
+| Each stage's offer raises value: shorter time to a result and less buyer effort (proof station, pilot) | | |
 | Competitive plan is realistic and safe to say | | |
 | Differences from the shared default are explicit | | |
 
