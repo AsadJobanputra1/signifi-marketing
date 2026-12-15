@@ -1,6 +1,6 @@
 # <Product line> messaging guide
 > Owner: <name> · Version <n> · <date> · Slug `<slug>` · ROI math, research, scripts and the full quote bank: `messaging-guide.appendix.md`.
-> Everything in this guide is usable as written. Anything not yet known is left out; open items live in the project's `status.md` (see `WORKFLOW.md`, Rules).
+> Everything in this guide is usable as written. Anything not yet known is left out, and so is an optional section with nothing true to say; open items live in the project's `status.md` (see `WORKFLOW.md`, Rules).
 
 ## For the <primary buyer>, in one minute
 <The situation today, in two or three plain sentences, with its proof.>
@@ -49,9 +49,27 @@ For <who> who <pain>, <product> is <category> that <key benefit>. Unlike <altern
 - **Benefit:** <what the customer can now do or avoid>
 - **Advantage:** <why Signifi over the alternatives (a staffed counter, conventional products), with proof>
 
+## Who it's for
+**Ideal customer:** <segment, size or volume, and the situation that makes them a fit>
+**Qualifiers:** <what must be true for a good fit, one line each>
+**Disqualifiers:** <who it's not for, and the signs a deal won't close>
+
+## How it works
+1. <What the end user does or sees first.>
+2. (3–5 steps, from the end user's point of view, in plain words)
+
+**What the customer provides:** <space, power, network, staff time, data: whatever the site must bring>
+
 ## Before → after 
 | | Before | After |
 | --- | --- | --- |
+
+## Alternatives (optional)
+What the buyer could do instead, including nothing, and why we win with proof.
+
+| Alternative | What it looks like | Why we win | Proof |
+| --- | --- | --- | --- |
+| Do nothing | | | |
 
 ## Pillars: the ladder
 3–5 communication pillars.
@@ -74,9 +92,19 @@ Value = (Dream outcome × Perceived likelihood) ÷ (Time delay × Effort & sacri
 | Time delay | Lower | | | |
 | Effort & sacrifice | Lower | | | |
 
+## Discovery questions
+4–6 questions a rep asks to surface the problem and what it costs. Open questions, in the buyer's words.
+1. <question> → <what the answer tells the rep>
+
 ## Objections
 | Objection | Answer | Proof | Don't say |
 | --- | --- | --- | --- |
+
+## Price, pilot and timeline talk track (optional)
+What a rep says when asked about price, a pilot or how long it takes, even if the answer is "we size it on your numbers".
+- **Price:** <what we say>
+- **Pilot:** <what we say>
+- **Timeline:** <what we say>
 
 ## The one ask
 "<the ask>"

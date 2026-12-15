@@ -60,8 +60,20 @@ For **grocers growing online orders**, whose orders wait in carts while drivers 
 - **Benefit:** staff load once, when it suits the store, and move on. Drivers walk up, scan and go in under 6 minutes (P1), so they fit in more deliveries per hour and stop competing with shoppers in the same lines. Customers get their order on time, complete and at temperature, and order again. The grocer gets associates back on the floor and fewer wrong, late and cancelled orders.
 - **Advantage:** a counter needs an associate for every handover, one at a time, plus space for the staged carts; lockers hand over in parallel. Unlike conventional refrigerated lockers, Signifi's have doors on both sides, three temperature zones in one unit, and cooling engineered for doors that open all day. Signifi has designed, built, installed and serviced its own systems for 20+ years (P5), holds patents in smart lockers (P6), and shows every locker live in SignifiVISION™ (P8).
 
-**Who collects:** the grocer's own delivery, any delivery app's driver (works with drivers from Instacart, Uber Eats and DoorDash), or the customer.
-**Where it fits:** indoor grocery stores. Not for outdoor or unattended sites, or for non-grocery storage.
+## Who it's for
+- **Ideal customer:** national and regional grocery chains with a growing online order business.
+- **Qualifiers:** listed on Instacart at least, with orders collected at the store by delivery-app drivers, the grocer's own delivery or customers; indoor space for lockers in a spot that's convenient for pickup.
+- **Who collects:** the grocer's own delivery, any delivery app's driver (works with drivers from Instacart, Uber Eats and DoorDash), or the customer.
+- **Not for:** single independent stores; grocers not on any delivery app; outdoor or unattended sites; non-grocery storage.
+
+## How it works
+1. A customer orders on Instacart, another delivery app or the grocer's own app.
+2. Staff pick the order, scan each bag and load it into its compartment from the back: ambient, refrigerated or frozen.
+3. The driver (or the customer) arrives at the store and scans a QR code or enters the order number at the locker.
+4. The doors for that order open, and they take every bag.
+5. The driver delivers the order to the customer; a customer collecting their own order takes it to their car.
+
+**What the grocer provides:** indoor space for the lockers in a convenient pickup spot: a wall opening for the double-sided unit, or floor space for a single-sided unit where a wall opening isn't practical.
 
 ## Before → after
 | | Before | After |
@@ -71,6 +83,12 @@ For **grocers growing online orders**, whose orders wait in carts while drivers 
 | Orders waiting | Carts and totes crowd the back; bags go to the wrong driver or get left behind | Each order sits in its own compartments, and its code opens only its doors |
 | Cold and frozen items | Warm up in the cart and on the walk out | Held at temperature until the moment of collection |
 | The evening rush | Drivers queue, and the delivery promise slips | Orders are loaded ahead of the window, and drivers collect in parallel |
+
+## Alternatives
+| Alternative | What it looks like | Why we win | Proof |
+| --- | --- | --- | --- |
+| Doing nothing: a staffed counter and cart runs | Orders staged in carts and totes; an associate runs each one out while drivers wait | Lockers hand over in parallel with no associate at the handover, and cold items stay cold until pickup | P1, P2 |
+| Conventional refrigerated lockers | One loading and collection side; doors opening all day let humid air in | Doors on both sides, three temperature zones in one unit, cooling engineered for doors that open all day, and live data in SignifiVISION™ | P5, P6, P8 |
 
 ## Pillars: the ladder
 Five communication pillars. Each runs feature → which means → impact.
@@ -94,6 +112,13 @@ Value = (Dream outcome × Perceived likelihood) ÷ (Time delay × Effort & sacri
 | Effort & sacrifice | Lower | Signifi does the site review, install and integration. Staff scan each bag and load its compartment. Drivers scan one code. | P5 | Fewer errors, fewer returns; Intelligent operations, enterprise-grade security |
 
 **Use it in any piece:** open with the dream outcome, prove likelihood early (P1 first), and close on how easy it is to start, then the walkthrough.
+
+## Discovery questions
+- What's your average driver wait per order, and what is it at the peak?
+- How does the store handle online orders today: who picks, stages and runs them out?
+- When an order is ready before the driver arrives, where does it sit?
+- What happens when the driver or the customer never shows up?
+- If an order has ice cream or fresh produce in it and has to wait, what happens to it? How often does it go bad?
 
 ## Objections
 | Objection | Answer | Proof | Don't say |

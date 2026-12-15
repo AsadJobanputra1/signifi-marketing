@@ -11,7 +11,7 @@ A good brief is short and single-minded: one reader, one message, one action. It
    - `templates/design-brief.md`;
    - `knowledge/company/writing-principles.md`, including the value equation;
    - `knowledge/company/audiences.md` (segments and personas);
-   - the product line's `knowledge/product-lines/<line>/messaging-guide.md` (one-minute summary, the problem in depth, story bank, proof bank, "Communication Pillars by Role", value levers). If the line has no guide, stop: per Rules, the guide comes first, with `/signifi-marketing:messaging-guide`;
+   - the product line's `knowledge/product-lines/<line>/messaging-guide.md` (one-minute summary, the problem in depth, who it's for, how it works, story bank, proof bank, "Communication Pillars by Role", value levers). If the line has no guide, stop: per Rules, the guide comes first, with `/signifi-marketing:messaging-guide`;
    - the reader's buying-committee row in `knowledge/sales-process/sales-process-icp.md`;
    - `knowledge/company/proof-bank.md`.
 

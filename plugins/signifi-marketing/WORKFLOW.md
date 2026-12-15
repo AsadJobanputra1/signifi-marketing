@@ -70,6 +70,7 @@ Every command, procedure and agent follows these. Other files point here instead
 - **Messaging guides.** A guide follows `templates/messaging-guide.md`.
   - No length cap: it carries as much depth as content creators need, but every section stays scannable (tables, short lines) and no section restates another. ROI math, research, scripts and long quote banks go in `messaging-guide.appendix.md`.
   - No placeholders: a guide holds only what is known and usable. Anything unknown is left out, with no `[add: …]`, `[confirm: …]`, `[decide: …]` or `[draft]` markers, so placeholders never reach decks and brochures. Proof rows are Confirmed, Public source or Anecdote only. Open questions and gaps go in the project's `status.md`, under "Open items".
+  - Optional sections: the sections the template marks "(optional)" are left out entirely when there's nothing true to say, never kept as a placeholder. Their absence is not a review finding.
 - **Stages.** A document moves `brief` → `copy-draft` → `reviewed` → `copy-revised` → `designed` → `final-review` → `approved` → `published`. `revising` means a change request is open on an existing piece (see `procedures/revise.md`); `status.md` names the change, the affected section ids and the stage the work re-enters at.
 
 ## Stages (document)

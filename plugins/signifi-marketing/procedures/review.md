@@ -23,7 +23,7 @@ Create an agent team (or use parallel subagents if teams are off). Give each rev
 | Artifact | Reviewers | Rubric |
 |---|---|---|
 | Document | one `buyer-<persona>` (`signifi-marketing:buyer-reviewer`), a second only for a named blocker; `rep` (`signifi-marketing:sales-rep-reviewer`) for sales material | `templates/review-rubric-customer.md`, `templates/review-rubric-sales.md` |
-| Messaging guide | `strategist` (`signifi-marketing:messaging-strategist`): craft, the template's sections, scannability, no placeholders, the ladder, the value levers, and contradictions with other lines and with the proof bank. `rep`: can a rep run a first meeting and a leadership pitch from this page alone? `buyer-<persona>` with the line's primary buyer: do I recognise my problem, and do I believe the claims? | `templates/review-rubric-messaging.md` |
+| Messaging guide | `strategist` (`signifi-marketing:messaging-strategist`): craft, the template's sections (optional ones scored only when present), scannability, no placeholders, the ladder, the value levers, and contradictions with other lines and with the proof bank. `rep`: can a rep qualify the account, run a first meeting and a leadership pitch from this page alone? `buyer-<persona>` with the line's primary buyer: do I recognise my problem, and do I believe the claims? | `templates/review-rubric-messaging.md` |
 | Sales process | `strategist`: structure, gaps, and consistency with the line's messaging guide and the proof bank. `rep`: is each stage workable, are the exit criteria checkable, is the offer ladder sellable? | `templates/review-rubric-sales-process.md` |
 
 Have reviewers challenge each other's top three issues once. Each writes `reviews/<who>-r<N>.md`.
