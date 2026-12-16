@@ -4,7 +4,9 @@ Signifi's design system for sales presentations, brochures and the website. It t
 
 > **Brand vision:** A world where access to physical products and services is as intelligent and effortless as digital access.
 
-**Start here:** read this brand book, then **Layout and content principles** (how any slide, web section or panel is composed), then the section for what you are making: **Presentations**, **Brochures** or **Web**. Colors, type and spacing come from `tokens.json` (compiled to `tokens.css`). Never type hex values by hand. Shared component styles are in `components/bundle.css`. Logos, graphic elements and product photos are under Assets.
+**Start here:** read this brand book, then **Layout and content principles** (how any slide, web section or panel is composed), then the section for what you are making: **Presentations**, **Brochures** or **Web**. Colors, type and spacing come from `tokens.css`. Never type hex values or sizes by hand. Shared component styles are in `components/bundle.css`, slide layouts are in `slides/`, and logos, graphic elements and product photos are under Assets. To see all of it at once, open the brand preview (`preview.html`; see **Brand preview** below).
+
+**Tokens.** `tokens.css` is the only place a token's value is written. Change it by hand through `/signifi-marketing:update-knowledge`, then have a reviewer check the change before it is committed: every `var(--…)` used in `components/`, `slides/` and `preview.html` still exists, light and dark values are both set, and the contrast notes in the comments still hold. Other files name tokens; they never repeat their values.
 
 ---
 
@@ -50,7 +52,7 @@ The logo is the most visible brand asset, so it is applied the same way everywhe
 
    Download the file and place it in the deck, document or page; don't hotlink it from a final deliverable. Before using it, look at the image to see which version it is (dark wordmark for light grounds, or white for dark grounds), and follow the color rules below. If it doesn't match the ground, use the matching SVG from Assets instead.
 
-**The logo is part of every template.** Slide decks and brochures carry the logo in the slide master and page template, not pasted slide by slide. See the logo placement tables in **Presentations** and **Brochures**.
+**The logo is part of every template.** PowerPoint decks and InDesign brochures carry the logo in the slide master and page template, not pasted slide by slide. Claude Slides and HTML decks have no master: there the footer logo is placed on every slide as `<img class="slide-logo">`, per `slides/LAYOUTS.md`. See the logo placement tables in **Presentations** and **Brochures**.
 
 **Colors (from Primary Logo Usage on Colors):**
 - On **Pure White** and **Warm White**: black wordmark with the red accent (`signifi-logo.svg`).
@@ -89,47 +91,44 @@ The palette is mostly monochrome with one confident red. **White and black do th
 **Gradients:** use only `gradient-calm-red` and `gradient-mood`, with their approved stops and direction. No extra colors, no dramatic or steep transitions.
 
 **Accessibility:**
-- `signifi-red` text on white measures **4.48:1**, just under the 4.5:1 AA threshold. Use it for large text only: 24px+, or 18.66px+ at bold 700 (DIN Demi 600 doesn't count as bold here). For red links or body emphasis use `accent-text` (Calm Red, 7.3:1).
+- `signifi-red` text on white measures **4.48:1**, just under the 4.5:1 AA threshold. Use it for large text only: 24px+, or 18.66px+ at bold 700 (Barlow SemiBold 600 doesn't count as bold here). For red links or body emphasis use `accent-text` (Calm Red, 7.3:1).
 - White on flat `signifi-red` also measures 4.48:1, so it's for large text only. Primary buttons fill with `accent-fill` (`red-600`, #D22A45), where white measures 5.05:1, and hover to `accent-hover` (7.25:1). On the Calm Red gradient, white text is fine at any size over its darker half.
 - `gray-600` / `ink-subtle` (3.86:1 on white) is for large text (24px+, or 18.66px+ at bold 700) and decoration only. On Premium Black it measures 4.84:1 and works at any size.
 
 ## 5. Typography
 
-Two families. Neue Montreal speaks; DIN 2014 explains.
+Two families. Inter Tight speaks; Barlow explains. Both are free Google Fonts, so they are the brand faces everywhere: slides, brochures, print and the web.
 
 | Family | Token | Weights | Use |
 | --- | --- | --- | --- |
-| **Neue Montreal** (primary) | `--font-display` | Regular 400, Medium 500 | Headlines and key brand statements. *Modern. Confident. Precise.* |
-| **DIN 2014** (secondary) | `--font-text` | Light 300, Regular 400, Demi 600 | Body copy, subheadings, numbers, product specs, supporting information. *Precise. Functional. Reliable.* |
+| **Inter Tight** (primary) | `--font-display` | Regular 400, Medium 500 | Headlines and key brand statements. *Modern. Confident. Precise.* |
+| **Barlow** (secondary) | `--font-text` | Light 300, Regular 400, SemiBold 600 | Body copy, subheadings, numbers, product specs, labels, supporting information. *Precise. Functional. Reliable.* |
 
-**The type rules** (1920×1080 canvas, from the guide). These styles are compiled as classes: `.slide-h1` … `.slide-small`.
+**The type styles.** Sizes, leading and weights live only in `tokens.css` (the `--text-*` variables and the matching classes). Use the style by name; don't copy its numbers.
 
-| Style | Face | Size / leading |
+| Style | Face | Use |
 | --- | --- | --- |
-| H1 | Neue Montreal Medium | 90 / 85 |
-| H2 | Neue Montreal Medium | 64 / 72 |
-| H3 | Neue Montreal Regular | 44 / 52 |
-| H4 (subheading) | DIN 2014 Demi | 30 / 36 |
-| Body | DIN 2014 Regular | 22 / 36 |
-| Small body | DIN 2014 Regular | 16–18 / 28 |
+| `slide-h1` | Inter Tight Medium | Cover titles and cover statements |
+| `slide-h2` | Inter Tight Medium | Section openers, key brand statements |
+| `slide-h3` | Inter Tight Regular | Slide headlines, brochure headlines |
+| `slide-h4` | Barlow SemiBold | Subheadings, feature titles |
+| `slide-body` | Barlow Regular | Body copy on slides and brochure panels |
+| `slide-small` | Barlow Regular | Feature descriptions, captions, footnotes: the smallest text on a slide |
+| `stat`, `stat-label` | Barlow Regular | Numbers and their labels on brochure panels |
+| `--text-slide-stat`, `--text-slide-stat-sm`, `--text-slide-stat-hero` | Barlow Regular | Numbers on slides: a stat row, a stacked column, or one hero number |
+| `--text-slide-number` | Barlow Light | The section number on a numbered section opener |
+| `web-display` … `web-small`, `label` | as above | The screen scale, derived from the same ratios (see Web) |
 
 - Put **40px** (`space-6`) between a headline block and its body.
 - Headlines are tight (H1 leading is *less* than its size) and set left-aligned, ragged right, never justified or centred in body layouts.
-- All numbers, specs and data use DIN 2014. That includes stats set in a headline.
-- The **Web** styles (`web-display` … `label`) are a smaller scale derived from the same ratios for screen reading distance.
+- All numbers, specs and data use Barlow. That includes stats set in a headline.
+- Nothing on a slide is smaller than `slide-small`.
 
-**Fonts:** Neue Montreal and DIN 2014 stay the brand faces. Both are commercial (Neue Montreal: Pangram Pangram; DIN 2014: ParaType). Use them wherever they're licensed and installed. When they aren't available, use these alternatives, in this order:
-
-| Brand face (primary) | Web alternative (Google Fonts) | PowerPoint alternative (Microsoft 365) | Last resort |
-| --- | --- | --- | --- |
-| **Neue Montreal** Regular / Medium | **Inter Tight** 400 / 500: same neo-grotesk build and tight spacing | **Aptos** (Regular; SemiBold for Medium), the Microsoft 365 default; then **Segoe UI** (Windows) / **Helvetica Neue** (Mac) | Arial |
-| **DIN 2014** Light / Regular / Demi | **Barlow** 300 / 400 / 600: DIN-style construction with matching weights | **Bahnschrift** (Light / Regular / SemiBold), built on DIN 1451; or **Grandview** (Regular / Bold) when you need italics | Arial |
-
-- The token stacks follow this order: `--font-display` = Neue Montreal → Inter Tight → Aptos → Segoe UI → Helvetica Neue → Arial; `--font-text` = DIN 2014 → Barlow → Bahnschrift → Grandview → Arial.
-- Web fallback stylesheet: `https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Barlow:wght@300;400;600&display=swap`
-- Aptos, Bahnschrift and Grandview are Microsoft 365 cloud fonts. Office on Windows and Mac downloads them automatically, and Bahnschrift also ships with Windows 10 and 11. They're licensed for use inside Office, so use them in decks and documents, not on the website.
-- Alternatives run slightly wider than the brand faces. If a headline wraps differently, refit the line breaks; don't shrink the type-rule sizes.
-- Print and final brochures always use the licensed brand faces. Use the alternatives only for working decks and quick edits.
+**Loading the fonts.**
+- Web and HTML: `components/bundle.css` imports both from Google Fonts; link it after `tokens.css`.
+- PowerPoint and print: install Inter Tight and Barlow from Google Fonts. In PowerPoint, set the theme fonts to Headings **Inter Tight**, Body **Barlow**, and embed the fonts when saving (File → Options → Save → Embed fonts) so the deck holds on machines without them.
+- Fallbacks, in the order of the token stacks: `--font-display` = Inter Tight → Aptos → Segoe UI → Helvetica Neue → Arial; `--font-text` = Barlow → Bahnschrift → Grandview → Arial. Aptos, Bahnschrift and Grandview are Microsoft 365 fonts, licensed for Office documents only, never for the website. Grandview stands in when italics are needed.
+- If a fallback wraps a headline differently, refit the line breaks; don't shrink the type sizes.
 
 ## 6. The graphic element
 
@@ -174,7 +173,7 @@ The components here are HTML/CSS patterns, styled by `components/bundle.css` on 
 
 - **Button**: primary (red), dark, outline, text link.
 - **SectionHeading**: eyebrow, headline, body: the type rules applied.
-- **StatBlock**: big DIN number with a small unit and label.
+- **StatBlock**: big Barlow number with a small unit and label.
 - **FeatureGrid**: the brochure's titled benefit grid.
 - **BulletList**: short benefit bullets with the brochure's mid-dot.
 - **HeroPanel**: the Calm Red cover panel with the logo, title and intro.
@@ -185,8 +184,22 @@ The components here are HTML/CSS patterns, styled by `components/bundle.css` on 
 
 - Logo version, color and clear space are correct, and the logo is at or above its minimum size.
 - Red appears in about 10% of the view or less, on one focal element (except Calm Red cover panels).
-- Headlines use Neue Montreal; body, numbers and specs use DIN 2014; leading follows the type rules.
+- Headlines use Inter Tight; body, numbers and specs use Barlow; sizes come from the `tokens.css` type styles.
 - Only approved gradients, with no added colors.
 - Product renders follow the 70/30 rule; red only on the logo and UI.
 - All text meets contrast: small text is never in `signifi-red`, and never in `gray-600` on light or grey grounds.
 - Copy follows the short, outcome-first pattern.
+
+## 11. Brand preview
+
+`preview.html` shows the whole system on one page: tokens, assets, these rulebooks, components, slide layouts, and a sample brochure and web page. Open it straight from disk (double-click it); no server is needed.
+
+Browsers don't let a page opened from disk read other files, so the page reads a packed copy of the brand files, `preview-data.js`. That file is generated: never edit it. After any change to `brand/` or `assets/images/`, rebuild it from the plugin folder:
+
+```
+python3 bin/build_brand_preview.py
+```
+
+`python3 bin/build_brand_preview.py --check` fails when `preview-data.js` is out of date.
+
+Every token can be edited on the page to try a change. Edits stay in that browser only. **Export tokens.css** downloads the file with just the edited values replaced (or **Copy diff**); hand that to `/signifi-marketing:update-knowledge`, which makes the change and has it reviewed (see **Tokens** above).

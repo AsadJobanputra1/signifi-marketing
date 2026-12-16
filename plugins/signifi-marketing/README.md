@@ -72,7 +72,7 @@ The operating procedure (stages, file owners, gates, hand-offs) and the review a
 | `agents/`, `skills/` | The team and the commands |
 | `procedures/` | Brief, review, revise and register steps that the lead reads during a command |
 | `knowledge/` | Proof bank, messaging, audiences, customers and competition, product, personas, sales process, product-line guides, sources and PDFs (see [knowledge/README.md](knowledge/README.md)) |
-| `brand/` | Signifi design system: guides, `tokens.css` / `tokens.json`, components, logos, photos, graphic elements. Always the current version |
+| `brand/` | Signifi design system: guides, `tokens.css`, components, slide layouts, logos, photos, graphic elements, and `preview.html` to browse it. Always the current version |
 | `assets/images/` | Product and lifestyle images (check `PROVENANCE.md`) |
 | `templates/` | Brief, status, content spec, messaging-guide and sales-process formats, review rubrics |
 | `bin/check_claims.py` | Banned words, risky claims, stale figures, unsourced numbers. It's on PATH while the plugin is enabled |

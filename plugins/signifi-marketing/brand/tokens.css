@@ -1,4 +1,4 @@
-/* Signifi — generated from tokens.json */
+/* Signifi design tokens. This file is the only source of token values: edit it by hand, and have the change reviewed (see README, Tokens). */
 :root, [data-theme="light"] {
   --pure-white: #ffffff; /* Core brand color. Pure White: clarity and simplicity. The primary background for documents, web pages and light slides. */
   --warm-white: #e9e8e4; /* Core brand color. Warm White: human warmth and approachability. Softer alternative background; balances the technical feel of the products. */
@@ -21,6 +21,8 @@
   --gray-800: #303235; /* Premium Black tint 1. Top of the Gradient Mood; secondary dark surface; secondary text on light grounds (12.9:1). */
   --gray-600: #7f8285; /* Premium Black tint 2. Middle of the Gradient Mood. As text on white: 24px+, or 18.66px+ at bold 700, only (3.86:1). Any size on Premium Black (4.84:1). */
   --gray-400: #c2c7ca; /* Premium Black tint 3. Bottom of the Gradient Mood; muted text on Premium Black (11.0:1). */
+  --green-700: #1f7a4d; /* Savings green, agreed for money saved: chart fills and savings highlights only, never a brand colour. White on it 5.3:1. */
+  --green-800: #1a5e3c; /* Savings green for text on white (7.8:1). */
   --surface: var(--pure-white); /* Page / slide background. */
   --surface-alt: var(--warm-white); /* Alternate section band, cards, image mats. */
   --surface-raised: var(--warm-400); /* Panels inside a section (feature cards, form fields). */
@@ -68,126 +70,73 @@
   --radius-full: 9999px; /* Status dots, avatars. Never on blocks. */
   --gradient-calm-red: linear-gradient(45deg, #6d0f26 0%, #e12e4a 100%); /* Signifi Calm Red: dark bottom-left to bright top-right. Cover panels (brochure cover), graphic elements, social tiles. White text and logo on it. */
   --gradient-mood: linear-gradient(180deg, #303235 0%, #7f8285 50%, #c2c7ca 100%); /* Gradient Mood: top to bottom. Backgrounds behind product renders and dark hero bands. White text at body size only in the top 40% (4.5:1 or better); large white text down to about 60% (3:1). None below that. */
-  --font-display: "Neue Montreal", "Inter Tight", Aptos, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-text: "DIN 2014", Barlow, Bahnschrift, Grandview, "DIN Next", Arial, sans-serif;
-  --text-slide-h1: 500 90px/85px var(--font-display); /* Neue Montreal Medium, 90/85. Slide titles and cover statements. Source: Type Rules. */
-  --text-slide-h2: 500 64px/72px var(--font-display); /* Neue Montreal Medium, 64/72. Key brand statements, section openers. */
-  --text-slide-h3: 400 44px/52px var(--font-display); /* Neue Montreal Regular, 44/52. Slide headlines, brochure headlines. */
-  --text-slide-h4: 600 30px/36px var(--font-text); /* DIN 2014 Demi, 30/36. Subheadings, feature titles. */
-  --text-slide-body: 400 22px/36px var(--font-text); /* DIN 2014 Regular, 22/36. Body copy on slides and brochure pages. */
-  --text-slide-small: 400 18px/28px var(--font-text); /* DIN 2014 Regular, 18/28 (range 16-18). Feature descriptions, captions, footnotes. */
+  --font-display: "Inter Tight", Aptos, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-text: Barlow, Bahnschrift, Grandview, Arial, sans-serif;
+  --text-slide-h1: 500 90px/85px var(--font-display); /* Inter Tight Medium, 90/85. Slide titles and cover statements. Source: Type Rules. */
+  --text-slide-h2: 500 64px/72px var(--font-display); /* Inter Tight Medium, 64/72. Key brand statements, section openers. */
+  --text-slide-h3: 400 44px/52px var(--font-display); /* Inter Tight Regular, 44/52. Slide headlines, brochure headlines. */
+  --text-slide-h4: 600 30px/36px var(--font-text); /* Barlow SemiBold, 30/36. Subheadings, feature titles. */
+  --text-slide-body: 400 28px/40px var(--font-text); /* Barlow Regular, 28/40. Body copy on slides and brochure pages. */
+  --text-slide-small: 400 24px/34px var(--font-text); /* Barlow Regular, 24/34. Feature descriptions, captions, footnotes. The smallest text on a slide. */
+  --text-slide-stat: 400 160px/160px var(--font-text); /* Barlow Regular, 160/160. Numbers in a slide stat row (stat-trio); unit at half size. */
+  --text-slide-stat-sm: 400 96px/96px var(--font-text); /* Barlow Regular, 96/96. Numbers stacked in a column beside a photo (stat-trio/stacked). */
+  --text-slide-stat-hero: 400 320px/272px var(--font-text); /* Barlow Regular, 320/272. The one big number of a stat-hero slide. */
+  --text-slide-number: 300 400px/400px var(--font-text); /* Barlow Light, 400/400. The section number on a numbered section opener. */
   --text-web-display: 500 64px/64px var(--font-display); /* Hero headline. Derived from slide-h1 at the same 0.94 leading; drop to 44px under 720px wide. */
   --text-web-h1: 500 48px/54px var(--font-display); /* Page and section titles. Derived from slide-h2 ratio. */
-  --text-web-h2: 400 32px/38px var(--font-display); /* Section headlines, Neue Montreal Regular. Derived from slide-h3. */
-  --text-web-h3: 600 22px/28px var(--font-text); /* DIN 2014 Demi. Feature and card titles. */
-  --text-web-body: 400 18px/29px var(--font-text); /* DIN 2014 Regular. Running text; keep the guide's generous ~1.6 leading. */
+  --text-web-h2: 400 32px/38px var(--font-display); /* Section headlines, Inter Tight Regular. Derived from slide-h3. */
+  --text-web-h3: 600 22px/28px var(--font-text); /* Barlow SemiBold. Feature and card titles. */
+  --text-web-body: 400 18px/29px var(--font-text); /* Barlow Regular. Running text; keep the guide's generous ~1.6 leading. */
   --text-web-small: 400 15px/23px var(--font-text); /* Captions, card body, footers. */
-  --text-label: 600 13px/16px var(--font-text); /* DIN 2014 Demi, uppercase, tracked. Eyebrows above headlines, nav, button text at small sizes. */
-  --text-stat: 400 64px/64px var(--font-text); /* DIN 2014 Regular. Hero numbers in sales material (96 Devices, 7 sq. ft.). DIN carries every number and spec. */
-  --text-stat-label: 400 30px/36px var(--font-text); /* DIN 2014 Regular, under or beside a stat; unit suffixes (sq. ft.) at half size. */
+  --text-label: 600 13px/16px var(--font-text); /* Barlow SemiBold, uppercase, tracked. Eyebrows above headlines, nav, button text at small sizes. */
+  --text-stat: 400 64px/64px var(--font-text); /* Barlow Regular. Hero numbers in sales material (96 Devices, 7 sq. ft.). Barlow carries every number and spec. */
+  --text-stat-label: 400 30px/36px var(--font-text); /* Barlow Regular, under or beside a stat; unit suffixes (sq. ft.) at half size. */
 }
 .slide-h1 {
-  font-family: var(--font-display);
-  font-size: 90px;
-  line-height: 85px;
-  font-weight: 500;
+  font: var(--text-slide-h1);
   letter-spacing: -0.01em;
 }
 .slide-h2 {
-  font-family: var(--font-display);
-  font-size: 64px;
-  line-height: 72px;
-  font-weight: 500;
-  letter-spacing: 0;
+  font: var(--text-slide-h2);
 }
 .slide-h3 {
-  font-family: var(--font-display);
-  font-size: 44px;
-  line-height: 52px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font: var(--text-slide-h3);
 }
 .slide-h4 {
-  font-family: var(--font-text);
-  font-size: 30px;
-  line-height: 36px;
-  font-weight: 600;
-  letter-spacing: 0;
+  font: var(--text-slide-h4);
 }
 .slide-body {
-  font-family: var(--font-text);
-  font-size: 22px;
-  line-height: 36px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font: var(--text-slide-body);
 }
 .slide-small {
-  font-family: var(--font-text);
-  font-size: 18px;
-  line-height: 28px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font: var(--text-slide-small);
 }
 .web-display {
-  font-family: var(--font-display);
-  font-size: 64px;
-  line-height: 64px;
-  font-weight: 500;
+  font: var(--text-web-display);
   letter-spacing: -0.01em;
 }
 .web-h1 {
-  font-family: var(--font-display);
-  font-size: 48px;
-  line-height: 54px;
-  font-weight: 500;
-  letter-spacing: 0;
+  font: var(--text-web-h1);
 }
 .web-h2 {
-  font-family: var(--font-display);
-  font-size: 32px;
-  line-height: 38px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font: var(--text-web-h2);
 }
 .web-h3 {
-  font-family: var(--font-text);
-  font-size: 22px;
-  line-height: 28px;
-  font-weight: 600;
-  letter-spacing: 0;
+  font: var(--text-web-h3);
 }
 .web-body {
-  font-family: var(--font-text);
-  font-size: 18px;
-  line-height: 29px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font: var(--text-web-body);
 }
 .web-small {
-  font-family: var(--font-text);
-  font-size: 15px;
-  line-height: 23px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font: var(--text-web-small);
 }
 .label {
-  font-family: var(--font-text);
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: 600;
+  font: var(--text-label);
   letter-spacing: 0.08em;
 }
 .stat {
-  font-family: var(--font-text);
-  font-size: 64px;
-  line-height: 64px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font: var(--text-stat);
 }
 .stat-label {
-  font-family: var(--font-text);
-  font-size: 30px;
-  line-height: 36px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font: var(--text-stat-label);
 }

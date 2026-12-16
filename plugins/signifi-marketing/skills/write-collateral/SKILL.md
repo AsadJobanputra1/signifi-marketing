@@ -47,7 +47,7 @@ Before writing anything, echo one line: type · mode · folder · where the work
 ## 4. The build
 
 1. **Brief.** Follow `procedures/brief.md` to create `<work>/<slug>/brief.md` and `status.md`. Ask the user only for what's missing. Show the reviewer list when the user approves the brief.
-2. **Outline** (decks and anything over two pages). Write `<work>/<slug>/outline.md` from `${CLAUDE_PLUGIN_ROOT}/knowledge/product-lines/<line>/reference-work/<name>/OUTLINE.md` (HD Locker: `airline-deck`), sized to the sales stage with the table in `WORKFLOW.md`. Each slide or panel gets an id, its job, a pillar, a proof-bank row and a layout pattern.
+2. **Outline** (decks and anything over two pages). Write `<work>/<slug>/outline.md`. Decks start from the structure the brief names in `${CLAUDE_PLUGIN_ROOT}/brand/slides/STRUCTURES.md`, with the variants of the brief's style from `STYLES.md`; the product line's reference outline (`knowledge/product-lines/<line>/reference-work/<name>/OUTLINE.md`, HD Locker: `airline-deck`) supplies the narrative and proof. Each slide or panel gets an id, its job, a pillar, a proof-bank row and a layout ID (`<id>/<variant>` from `brand/slides/LAYOUTS.md`; brochure panels name their `Brochures.md` panel).
 3. **Team.** Create an agent team and spawn:
    - `content` with the `signifi-marketing:content-writer` agent type;
    - `design` with the `signifi-marketing:designer` agent type.

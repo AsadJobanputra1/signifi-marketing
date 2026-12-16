@@ -5,13 +5,13 @@ The **HD Locker presentation brochure** is the reference layout. It runs four 19
 ## The four-panel rhythm
 
 1. **Cover**: left third is a **Calm Red gradient panel** (`gradient-calm-red`) with the white logo + tag line, the product promise in `slide-h3` white (*"Device Management Reimagined"*), and a 3-line intro in `slide-body` white. The right two-thirds are a full-bleed **in-use photo** (a worker at the unit in a warehouse).
-2. **Proof**: white panel with a `slide-h3` headline (*"More devices per dollar. More devices per square foot."*), two **stats** in DIN (*96* Devices · *7 sq. ft.* Floor Area; the printed brochure still shows 6 and needs correcting to 7), and three product views on a grey floor. Beside it, a full-bleed hero environment shot.
+2. **Proof**: white panel with a `slide-h3` headline (*"More devices per dollar. More devices per square foot."*), two **stats** in Barlow (*96* Devices · *7 sq. ft.* Floor Area; the printed brochure still shows 6 and needs correcting to 7), and three product views on a grey floor. Beside it, a full-bleed hero environment shot.
 3. **Value story**: a `slide-h3` statement (*"We didn't just improve device management. We changed its economics."*), a second headline (*"More capacity. Lower costs. Greater intelligence."*), and three mid-dot bullets in `slide-small`. Paired with a real-installation photo.
-4. **Benefits**: a white panel with six features in a 3-column grid (two rows of 3). The current HD Locker brochure has eight and is to be revised to six. Titles are `slide-h4`-style DIN (two lines), descriptions `slide-small`. Use generous row spacing (`space-7`).
+4. **Benefits**: a white panel with six features in a 3-column grid (two rows of 3). The current HD Locker brochure has eight and is to be revised to six. Titles are `slide-h4`-style Barlow (two lines), descriptions `slide-small`. Use generous row spacing (`space-7`).
 
 ## Logo in the page template
 
-Every brochure page or panel carries the Signifi logo as part of its template. Get the file as the README's Logo section says: the SVGs in Assets → Logos (preferred for print; on dark covers and closing pages, `signifi-logo-tagline-reversed-web.svg` from signifi.com works too), or the public files at https://media.signifi.com/app/uploads/2024/07/Creation-sans-titre-5.png and https://media.signifi.com/app/uploads/2020/06/grid-branding-setup-09-1024x1024.webp.
+Every brochure page or panel carries the Signifi logo as part of its template. Get the file and choose its color as README §3 Logo says (the SVGs in Assets → Logos are preferred for print).
 
 | Page | Logo version | Position and size |
 | --- | --- | --- |
@@ -25,12 +25,12 @@ Every brochure page or panel carries the Signifi logo as part of its template. G
 
 ## Rules
 
-- **Copy:** one claim per panel; headline in Neue Montreal, everything else in DIN. Bullets start with the gain: *"Higher storage density. More devices. Less floor space."*
+- **Copy:** one claim per panel; headline in Inter Tight, everything else in Barlow. Bullets start with the gain: *"Higher storage density. More devices. Less floor space."*
 - **Photography:** each spread pairs a text panel with one large photo. Show the unit in a real or realistic setting, never a cut-out on white beside text. Keep photos full-bleed, square-cornered and uncaptioned.
 - **Red:** the cover panel is the only large red area. Inside pages stay monochrome except a small red mark (the logo's accent, a highlight bar) or a graphic element.
-- **Stats:** number in `stat` (DIN Regular), unit at half size beside the number (*7* sq. ft.), label in `stat-label` under it.
+- **Stats:** number in `stat` (Barlow Regular), unit at half size beside the number (*7* sq. ft.), label in `stat-label` under it.
 - **Print:** CMYK values from the guide. Signifi Red is C6 M96 Y69 K0; Premium Black is C76 M67 Y65 K81 (rich black: use it for large fields, 100K for small text); Warm White is C7 M6 Y8 K0. Keep the logo 25 mm wide or more, and keep 3× "I" clear space.
-- **Back page:** Premium Black or Calm Red, reversed or white logo with tag line, URL and contact in DIN.
+- **Back page:** Premium Black or Calm Red, reversed or white logo with tag line, URL and contact in Barlow.
 
 ## Checklist from the HD Locker sample
 

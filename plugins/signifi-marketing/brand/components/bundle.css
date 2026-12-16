@@ -21,7 +21,7 @@
 
 /* Section heading */
 .sg-heading { max-width: 760px; }
-.sg-eyebrow { display: block; font-family: var(--font-text); font-weight: 600; font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-4); }
+.sg-eyebrow { display: block; font: var(--text-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-4); }
 .sg-heading__title { font-family: var(--font-display); font-weight: 500; color: var(--ink); margin: 0; }
 .sg-heading__body { font-family: var(--font-text); color: var(--ink-muted); margin: var(--space-6) 0 0; }
 
@@ -31,7 +31,7 @@
 /* Stat */
 .sg-stats { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .sg-stat { display: flex; flex-direction: column; gap: var(--space-1); }
-.sg-stat__value { font-family: var(--font-text); font-weight: 400; font-size: 64px; line-height: 64px; color: var(--ink); }
+.sg-stat__value { font: var(--text-stat); color: var(--ink); }
 .sg-stat__unit { font-size: 0.45em; line-height: 1; margin-left: 0.15em; }
 .sg-stat__label { font-family: var(--font-text); font-size: 26px; line-height: 32px; color: var(--ink); }
 
@@ -71,7 +71,7 @@
 .sg-product__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sg-product__body { padding: var(--space-5); }
 .sg-product__name { font-family: var(--font-display); font-weight: 500; font-size: 26px; line-height: 30px; margin: 0; color: var(--ink); }
-.sg-product__spec { font-family: var(--font-text); font-size: 15px; line-height: 23px; color: var(--ink-muted); margin: var(--space-2) 0 var(--space-4); }
+.sg-product__spec { font: var(--text-web-small); color: var(--ink-muted); margin: var(--space-2) 0 var(--space-4); }
 
 /* Themed containers paint their own ground. Zero specificity, so component fills still win. */
 :where([data-theme]) { background-color: var(--surface); color: var(--ink); }

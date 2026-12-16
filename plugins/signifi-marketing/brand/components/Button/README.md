@@ -4,7 +4,7 @@ Buttons carry one action each; the red primary button is the single focal action
 
 | Variant | Class | Use |
 | --- | --- | --- |
-| Primary | `sg-btn sg-btn--primary` | The one main action: "Book a demo", "Contact sales". `accent-fill` (#D22A45), white DIN Demi 16px. |
+| Primary | `sg-btn sg-btn--primary` | The one main action: "Book a demo", "Contact sales". `accent-fill` (#D22A45), white Barlow SemiBold 16px. |
 | Dark | `sg-btn sg-btn--dark` | Secondary action on light grounds; the "Learn more" button from the creatives. Inverts to white on dark themes. |
 | Outline | `sg-btn sg-btn--outline` | Tertiary actions, downloads. |
 | Text | `sg-btn sg-btn--text` | Inline "read more" links, with an arrow; Calm Red text. |

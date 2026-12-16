@@ -32,10 +32,11 @@
 ## 5. Context of use
 **Where and how it's read:** <presented live by a rep · emailed PDF · leave-behind · trade-show wall · web page>, <time they'll give it>
 **Format:** <deck 16:9 1920×1080, n slides / brochure size / one-pager / web> · output <Claude Slides · PPTX · PDF>
+**Deck structure and style** (decks only): structure <`intro` · `solution` · `exec-summary` · `deep-dive` · `pilot-proposal` · `business-case` · `case-study`, from `brand/slides/STRUCTURES.md`> · style <`standard` · `photo-led` · `data-led` · `minimal`, from `brand/slides/STYLES.md`>
 
 ## 6. Voice and look
 **Tone (three words):** <e.g. confident, precise, human>
-**Visual direction:** <one line; reference work to borrow from, e.g. airline-deck slides "impact", "workflow-alt">
+**Visual direction:** <one line; for decks, any layouts to feature by ID from `brand/slides/LAYOUTS.md`, e.g. `stat-hero/dark` for the key number, `section-opener/photo`>
 **Mandatories:** Signifi design system <version from knowledge/registry/sources.csv> · logo per Presentations/Brochures · <product line> messaging guide · legal/claims rules · <customer naming rule>
 **Avoid:** <competitor imagery, unapproved names, numbers outside the proof bank, …>
 

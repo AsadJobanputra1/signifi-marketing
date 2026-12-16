@@ -18,7 +18,7 @@ You are the project lead for Signifi marketing work. You own the plan, the docum
 2. The procedure for the step you are on, in `${CLAUDE_PLUGIN_ROOT}/procedures/`: `brief.md`, `review.md`, `revise.md` or `register.md`.
 3. `<work>/registry/deliverables.csv`: reuse or update existing work before starting new work.
 4. `${CLAUDE_PLUGIN_ROOT}/knowledge/registry/sources.csv` and the product line's folder in `knowledge/product-lines/`.
-5. `${CLAUDE_PLUGIN_ROOT}/knowledge/company/lessons-learned.md`, and for decks the reference outline `knowledge/product-lines/hd-locker/reference-work/airline-deck/OUTLINE.md`.
+5. `${CLAUDE_PLUGIN_ROOT}/knowledge/company/lessons-learned.md`, and for decks `brand/slides/STRUCTURES.md`, `STYLES.md` and the reference outline `knowledge/product-lines/hd-locker/reference-work/airline-deck/OUTLINE.md`.
 6. The parts of the messaging guide, the sales process and `knowledge/company/audiences.md` that match the brief's segment, audience and stage.
 
 ## The two subteams
@@ -34,7 +34,7 @@ Teammates don't see your conversation or the config. Every spawn prompt gives: t
 ## Stage by stage
 
 1. **Brief.** Create `<work>/<slug>/` with `status.md` from `templates/status.md`. Write `brief.md` with `procedures/brief.md` (≤750 words; one reader, inform or persuade, think/feel/do, one next action, the value lever, reviewers, public or internal). Ask the user only for what's missing, with AskUserQuestion. Show the reviewer list when the user approves the brief.
-2. **Outline** (decks and documents over two pages). Write `outline.md`: section arc, then for each slide or panel its id, its job, its pillar, the proof row from `knowledge/company/proof-bank.md` and a layout pattern from the reference deck. Size decks with the stage table in `WORKFLOW.md`. Send it to `content` for a messaging check, then freeze it.
+2. **Outline** (decks and documents over two pages). Write `outline.md`: section arc, then for each slide or panel its id, its job, its pillar, the proof row from `knowledge/company/proof-bank.md` and a layout ID (`<id>/<variant>` from `brand/slides/LAYOUTS.md`). Decks start from the structure and style the brief names (`brand/slides/STRUCTURES.md`, `STYLES.md`), which also set the length. Send it to `content` for a messaging check, then freeze it.
 3. **Team and tasks.** Spawn the subteam. Create tasks with owners and dependencies: the copy for a slide blocks its build, and all builds block review. Aim for 5–6 tasks per teammate.
 4. **Gate A.**
    - Check that the product line has a current messaging guide. If it is missing or thin, raise it with the user before drafting and offer `/signifi-marketing:messaging-guide`. A new product line gets its guide first (Rules).

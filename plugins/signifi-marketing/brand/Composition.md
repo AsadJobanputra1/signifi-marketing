@@ -50,7 +50,7 @@ Content comes in groups the eye can count at a glance:
 ## 4. Hierarchy
 
 - **One visual focus per view:** one dominant image, number or headline. Secondary images are thumbnails, about 1/6 of the view at most.
-- **At most 3 type sizes per view**, plus the eyebrow. Use one display face for headlines and big numbers and one text face for everything else. **Signifi:** Neue Montreal for headlines, DIN 2014 for body, numbers and labels.
+- **At most 3 type sizes per view**, plus the eyebrow. Use one display face for headlines and big numbers and one text face for everything else. **Signifi:** Inter Tight for headlines, Barlow for body, numbers and labels.
 - **Text measure:** 45–60 characters per line for body (about `max-width: 34ch` at body size).
 
 ## 5. Color rhythm
@@ -58,6 +58,7 @@ Content comes in groups the eye can count at a glance:
 - Grounds stay light and calm: `surface`, `surface-alt`, `surface-raised`. Alternate them between consecutive views so no two neighbours look identical.
 - **The accent covers about 10% of a content view or less**: one highlight, one action, one graphic element.
 - **Full-color views are the high points:** a Calm Red panel or Premium Black ground is for covers, section openers, the closing slide and web hero or CTA bands. That's at most one per view, and never two in a row.
+- **A dark content view is an occasional emphasis.** A content slide or section may take a Premium Black ground to stress one thing (a statement, a quote, one big number). Never two dark content views in a row, and never one next to a dark or red cover, opener or closing; where that would happen, use the light variant. Calm Red stays on covers, openers, closings and CTA bands.
 - Check contrast on every ground: body text 4.5:1 or better (see the README's accessibility notes).
 
 ## 6. Imagery
@@ -66,7 +67,7 @@ Content comes in groups the eye can count at a glance:
 - **Write a one-line brief per visual** before sourcing it: `role · aspect ratio · subject · composition (where the empty space for text is) · type`.
   Example: `hero · 4:5 · HD Locker in a warehouse aisle, worker scanning in, empty floor on the left · photo`.
 - **One art direction per piece.** Pick one photography style, one crop logic and one treatment, and reuse them for every image so mixed sources read as one set. **Signifi:** natural, warm, uncluttered light; units off-centre on a thirds line; red only on the logo and the unit's screen (see Imagery in the README).
-- **Sources, in order:** (1) Signifi's own photography and renders; (2) licensed stock of the specific physical subject ("worker scanning a locker", not "technology"); (3) code-drawn visuals: the quarter-circle graphic element, big type as image, a simple chart, or a flat diagram with countable parts; (4) generated imagery, for concepts and environments only. Never present generated or stock images as real customers, staff, sites or products, and keep text, logos and UI out of generated images.
+- **Sources, in order:** (1) Signifi's own photography and renders (`brand/assets/`, `assets/images/`: check `PROVENANCE.md`) and files the user supplies; (2) code-drawn visuals: the quarter-circle graphic element, big type as image, a simple chart, or a flat diagram with countable parts; (3) a labelled placeholder when nothing fits. No stock or generated images.
 - **Treatment:** clean rectangles, either inset inside the margin or full bleed (one per view). No rounded corners, shadows or borders on photos; never stretch them; no clip art or decorative icon sets. People get the same crop and background tone throughout. Partner logos sit in equal-size white or `surface-alt` boxes.
 - **Placeholders, not weak substitutes.** When the right image doesn't exist yet, fill the exact slot with `surface-alt` and an eyebrow-style label: `PHOTO · HD Locker installed at client site · 16:9`. Keep a list of every placeholder and stand-in image to replace.
 
@@ -84,24 +85,26 @@ Anything cut while applying §1–2 (extra bullets, extra items, caveats) goes i
 
 ## 8. Section patterns
 
-Pick a pattern by what the view must do. Each one works as a slide (1920×1080) and as a web section (full-width band, content in the 12-column grid, stacking to one column on mobile). Vary patterns and grounds from one view to the next.
+**Slides:** the slide layouts are defined in `slides/LAYOUTS.md` and nowhere else. Pick a layout ID there; the purposes below map to these IDs: opener → `cover`, `section-opener`; statement → `statement`; comparison → `compare-2`; pillars → `feature-3`, `feature-6`; stats → `stat-trio`; single big number → `stat-hero`; process → `process-3`; timeline → `timeline-5`; product → `product`; quote or proof → `quote`, `case-study`; partners → `logo-strip`; closing → `closing`.
+
+**Web sections and brochure panels:** pick a pattern by what the view must do. A web section is a full-width band, content in the 12-column grid, stacking to one column on mobile. Vary patterns and grounds from one view to the next.
 
 | Purpose | Composition | Group | Signifi parts |
 | --- | --- | --- | --- |
 | **Opener / hero** | Image or color panel on one side (about 45%), eyebrow + 2–3-line headline + 2-line intro on the other | 1 | HeroPanel, SectionHeading |
-| **Statement** | Eyebrow, large headline in the left half, short body below, tall image right | 1 | SectionHeading, `slide-h2` / `web-h1` |
+| **Statement** | Eyebrow, large headline in the left half, short body below, image right | 1 | SectionHeading |
 | **Comparison** | Two columns of equal weight under one title (people / business, before / after) | 2 | SectionHeading + two text blocks |
-| **Pillars / features** | Big stacked title left, 3 rows right (thumbnail + title + 2-line body), or 3 columns | 3 | FeatureGrid (3 items) |
-| **Stats** | Image strip or render, title, 2–3 stats (label → number → 2-line note) | 2 or 3 | StatBlock |
-| **Single big number** | Title + narrow body left, huge number bottom-right | 1 | StatBlock (one) |
-| **Process** | Title, 3 numbered steps in a row joined by thin arrows | 3 | SectionHeading + step items |
-| **Timeline** | 5 milestones on a thin line (year bold + 1–2-line note), image on the right third | 5 | DIN years, `ink-muted` notes |
+| **Pillars / features** | 3 columns, or a title left with 3 rows right (thumbnail + title + 2-line body) | 3 | FeatureGrid (3 items) |
+| **Stats** | Title, 2–3 stats (number → label → 2-line note), optional image strip | 2 or 3 | StatBlock |
+| **Single big number** | Title + narrow body, one large number | 1 | StatBlock (one) |
+| **Process** | Title, 3 numbered steps in a row | 3 | SectionHeading + step items |
+| **Timeline** | 5 milestones on a thin line (date bold + 1–2-line note) | 5 | Barlow dates, `ink-muted` notes |
 | **Product intro** | Large image (about 55%) + eyebrow, name, short body, one action | 1 | ProductCard, Button |
-| **Quote / proof** | Eyebrow (who), large quote left (4 lines or fewer), small image or logo on a contrasting panel | 1 | `web-h2` / `slide-h3` in Neue Montreal Regular |
-| **Partners / clients** | Title, 2 rows of logo-in-box + name + 2-line description | 2 | equal logo boxes on `surface-alt` |
+| **Quote / proof** | Eyebrow (who), large quote (4 lines or fewer), small image or logo beside it | 1 | Inter Tight Regular quote |
+| **Partners / clients** | Title, a row of equal logo boxes, each with a short caption | 5 | equal logo boxes on `surface-alt` |
 | **Contact / closing / CTA** | Strong ground, one large line, 3 contact items or one primary Button | 1 or 3 | Calm Red or Premium Black band, Button |
 
-If no pattern fits, build one from the same parts: one title block, one dominant visual, one valid group.
+Type styles for each format are in **Web** and **Brochures**. If no pattern fits, build one from the same parts: one title block, one dominant visual, one valid group.
 
 ## 9. Checklist
 
@@ -110,8 +113,8 @@ If no pattern fits, build one from the same parts: one title block, one dominant
 - No text block runs over about 40 words; nothing is shrunk below body size.
 - About 40–50% whitespace, one dominant visual, at most 3 type sizes.
 - Only images and color blocks bleed; margins are respected.
-- The accent covers about 10% of the view or less; full-color grounds appear only on openers, closers and CTA bands, and never twice in a row.
+- The accent covers about 10% of the view or less; full-color grounds appear on openers, closers and CTA bands, plus the occasional dark content view, and never twice in a row.
 - Consecutive views vary in pattern and ground.
-- All imagery follows one art direction. Placeholders are labelled, and no generated image is passed off as real.
+- All imagery follows one art direction. Placeholders are labelled, and every photo is Signifi's own or the user's.
 - The detail layer exists: speaker notes, a detail page or a spec sheet.
 - Text contrast meets WCAG AA on every ground.

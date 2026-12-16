@@ -13,7 +13,8 @@ A good brief is short and single-minded: one reader, one message, one action. It
    - `knowledge/company/audiences.md` (segments and personas);
    - the product line's `knowledge/product-lines/<line>/messaging-guide.md` (one-minute summary, the problem in depth, who it's for, how it works, story bank, proof bank, "Communication Pillars by Role", value levers). If the line has no guide, stop: per Rules, the guide comes first, with `/signifi-marketing:messaging-guide`;
    - the reader's buying-committee row in `knowledge/sales-process/sales-process-icp.md`;
-   - `knowledge/company/proof-bank.md`.
+   - `knowledge/company/proof-bank.md`;
+   - for decks, `brand/slides/STRUCTURES.md` and `brand/slides/STYLES.md`.
 
 3. **Fill and ask.**
    - Fill in everything the request and the sources already answer.
@@ -29,6 +30,7 @@ A good brief is short and single-minded: one reader, one message, one action. It
    - **Lever:** the one value-equation lever this piece pulls hardest, and how.
    - **Reviewers:** per WORKFLOW.md Rules: one buyer persona from `knowledge/personas/`; a second only for a named blocker (`finance` or `it-security`) with the reason; `rep` for sales material.
    - **Public, sales-only or internal.** This decides customer naming and whether Arc can be named.
+   - **Decks: one structure and one style.** Pick the structure whose sales phase and reader match the brief, and the style that suits the reader (or the presenter's stated preference). Ask the user only if two fit equally.
 
 5. **Self-check before handing over:**
    - Could a designer who reads only this brief make the right piece?

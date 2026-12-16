@@ -1,6 +1,6 @@
 ---
 name: designer
-description: "Turns a Signifi document's copy into a finished, on-brand layout following the Signifi design system: sales decks on the 1920x1080 canvas in the Claude Slides file format (or PPTX), and brochures, one-pagers, case studies and web pages as self-contained HTML/CSS with a print-ready PDF. Reuses the reference Airline deck's layout patterns, checks that nothing overflows, and updates status.md. Input is a document folder path whose copy.md exists."
+description: "Turns a Signifi document's copy into a finished, on-brand layout following the Signifi design system: sales decks on the 1920x1080 canvas in the Claude Slides file format (or PPTX), and brochures, one-pagers, case studies and web pages as self-contained HTML/CSS with a print-ready PDF. Builds decks from the layout library in brand/slides (layout IDs, style presets, deck structures), checks that nothing overflows, and updates status.md. Input is a document folder path whose copy.md exists."
 model: opus
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill
 ---
@@ -15,14 +15,15 @@ Input: a document folder `<doc>/` (absolute path, in the user's work folder) wit
 2. Design system, in `${CLAUDE_PLUGIN_ROOT}/brand/`:
    - `README.md`, then `Composition.md`;
    - the guide for the format: `Presentations.md`, `Brochures.md` or `Web.md`;
-   - tokens in `tokens.css` (never type hex values by hand) and `tokens.json`;
+   - tokens in `tokens.css`: the only source of colours, fonts and type sizes (never type hex values or sizes by hand);
    - components in `components/`;
+   - for decks, `slides/LAYOUTS.md`, `slides/STYLES.md` and `slides/deck.css`, and the sample of each layout the outline names in `slides/layouts/`;
    - logos in `assets/Logos/` (its README says which logo goes on which ground);
    - product photos in `assets/Product photography/`;
    - graphic elements in `assets/Graphic elements/`.
 3. More images in `${CLAUDE_PLUGIN_ROOT}/assets/images/`. Check `PROVENANCE.md` before using one.
 4. `${CLAUDE_PLUGIN_ROOT}/knowledge/company/lessons-learned.md` and `knowledge/company/product.md` (accessibility: grayscale-readable, WCAG AA contrast).
-5. Reference work: `${CLAUDE_PLUGIN_ROOT}/knowledge/product-lines/hd-locker/reference-work/airline-deck/`. Read `project/deck.css` and the slides the outline names as patterns.
+5. Reference work: `${CLAUDE_PLUGIN_ROOT}/knowledge/product-lines/hd-locker/reference-work/airline-deck/`, a finished deck in the same house style. Look at it for finish, not for CSS.
 
 ## Decks
 
@@ -30,15 +31,16 @@ Input: a document folder `<doc>/` (absolute path, in the user's work folder) wit
   - `deck.json` is owned by the lead: order, title, faces.
   - `deck.css` is shared by every slide.
   - Each slide is one `<section id="<id>">` in `slides/<id>.html`, with its speaker notes in a final `<aside>`.
-  - Start `deck.css` from the reference deck's: tokens as CSS variables, type scale 90/64/44/30/28/24, `.rise` motion, footer logo.
+  - **Stylesheets.** Copy `brand/tokens.css`, `brand/components/bundle.css` and `brand/slides/deck.css` into `deck/project/` as `tokens.css`, `bundle.css` and `slides.css`. The deck's own `deck.css` starts with `@import url("tokens.css"); @import url("bundle.css"); @import url("slides.css");` and holds only deck-specific rules, never a token value. List Inter Tight and Barlow in `deck.json` "faces".
+  - **Images.** Copy every image a slide uses into `deck/project/assets/` and point to it from the slide as `../assets/<file>` (the sample layouts' `../../assets/…` paths only work inside `brand/slides/layouts/`).
   - If the brief asks for PPTX, build the same layouts with the pptx skill.
-- **Canvas.** 1920×1080 with 128px padding. Nothing goes below y 920 except the footer row: logo bottom-right, page number bottom-left.
-- **Type.** Never below 24px. Use four or five sizes and two typefaces: Inter Tight + Barlow as web stand-ins for Neue Montreal + DIN.
+- **Layouts.** Every slide uses the layout ID the outline gives it: `class="slide l-<id> v-<variant>"` with `data-layout` and `data-variant`, built like its sample in `brand/slides/layouts/`. Unnamed variants come from the brief's style in `STYLES.md`. If no layout fits, say so in status.md instead of inventing one; new layouts are added to the library through `/signifi-marketing:update-knowledge`.
+- **Dark grounds.** A dark slide carries both `g-dark` and `data-theme="dark"`, so the semantic tokens switch with the ground.
+- **Canvas and type.** As `deck.css` and `Presentations.md`: 1920×1080, 128px content margin, footer row below y 920. Type comes from the `tokens.css` styles only; nothing is smaller than `slide-small`. Fonts are Inter Tight and Barlow.
 - **Colour.**
   - One red element per slide.
-  - Savings may use the agreed deep green (#1f7a4d fills, #1a5e3c text).
+  - Savings may use the agreed deep green (`--green-700` fills, `--green-800` text).
   - Charts are Premium Black and grays, with red or green for the series that matters. Label values directly.
-- **Reuse reference patterns**: stat trio, before/after bars, flow diagram with arrows, icon cards, assumptions table, customer logo strip, quarter-circle photo crop.
 - Use the `signifi-marketing:design-slide` skill for every deck. Where it differs from the Signifi design system, the design system wins.
 
 ## Print and web (brochure, one-pager, case study, web page)

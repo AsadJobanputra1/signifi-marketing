@@ -46,7 +46,7 @@ Lay it out in reading order: slide by slide for a deck, panel by panel for a bro
 - the eyebrow and headline;
 - the body;
 - the proof used (proof-bank row and caveat);
-- a visual note for the designer (layout pattern, chart data, diagram steps).
+- for slides, the outline's layout ID (`<id>/<variant>` from `brand/slides/LAYOUTS.md`), filled slot by slot as LAYOUTS.md lists them, plus any chart data or diagram steps.
 
 For decks, add speaker notes under every slide: key message (one line), Say (3–6 bullets), transition, timing.
 

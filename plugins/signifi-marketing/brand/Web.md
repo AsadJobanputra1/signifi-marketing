@@ -1,14 +1,12 @@
 # Web (signifi.com)
 
-The website takes the same system to the screen: white space, monochrome blocks, one red action, Neue Montreal headlines over DIN text. Use `tokens.css`, the `web-*` type classes and `components/bundle.css`.
+The website takes the same system to the screen: white space, monochrome blocks, one red action, Inter Tight headlines over Barlow text. Use `tokens.css`, the `web-*` type classes and `components/bundle.css`.
 
 ## Setup
 
 ```html
 <link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="components/bundle.css">
-<!-- Neue Montreal / DIN 2014 stay primary; until licensed webfonts are added, the stacks fall back to Inter Tight / Barlow. Office-only fonts (Aptos, Bahnschrift, Grandview) are in the stacks for local use, not as webfonts. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Barlow:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="components/bundle.css"> <!-- also loads Inter Tight and Barlow from Google Fonts -->
 <html data-theme="light"> <!-- or "dark" for Premium Black sections -->
 ```
 
@@ -27,7 +25,7 @@ Dark sections: put `data-theme="dark"` on the section element. Semantic tokens (
 - **Proof row:** 2 or 3 StatBlocks.
 - **Benefits:** FeatureGrid (3 columns, 2 on tablet, 1 on mobile).
 - **Product cards:** ProductCard on `surface-alt`.
-- **Social proof:** client name in `web-h3`, quote in `web-h2` Neue Montreal Regular. No stars or emoji.
+- **Social proof:** client name in `web-h3`, quote in `web-h2` Inter Tight Regular. No stars or emoji.
 - **CTA band:** Premium Black, `web-h1` statement, primary Button.
 - **Footer:** Premium Black, logo with tag line (reversed), links in `web-small` / `ink-muted`.
 

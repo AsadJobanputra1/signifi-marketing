@@ -12,6 +12,8 @@ The core idea: **each slide makes one point, says it in few words, shows it with
 
 Every deck you produce has three parts: slides in the user's brand, a strong visual on every slide (section 6), and speaker notes for every slide.
 
+**Signifi decks.** The brand is already supplied: don't ask for it. Use `${CLAUDE_PLUGIN_ROOT}/brand/` instead of sections 1, 4 and 5 of this skill: tokens and fonts from `brand/tokens.css`, layouts by ID from `brand/slides/LAYOUTS.md` (not the pattern library in section 5), variants from the brief's style in `brand/slides/STYLES.md`, and the slide order from `brand/slides/STRUCTURES.md`. Signifi headlines are sentence case, and six items work as two rows of 3 (`feature-6`). Signifi images come only from the brand assets (`brand/assets/`), `${CLAUDE_PLUGIN_ROOT}/assets/images/` (check its `PROVENANCE.md` for what each file shows and where it came from) or files the user supplies: no generated or stock images, which overrides sources 2 and 3 in section 6.2. Simple flat SVG drawings (section 6.2, source 4) remain allowed; where no image fits, use a labelled placeholder. Sections 2, 3 and 6–8 still apply wherever the brand files say nothing.
+
 ---
 
 ## 1. Brand and images first: the user supplies them

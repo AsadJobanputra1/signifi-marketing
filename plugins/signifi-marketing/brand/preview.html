@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signifi brand preview</title>
+<link rel="icon" href="data:,">
+<!-- Everything shown here is read from the brand files at run time. Nothing in this page repeats a token value,
+     a file list or rule text. Serve it with: python3 bin/brand_preview.py -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<script src="preview-data.js"></script>
+<style>
+/* Page chrome only. Every colour, face, size and space comes from tokens.css. */
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-6); }
+body { margin: 0; }
+.bp-banner { position: sticky; top: 0; z-index: 50; background: var(--premium-black); color: var(--on-dark); padding: var(--space-4) var(--space-6); font: var(--text-web-body); }
+.bp-banner code { font-family: ui-monospace, monospace; background: var(--gray-800); padding: 2px var(--space-2); }
+.bp-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.bp-nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; box-sizing: border-box; padding: var(--space-6) var(--space-5); border-right: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: var(--space-6); }
+.bp-nav__logo { width: 120px; height: auto; display: block; }
+.bp-nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); counter-reset: nav; }
+.bp-nav a { display: grid; grid-template-columns: 28px 1fr; align-items: baseline; padding: var(--space-2) 0 var(--space-2) var(--space-3); color: var(--ink-muted); text-decoration: none; font: var(--text-web-small); border-left: 2px solid transparent; transition: color .15s ease-out, border-color .15s ease-out; }
+.bp-nav a::before { counter-increment: nav; content: counter(nav, decimal-leading-zero); font: var(--text-label); color: var(--ink-subtle); }
+.bp-nav a:hover { color: var(--ink); }
+.bp-nav a[aria-current="true"] { color: var(--ink); border-left-color: var(--accent); }
+.bp-nav a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.bp-nav__foot { margin-top: auto; font: var(--text-web-small); color: var(--ink-muted); }
+.bp-nav__count { display: block; color: var(--ink); }
+
+.bp-main { min-width: 0; overflow-x: clip; }
+.bp-md a, .bp-md :not(pre) > code { overflow-wrap: anywhere; }
+.bp-section { padding: var(--space-8) var(--space-7); border-bottom: 1px solid var(--line); }
+.bp-section--alt { background: var(--surface-alt); }
+.bp-section__head { max-width: 760px; margin-bottom: var(--space-7); }
+.bp-eyebrow { display: block; color: var(--ink-muted); margin-bottom: var(--space-4); }
+.bp-section h2 { margin: 0; }
+.bp-lede { color: var(--ink-muted); margin: var(--space-5) 0 0; max-width: 62ch; }
+.bp-h3 { margin: var(--space-7) 0 var(--space-5); }
+.bp-h3:first-child { margin-top: 0; }
+.bp-muted { color: var(--ink-muted); }
+.bp-code, .bp-main code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.86em; }
+.bp-empty { padding: var(--space-6); background: var(--surface-raised); color: var(--ink-muted); font: var(--text-web-body); }
+.bp-error { padding: var(--space-4) var(--space-5); background: var(--surface-raised); border-left: 2px solid var(--accent-text); color: var(--ink); font: var(--text-web-small); }
+
+/* Overview */
+.bp-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-7); align-items: end; }
+.bp-hero__vision { margin: var(--space-6) 0 0; max-width: 22ch; }
+.bp-hero__shape { width: 100%; max-width: 320px; justify-self: end; }
+.bp-hero__shape img { width: 100%; display: block; }
+.bp-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-top: var(--space-8); }
+.bp-links a { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); padding: var(--space-5); text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: var(--space-2); transition: background-color .15s ease-out; }
+.bp-links a:hover { background: var(--surface-raised); }
+.bp-links a span:last-child { color: var(--ink-muted); }
+
+/* Tokens */
+.bp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-5); }
+.bp-token { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.bp-token__swatch { height: 96px; border: 1px solid var(--line); }
+.bp-token__name { display: flex; align-items: center; gap: var(--space-2); font: var(--text-web-small); color: var(--ink); }
+.bp-token__name code { font-weight: 600; }
+.bp-token__usage { font: var(--text-web-small); color: var(--ink-muted); margin: 0; }
+.bp-changed { display: none; font: var(--text-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--on-accent); background: var(--accent-fill); padding: 2px var(--space-1); }
+.is-changed > .bp-token__name .bp-changed, .is-changed > .bp-token > .bp-token__name .bp-changed, .is-changed > .bp-changed { display: inline-block; align-self: flex-start; }
+.bp-input { display: flex; gap: var(--space-2); align-items: center; }
+.bp-input input[type="text"] { flex: 1; min-width: 0; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; padding: var(--space-2); border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: var(--radius-none); }
+.bp-input input[type="text"]:focus-visible, .bp-input input[type="color"]:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
+.bp-input input[type="color"] { inline-size: 36px; block-size: 34px; padding: 0; border: 1px solid var(--line); background: none; cursor: pointer; }
+.bp-resolved { font-family: ui-monospace, monospace; font-size: 12px; color: var(--ink-muted); }
+
+.bp-sem { display: grid; grid-template-columns: minmax(180px, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--line); }
+.bp-sem > div { padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.bp-sem__head { font: var(--text-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+.bp-sem__cell { display: flex; flex-direction: column; gap: var(--space-2); }
+.bp-sem__chip { height: 48px; border: 1px solid var(--line); display: flex; align-items: center; padding: 0 var(--space-3); font: var(--text-web-small); }
+.bp-sem__name { display: flex; flex-direction: column; gap: var(--space-2); }
+.bp-sem__name > div { display: flex; gap: var(--space-2); align-items: center; }
+
+.bp-grad { height: 140px; }
+.bp-type { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6) 0; border-top: 1px solid var(--line); }
+.bp-type__sample { min-width: 0; overflow-wrap: anywhere; color: var(--ink); margin: 0; }
+.bp-space { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: var(--space-5); align-items: center; padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.bp-space__bar { height: 24px; background: var(--ink); }
+.bp-radius { height: 96px; background: var(--surface-alt); border: 1px solid var(--line); }
+.bp-shadow { height: 96px; background: var(--surface); margin: var(--space-4); }
+.bp-font { font-size: 40px; line-height: 1.1; color: var(--ink); margin: 0; }
+
+/* Edit panel */
+.bp-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); }
+.bp-edit__count { color: var(--ink); margin: 0; }
+.bp-edit__actions .sg-btn:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+.bp-edit__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.bp-edit__list { list-style: none; margin: var(--space-5) 0 0; padding: 0; font: var(--text-web-small); }
+.bp-edit__list li { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+.bp-edit__list code { overflow-wrap: anywhere; }
+.bp-note { background: var(--surface); padding: var(--space-5); border-left: 2px solid var(--ink); }
+.bp-note p { margin: 0 0 var(--space-3); }
+.bp-note p:last-child { margin-bottom: 0; }
+.bp-dock { position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: 40; display: none; align-items: center; gap: var(--space-4); background: var(--premium-black); color: var(--on-dark); padding: var(--space-3) var(--space-4); box-shadow: var(--shadow-card); font: var(--text-web-small); }
+.bp-dock.is-on { display: flex; }
+.bp-dock a { color: var(--on-dark); }
+
+/* Assets */
+.bp-assets { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: var(--space-7); margin-bottom: var(--space-8); }
+.bp-assets__files { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-5); align-content: start; }
+.bp-file { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.bp-file__ground { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; padding: var(--space-5); box-sizing: border-box; border: 1px solid var(--line); background: var(--pure-white); }
+.bp-file__ground img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.bp-file__ground--black { background: var(--premium-black); border-color: var(--premium-black); }
+.bp-file__ground--red { background: var(--gradient-calm-red); border-color: transparent; }
+.bp-file__ground--photo { padding: 0; background: var(--surface-raised); }
+.bp-file__ground--photo img { width: 100%; height: 100%; object-fit: cover; }
+.bp-file__ground--contain img { object-fit: contain; }
+.bp-file__meta { display: flex; justify-content: space-between; gap: var(--space-2); font: var(--text-web-small); }
+.bp-file__meta span { overflow-wrap: anywhere; color: var(--ink); }
+.bp-file__meta a { color: var(--accent-text); white-space: nowrap; }
+.bp-file__note { font: var(--text-web-small); color: var(--ink-muted); margin: 0; }
+.bp-readme.bp-md { font: var(--text-web-small); color: var(--ink-muted); }
+.bp-readme.bp-md h1 { display: none; }
+.bp-readme.bp-md table { font-size: 13px; line-height: 19px; }
+
+/* Markdown */
+.bp-md { color: var(--ink); font: var(--text-web-body); max-width: 78ch; }
+.bp-md h1 { font: var(--text-web-h1); margin: 0 0 var(--space-5); }
+.bp-md h2 { font: var(--text-web-h2); margin: var(--space-7) 0 var(--space-4); }
+.bp-md h3 { font: var(--text-web-h3); margin: var(--space-6) 0 var(--space-3); }
+.bp-md h4, .bp-md h5, .bp-md h6 { font: var(--text-label); text-transform: uppercase; letter-spacing: 0.08em; margin: var(--space-5) 0 var(--space-2); }
+.bp-md p { margin: 0 0 var(--space-4); }
+.bp-md ul, .bp-md ol { margin: 0 0 var(--space-4); padding-left: var(--space-5); }
+.bp-md li + li { margin-top: var(--space-1); }
+.bp-md li > ul, .bp-md li > ol { margin: var(--space-1) 0 0; }
+.bp-md a { color: var(--accent-text); text-decoration: none; }
+.bp-md a:hover { text-decoration: underline; }
+.bp-md blockquote { margin: 0 0 var(--space-5); padding: var(--space-2) 0 var(--space-2) var(--space-5); border-left: 2px solid var(--ink); font: var(--text-web-h2); font-size: 24px; line-height: 32px; }
+.bp-md blockquote p:last-child { margin: 0; }
+.bp-md pre { background: var(--premium-black); color: var(--on-dark); padding: var(--space-4) var(--space-5); overflow-x: auto; font-size: 13px; line-height: 20px; margin: 0 0 var(--space-4); }
+.bp-md :not(pre) > code { background: var(--surface-raised); padding: 0 2px; line-height: 1; }
+.bp-md table { border-collapse: collapse; width: 100%; margin: 0 0 var(--space-5); font: var(--text-web-small); display: block; overflow-x: auto; }
+.bp-md th, .bp-md td { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-4) var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.bp-md th { font-weight: 600; border-bottom-color: var(--ink); }
+.bp-md hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-6) 0; }
+
+.bp-tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid var(--line); margin-bottom: var(--space-7); }
+.bp-tab { font: var(--text-label); text-transform: uppercase; letter-spacing: 0.08em; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: var(--space-4) var(--space-4); color: var(--ink-muted); cursor: pointer; }
+.bp-tab:hover { color: var(--ink); }
+.bp-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.bp-tab:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+
+/* Components and slides */
+.bp-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-6); }
+.bp-seg { display: inline-flex; border: 1px solid var(--ink); }
+.bp-seg button { font: var(--text-label); text-transform: uppercase; letter-spacing: 0.08em; background: transparent; color: var(--ink); border: 0; padding: var(--space-2) var(--space-4); cursor: pointer; }
+.bp-seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.bp-seg button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.bp-comp { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); gap: var(--space-6); padding: var(--space-7) 0; border-top: 1px solid var(--line); }
+.bp-comp__title { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; margin: 0 0 var(--space-4); }
+.bp-comp__frame { width: 100%; border: 1px solid var(--line); display: block; background: var(--surface); }
+.bp-comp .bp-md { font: var(--text-web-small); }
+.bp-comp .bp-md h1 { display: none; }
+.bp-comp .bp-md pre { font-size: 12px; line-height: 18px; }
+
+.bp-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-raised); }
+.bp-stage > .bp-canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; border: 0; }
+.bp-slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-5); margin-bottom: var(--space-7); }
+.bp-thumb { display: flex; flex-direction: column; gap: var(--space-2); background: none; border: 0; padding: 0; text-align: left; cursor: zoom-in; color: var(--ink); font: var(--text-web-small); }
+.bp-thumb .bp-stage { outline: 1px solid var(--line); }
+.bp-thumb:hover .bp-stage, .bp-thumb:focus-visible .bp-stage { outline: 2px solid var(--ink); }
+.bp-thumb .bp-canvas { pointer-events: none; }
+.bp-pick { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-right: var(--space-5); }
+.bp-thumb.is-pick .bp-stage { outline: 3px solid var(--accent-text); }
+.is-dim { opacity: 0.35; }
+.bp-deck { margin-bottom: var(--space-7); padding-bottom: var(--space-5); border-bottom: 1px solid var(--line); }
+.bp-deck__row { display: flex; gap: var(--space-4); overflow-x: auto; list-style: none; margin: 0; padding: 0 0 var(--space-3); }
+.bp-deck__slide { flex: 0 0 240px; display: flex; flex-direction: column; gap: var(--space-1); }
+.bp-deck__slide.is-opt .bp-stage { outline: 1px dashed var(--ink-muted); }
+.bp-deck__tag { color: var(--accent-text); }
+.bp-deck__job { font: var(--text-web-small); }
+.bp-deck__missing { display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--space-3); font: var(--text-web-small); }
+.bp-modal { border: 0; padding: 0; background: transparent; width: min(92vw, calc((88vh - 64px) * 16 / 9)); max-width: none; max-height: none; }
+.bp-modal::backdrop { background: color-mix(in srgb, var(--premium-black) 82%, transparent); }
+.bp-modal__bar { display: flex; justify-content: space-between; align-items: center; color: var(--on-dark); padding: 0 0 var(--space-3); font: var(--text-web-small); }
+.bp-modal__bar button { font: var(--text-label); text-transform: uppercase; letter-spacing: 0.08em; background: none; color: var(--on-dark); border: 1px solid var(--on-dark); padding: var(--space-2) var(--space-4); cursor: pointer; }
+
+.bp-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.bp-panels figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.bp-panels figcaption { font: var(--text-web-small); color: var(--ink-muted); }
+
+/* The brochure panels (drawn at 1920x1080, then scaled) */
+.br { width: 1920px; height: 1080px; display: grid; overflow: hidden; background: var(--surface); color: var(--ink); position: relative; }
+.br--cover { grid-template-columns: 640px 1fr; }
+.br--split { grid-template-columns: 1fr 1fr; }
+.br__panel { background: var(--gradient-calm-red); color: var(--on-accent); padding: var(--space-8) var(--space-7); display: flex; flex-direction: column; justify-content: space-between; }
+.br__panel img { width: 360px; height: auto; display: block; }
+.br__photo { background-size: cover; background-position: center; background-color: var(--surface-alt); }
+.br__text { padding: var(--space-9) var(--space-8) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+.br__text h3, .br__text h4 { margin: 0; }
+.br__text .sg-stats { margin-top: auto; }
+.br__text .sg-stat__value { font: var(--text-stat); }
+.br__text .sg-stat__label { font: var(--text-stat-label); }
+.br__text .sg-bullets { font: var(--text-slide-small); }
+.br__full { padding: var(--space-9) var(--space-8) var(--space-8); }
+.br__full .sg-features { gap: var(--space-7) var(--space-8); margin-top: var(--space-7); }
+.br__full .sg-feature__title { font: var(--text-slide-h4); }
+.br__full .sg-feature__body { font: var(--text-slide-small); }
+.br__logo { position: absolute; right: var(--space-6); bottom: var(--space-6); width: 180px; height: auto; }
+.br__ph { display: flex; align-items: flex-end; padding: var(--space-6); color: var(--ink); background: var(--surface-alt); }
+
+/* Web sample */
+.bp-webframe { border: 1px solid var(--line); overflow: hidden; }
+.wb { font: var(--text-web-body); }
+.wb__inner { max-width: 1280px; margin: 0 auto; padding: 0 var(--space-6); box-sizing: border-box; }
+.wb__header { border-bottom: 1px solid var(--line); }
+.wb__header .wb__inner { display: flex; align-items: center; gap: var(--space-6); height: 80px; }
+.wb__header img { width: 120px; height: auto; display: block; }
+.wb__nav { display: flex; gap: var(--space-5); margin-left: auto; }
+.wb__nav a { color: var(--ink); text-decoration: none; }
+.wb__nav a:hover { color: var(--accent-text); }
+.wb .sg-hero { grid-template-columns: 5fr 7fr; min-height: 480px; }
+.wb .sg-hero__title { font: var(--text-web-display); }
+.wb .sg-hero__intro { font: var(--text-web-body); max-width: 34ch; }
+.wb__section { padding: var(--space-8) 0; }
+.wb__section .sg-heading { margin-bottom: var(--space-7); }
+.wb__cta { background: var(--premium-black); color: var(--on-dark); padding: var(--space-8) 0; }
+.wb__cta h2 { margin: 0 0 var(--space-6); max-width: 18ch; color: var(--on-dark); }
+.wb__footer { background: var(--premium-black); color: var(--on-dark); padding: var(--space-7) 0; border-top: 1px solid var(--gray-800); }
+.wb__footer .wb__inner { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); flex-wrap: wrap; }
+.wb__footer img { width: 220px; height: auto; display: block; }
+.wb__footer nav { display: flex; gap: var(--space-5); flex-wrap: wrap; }
+.wb__footer a { color: var(--gray-400); text-decoration: none; }
+.wb__footer a:hover { color: var(--on-dark); text-decoration: underline; }
+
+@media (max-width: 1100px) {
+  .bp-assets, .bp-comp, .bp-edit, .bp-hero { grid-template-columns: 1fr; }
+  .bp-panels { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .bp-shell { grid-template-columns: 1fr; }
+  .bp-nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .bp-nav ol { flex-direction: row; flex-wrap: wrap; }
+  .bp-section { padding: var(--space-7) var(--space-5); }
+  .bp-type, .bp-space, .bp-sem { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<style id="bp-overrides"></style>
+</head>
+<body class="sg">
+<div class="bp-banner" id="bp-banner" hidden></div>
+<div class="bp-shell">
+  <nav class="bp-nav" aria-label="Sections">
+    <div id="bp-nav-logo"></div>
+    <ol id="bp-nav-list"></ol>
+    <div class="bp-nav__foot"><span class="bp-nav__count" id="bp-nav-count">No token edits</span><span>Brand preview</span></div>
+  </nav>
+  <main class="bp-main" id="bp-main">
+
+    <section class="bp-section" id="overview" data-nav="Overview">
+      <div class="bp-hero">
+        <div>
+          <span class="label bp-eyebrow">Design system</span>
+          <h1 class="slide-h1" id="bp-title" style="margin:0">Signifi</h1>
+          <p class="slide-h3 bp-hero__vision" id="bp-vision"></p>
+          <p class="web-body bp-lede" id="bp-intro"></p>
+        </div>
+        <div class="bp-hero__shape" id="bp-hero-shape" aria-hidden="true"></div>
+      </div>
+      <div class="bp-links" id="bp-links"></div>
+    </section>
+
+    <section class="bp-section bp-section--alt" id="tokens" data-nav="Tokens">
+      <div class="bp-section__head">
+        <span class="label bp-eyebrow">tokens.css</span>
+        <h2 class="web-h1">Tokens</h2>
+        <p class="web-body bp-lede">Every custom property in <code>tokens.css</code>, with the note written beside it. Each one is editable in place: change a value and the whole page, the components, the slides and the samples follow.</p>
+      </div>
+      <div id="bp-tokens"></div>
+    </section>
+
+    <section class="bp-section" id="editing" data-nav="Editing">
+      <div class="bp-section__head">
+        <span class="label bp-eyebrow">Try a change</span>
+        <h2 class="web-h1">Editing</h2>
+        <p class="web-body bp-lede">Edit any token above. Edits stay in this browser until you reset them, and nothing here writes to the plugin.</p>
+      </div>
+      <div class="bp-edit">
+        <div>
+          <p class="web-h2 bp-edit__count" id="bp-edit-count">No changes</p>
+          <ul class="bp-edit__list" id="bp-edit-list"></ul>
+          <div class="bp-edit__actions">
+            <button class="sg-btn sg-btn--primary" id="bp-export" type="button">Export tokens.css</button>
+            <button class="sg-btn sg-btn--outline" id="bp-copy" type="button">Copy diff</button>
+            <button class="sg-btn sg-btn--text" id="bp-reset" type="button">Reset all edits</button>
+          </div>
+          <p class="web-small bp-muted" id="bp-edit-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="bp-note web-small">
+          <p><strong>How a change gets in.</strong> <code>tokens.css</code> is the only place a token's value is written. It changes through <code>/signifi-marketing:update-knowledge</code>, and a reviewer checks the change before it is committed.</p>
+          <p>So: export the edited file here, then hand it (or the copied diff) to that command. The export is the original file with only the edited values replaced; comments and order stay as they are.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bp-section bp-section--alt" id="assets" data-nav="Assets">
+      <div class="bp-section__head">
+        <span class="label bp-eyebrow">brand/assets · assets/images</span>
+        <h2 class="web-h1">Assets</h2>
+        <p class="web-body bp-lede">Read from the folders as they are now. Logos sit on the ground their name calls for. Each folder's README is beside it.</p>
+      </div>
+      <div id="bp-assets"></div>
+    </section>
+
+    <section class="bp-section" id="rulebooks" data-nav="Rulebooks">
+      <div class="bp-section__head">
+        <span class="label bp-eyebrow">The written rules</span>
+        <h2 class="web-h1">Rulebooks</h2>
+        <p class="web-body bp-lede">The brand book and the rules for each format, rendered from their markdown.</p>
+      </div>
+      <div class="bp-tabs" role="tablist" id="bp-tabs"></div>
+      <div id="bp-tabpanels"></div>
+    </section>
+
+    <section class="bp-section bp-section--alt" id="components" data-nav="Components">
+      <div class="bp-section__head">
+        <span class="label bp-eyebrow">components/</span>
+        <h2 class="web-h1">Components</h2>
+        <p class="web-body bp-lede">Each component's own <code>preview.html</code>, isolated with <code>tokens.css</code> and <code>bundle.css</code>, beside its README.</p>
+      </div>
+      <div class="bp-toolbar"><span class="label bp-muted">Ground</span><div class="bp-seg" data-theme-toggle="components"><button type="button" aria-pressed="true" data-value="light">Light</button><button type="button" aria-pressed="false" data-value="dark">Dark</button></div></div>
+      <div id="bp-components"></div>
+    </section>
+
+    <section class="bp-section" id="presentation" data-nav="Presentation">
+      <div class="bp-section__head">
+        <span class="label bp-eyebrow">slides/layouts</span>
+        <h2 class="web-h1">Presentation</h2>
+        <p class="web-body bp-lede">Every slide layout at 1920 × 1080, grouped by layout. Select one to see it large.</p>
+      </div>
+      <div class="bp-toolbar" id="bp-style-bar" hidden></div>
+      <div class="bp-deck" id="bp-deck" hidden></div>
+      <div id="bp-slides"></div>
+    </section>
+
+    <section class="bp-section bp-section--alt" id="brochure" data-nav="Brochure">
+      <div class="bp-section__head">
+        <span class="label bp-eyebrow">Brochures.md</span>
+        <h2 class="web-h1">Brochure</h2>
+        <p class="web-body bp-lede">The four-panel rhythm, built from the component classes and the slide type styles. The features, bullets and stats are taken from the component previews.</p>
+      </div>
+      <div class="bp-panels" id="bp-brochure"></div>
+    </section>
+
+    <section class="bp-section" id="web" data-nav="Web">
+      <div class="bp-section__head">
+        <span class="label bp-eyebrow">Web.md</span>
+        <h2 class="web-h1">Web</h2>
+        <p class="web-body bp-lede">A landing section on the web scale: header, hero, proof row, benefits, call to action and footer.</p>
+      </div>
+      <div class="bp-toolbar"><span class="label bp-muted">Theme</span><div class="bp-seg" data-theme-toggle="web"><button type="button" aria-pressed="true" data-value="light">Light</button><button type="button" aria-pressed="false" data-value="dark">Dark</button></div></div>
+      <div class="bp-webframe" id="bp-web"></div>
+    </section>
+  </main>
+</div>
+<div class="bp-dock" id="bp-dock" role="status"><span id="bp-dock-text"></span><a href="#editing">Review edits</a></div>
+<dialog class="bp-modal" id="bp-modal"><div class="bp-modal__bar"><span id="bp-modal-title"></span><button type="button" id="bp-modal-close">Close</button></div><div class="bp-stage" id="bp-modal-stage"></div></dialog>
+<div id="bp-probe-light" data-theme="light" hidden></div><div id="bp-probe-dark" data-theme="dark" hidden></div>
+
+<script>
+"use strict";
+(() => {
+const BRAND = new URL("./", location.href);
+const STORE = "signifi-brand-preview:token-edits";
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+  return el;
+};
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const state = { text: "", decls: [], byKey: new Map(), classes: new Set(), edits: {}, frames: new Set(), fontsUrl: null };
+
+/* ---------- brand data (brand/preview-data.js, built by bin/build_brand_preview.py) ---------- */
+const DATA = window.BRAND_DATA || null;
+// URL of a file given by its path relative to brand/, with each segment encoded (spaces become %20)
+const fileUrl = (rel) => new URL(rel.split("/").map((seg) => (seg === ".." ? seg : encodeURIComponent(seg))).join("/"), BRAND).href;
+const docText = (rel) => (DATA && rel in DATA.docs ? DATA.docs[rel] : null);
+const cssText = (rel) => (DATA && DATA.css[rel]) || "";
+// Files of an asset folder: [{name, path, url}]
+function folderFiles(folder) { return folder ? folder.files.map((f) => ({ ...f, url: fileUrl(f.path) })) : []; }
+const assetFolder = (re) => (DATA ? DATA.assets.find((a) => re.test(a.folder.split("/").pop())) : null);
+const isImage = (n) => /\.(svg|png|jpe?g|webp|gif|avif)$/i.test(n);
+
+/* ---------- markdown ---------- */
+function safeHref(href) { return /^\s*javascript:/i.test(href) ? "#" : href; }
+function inline(raw) {
+  let s = esc(raw);
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
+  const links = [];
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => { links.push(`<a href="${safeHref(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`); return `\u0001${links.length - 1}\u0001`; });
+  s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+[^\s<).,;:])/g, (_, pre, url) => { links.push(`<a href="${url}" target="_blank" rel="noopener">${url}</a>`); return `${pre}\u0001${links.length - 1}\u0001`; });
+  s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/(^|[^*\w])\*(?=\S)([^*]*?\S)\*(?!\*)/g, "$1<em>$2</em>");
+  s = s.replace(/(^|[^\w])_(?=\S)([^_]*?\S)_(?!\w)/g, "$1<em>$2</em>");
+  s = s.replace(/\u0001(\d+)\u0001/g, (_, i) => links[i]);
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
+}
+const LIST_RE = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+function indentOf(line) { return line.match(/^\s*/)[0].replace(/\t/g, "    ").length; }
+function md(src) { return blocks(src.replace(/\r\n?/g, "\n").split("\n")); }
+function blocks(lines, tight = false) {
+  let out = "", i = 0;
+  const para = [];
+  const flush = () => { if (para.length) { const t = inline(para.join(" ").trim()); out += tight ? t : `<p>${t}</p>`; para.length = 0; } };
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) { flush(); i++; continue; }
+    let m;
+    if ((m = line.match(/^\s*(```|~~~)\s*(\S*)/))) {
+      flush(); const fence = m[1]; const body = []; i++;
+      while (i < lines.length && !lines[i].trim().startsWith(fence)) body.push(lines[i++]);
+      i++; out += `<pre><code>${esc(body.join("\n"))}</code></pre>`; continue;
+    }
+    if ((m = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) { flush(); out += `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`; i++; continue; }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { flush(); out += "<hr>"; i++; continue; }
+    if (/^\s*>/.test(line)) {
+      flush(); const q = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])) q.push(lines[i++].replace(/^\s*>\s?/, ""));
+      out += `<blockquote>${blocks(q)}</blockquote>`; continue;
+    }
+    if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+      flush();
+      const cells = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map((c) => inline(c.trim().replace(/\\\|/g, "|")));
+      const head = cells(line); i += 2; const rows = [];
+      while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(cells(lines[i++]));
+      out += `<table><thead><tr>${head.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      continue;
+    }
+    if ((m = line.match(LIST_RE))) {
+      flush();
+      const base = indentOf(line), ordered = /\d/.test(m[2]);
+      let contentIndent = base + m[2].length + 1;
+      const items = [];
+      while (i < lines.length) {
+        const l = lines[i];
+        const lm = l.match(LIST_RE);
+        if (lm && indentOf(l) === base && /\d/.test(lm[2]) === ordered) { items.push([lm[3]]); contentIndent = base + lm[2].length + 1; i++; continue; }
+        if (!l.trim()) {
+          const next = lines.slice(i + 1).find((x) => x.trim());
+          if (next && (indentOf(next) > base || (next.match(LIST_RE) && indentOf(next) === base))) { items[items.length - 1].push(""); i++; continue; }
+          break;
+        }
+        if (indentOf(l) > base) { items[items.length - 1].push(l.replace(/\t/g, "    ").slice(Math.min(indentOf(l), contentIndent))); i++; continue; }
+        if (!lm && !/^\s*([#>|]|```)/.test(l)) { items[items.length - 1].push(l.trim()); i++; continue; }
+        break;
+      }
+      const start = ordered ? parseInt(m[2], 10) : 1;
+      const tag = ordered ? "ol" : "ul";
+      out += `<${tag}${ordered && start !== 1 ? ` start="${start}"` : ""}>${items.map((it) => `<li>${blocks(it, !it.includes(""))}</li>`).join("")}</${tag}>`;
+      continue;
+    }
+    para.push(line); i++;
+    // a paragraph ends when the next line starts another block
+    const nx = lines[i];
+    if (nx != null && (/^(#{1,6})\s|^\s*```|^\s*>|^\s*\|/.test(nx) || LIST_RE.test(nx))) flush();
+  }
+  flush();
+  return out;
+}
+
+/* ---------- tokens ---------- */
+function parseTokens(text) {
+  const decls = [], classes = new Set();
+  const blockRe = /([^{}]*)\{([^{}]*)\}/g;
+  let b, line = 1, lastIdx = 0;
+  const lineAt = (pos) => { line += (text.slice(lastIdx, pos).match(/\n/g) || []).length; lastIdx = pos; return line; };
+  while ((b = blockRe.exec(text))) {
+    const sel = b[1].replace(/\/\*[\s\S]*?\*\//g, "").trim();
+    const bodyStart = b.index + b[0].indexOf("{") + 1;
+    const cm = sel.match(/^\.([\w-]+)$/); if (cm) classes.add(cm[1]);
+    const dRe = /(--([\w-]+)\s*:\s*)([^;]*?)(\s*;)([ \t]*\/\*([\s\S]*?)\*\/)?/g;
+    let d;
+    while ((d = dRe.exec(b[2]))) {
+      const start = bodyStart + d.index + d[1].length;
+      decls.push({ key: `${sel}::${d[2]}`, sel, scope: /data-theme="dark"/.test(sel) ? "dark" : "light", name: d[2], value: d[3], usage: (d[6] || "").trim(), start, end: start + d[3].length, line: lineAt(bodyStart + d.index) });
+    }
+  }
+  return { decls, classes };
+}
+function kindOf(d, byName) {
+  const v = d.value.trim();
+  if (/gradient\(/.test(v)) return "gradient";
+  if (d.name.startsWith("shadow")) return "shadow";
+  if (d.name.startsWith("font-")) return "font";
+  if (d.name.startsWith("text-")) return "type";
+  if (d.name.startsWith("space-")) return "space";
+  if (d.name.startsWith("radius")) return "radius";
+  if (/^(#|rgba?\(|hsla?\()/i.test(v)) return "color";
+  const ref = v.match(/^var\(--([\w-]+)\)$/);
+  if (ref && byName.get(ref[1])) return kindOf(byName.get(ref[1]), byName);
+  return "other";
+}
+const effective = (d) => (d.key in state.edits ? state.edits[d.key] : d.value);
+
+function overridesCss() {
+  const parts = [];
+  for (const d of state.decls) if (d.key in state.edits) {
+    parts.push(`${d.sel} { --${d.name}: ${state.edits[d.key]}; }`);
+  }
+  return parts.join("\n");
+}
+function applyEdits() {
+  const css = overridesCss();
+  $("#bp-overrides").textContent = css;
+  for (const f of state.frames) {
+    const doc = f.contentDocument; if (!doc) { state.frames.delete(f); continue; }
+    let st = doc.getElementById("bp-overrides");
+    if (!st && doc.head) { st = doc.createElement("style"); st.id = "bp-overrides"; doc.head.append(st); }
+    if (st) st.textContent = css;
+  }
+  try { localStorage.setItem(STORE, JSON.stringify(state.edits)); } catch {}
+  refreshEditUi();
+}
+function setEdit(key, value) {
+  const d = state.byKey.get(key); if (!d) return;
+  value = value.trim();
+  if (!value || value === d.value) delete state.edits[key]; else state.edits[key] = value;
+  applyEdits();
+}
+function resolved(name, theme) {
+  return getComputedStyle($(`#bp-probe-${theme}`)).getPropertyValue(`--${name}`).trim();
+}
+function refreshEditUi() {
+  const n = Object.keys(state.edits).length;
+  document.querySelectorAll("[data-key]").forEach((el) => el.classList.toggle("is-changed", el.dataset.key in state.edits));
+  document.querySelectorAll("input[data-for]").forEach((inp) => {
+    const d = state.byKey.get(inp.dataset.for); if (!d || document.activeElement === inp) return;
+    const v = effective(d);
+    if (inp.type === "color") { const hex = toHex(v); if (hex) inp.value = hex; } else inp.value = v;
+  });
+  document.querySelectorAll("[data-resolve]").forEach((el) => { el.textContent = resolved(el.dataset.resolve, el.dataset.ground || "light") || "inherits"; });
+  const label = n ? `${n} token${n === 1 ? "" : "s"} changed` : "No changes";
+  $("#bp-edit-count").textContent = label;
+  $("#bp-nav-count").textContent = n ? label : "No token edits";
+  $("#bp-dock-text").textContent = label;
+  $("#bp-dock").classList.toggle("is-on", n > 0);
+  $("#bp-export").disabled = $("#bp-copy").disabled = $("#bp-reset").disabled = n === 0;
+  const ul = $("#bp-edit-list"); ul.replaceChildren();
+  if (!n) ul.append(h("li", { class: "bp-muted" }, "Change any value under Tokens and it is listed here."));
+  for (const d of state.decls) if (d.key in state.edits) {
+    ul.append(h("li", {}, h("code", {}, `--${d.name}${d.scope === "dark" ? " (dark)" : ""}`), h("span", {}, h("code", { class: "bp-muted" }, d.value), " → ", h("code", {}, state.edits[d.key]))));
+  }
+}
+function toHex(v) {
+  v = (v || "").trim();
+  if (/^#[0-9a-f]{6}$/i.test(v)) return v.toLowerCase();
+  if (/^#[0-9a-f]{3}$/i.test(v)) return "#" + v.slice(1).split("").map((c) => c + c).join("").toLowerCase();
+  return null;
+}
+function exportText() {
+  let t = state.text;
+  const changed = state.decls.filter((d) => d.key in state.edits).sort((a, b) => b.start - a.start);
+  for (const d of changed) t = t.slice(0, d.start) + state.edits[d.key] + t.slice(d.end);
+  return t;
+}
+function diffText() {
+  const lines = state.text.split("\n");
+  const out = ["--- a/brand/tokens.css", "+++ b/brand/tokens.css"];
+  for (const d of state.decls.filter((x) => x.key in state.edits)) {
+    const old = lines[d.line - 1];
+    const lineStart = state.text.lastIndexOf("\n", d.start - 1) + 1;
+    const col = d.start - lineStart;
+    const neu = old.slice(0, col) + state.edits[d.key] + old.slice(col + d.value.length);
+    out.push(`@@ -${d.line} +${d.line} @@ ${d.sel}`, `-${old}`, `+${neu}`);
+  }
+  return out.join("\n") + "\n";
+}
+
+function tokenInput(d) {
+  const kind = state.kinds.get(d.key);
+  const text = h("input", { type: "text", value: effective(d), "data-for": d.key, "aria-label": `--${d.name}${d.scope === "dark" ? " dark" : ""}`, spellcheck: "false", list: kind === "color" ? "bp-colors" : null });
+  text.addEventListener("change", () => setEdit(d.key, text.value));
+  text.addEventListener("keydown", (e) => { if (e.key === "Enter") setEdit(d.key, text.value); });
+  const wrap = h("div", { class: "bp-input" });
+  if (kind === "color" && toHex(d.value)) {
+    const pick = h("input", { type: "color", value: toHex(effective(d)) || "#000000", "data-for": d.key, "aria-label": `Pick --${d.name}` });
+    pick.addEventListener("input", () => setEdit(d.key, pick.value));
+    wrap.append(pick);
+  }
+  wrap.append(text);
+  return wrap;
+}
+const nameRow = (d, extra) => h("div", { class: "bp-token__name" }, h("code", {}, `--${d.name}`), extra || null, h("span", { class: "bp-changed" }, "changed"));
+const usage = (d) => d.usage ? h("p", { class: "bp-token__usage" }, d.usage) : null;
+
+function renderTokens() {
+  const root = $("#bp-tokens"); root.replaceChildren();
+  const byName = new Map(state.decls.filter((d) => d.scope === "light").map((d) => [d.name, d]));
+  // a dark override takes the kind of the light token it overrides
+  state.kinds = new Map(state.decls.map((d) => [d.key, kindOf(d.scope === "dark" && byName.has(d.name) ? byName.get(d.name) : d, byName)]));
+  const light = state.decls.filter((d) => d.scope === "light");
+  const dark = new Map(state.decls.filter((d) => d.scope === "dark").map((d) => [d.name, d]));
+  const k = (d) => state.kinds.get(d.key);
+  const colors = light.filter((d) => k(d) === "color");
+  const semantic = colors.filter((d) => dark.has(d.name) || /^var\(/.test(d.value.trim()));
+  const palette = colors.filter((d) => !semantic.includes(d));
+  // datalist of colour tokens for var() inputs
+  root.append(h("datalist", { id: "bp-colors" }, colors.map((d) => h("option", { value: `var(--${d.name})` }))));
+
+  const section = (title, note, ...kids) => h("div", { class: "bp-tokgroup" }, h("h3", { class: "web-h2 bp-h3" }, title), note ? h("p", { class: "web-small bp-muted", style: "margin:calc(-1 * var(--space-3)) 0 var(--space-5);max-width:70ch" }, note) : null, ...kids);
+
+  if (palette.length) root.append(section("Palette", "The core colours, with their tints and shades.", h("div", { class: "bp-grid" }, palette.map((d) =>
+    h("div", { class: "bp-token", "data-key": d.key }, h("div", { class: "bp-token__swatch", style: `background:var(--${d.name})` }), nameRow(d), tokenInput(d), usage(d))))));
+
+  if (semantic.length) {
+    const grid = h("div", { class: "bp-sem" }, h("div", { class: "bp-sem__head" }, "Token"), h("div", { class: "bp-sem__head" }, "Light"), h("div", { class: "bp-sem__head" }, "Dark"));
+    for (const d of semantic) {
+      const dd = dark.get(d.name);
+      const cell = (theme, decl) => h("div", { class: "bp-sem__cell", "data-key": decl ? decl.key : null },
+        h("div", { "data-theme": theme, class: "bp-sem__chip", style: `background:var(--${d.name})` }),
+        h("span", { class: "bp-resolved", "data-resolve": d.name, "data-ground": theme }),
+        decl ? tokenInput(decl) : h("span", { class: "web-small bp-muted" }, "Same as light (inherited)"),
+        decl ? h("span", { class: "bp-changed" }, "changed") : null);
+      grid.append(h("div", { class: "bp-sem__name", "data-key": d.key }, h("div", {}, h("code", { class: "web-small" }, `--${d.name}`)), usage(d)), cell("light", d), cell("dark", dd));
+    }
+    root.append(section("Semantic colours", "Use these in code. They switch between the light and dark grounds; each chip is painted in its theme.", grid));
+  }
+
+  const grads = light.filter((d) => k(d) === "gradient");
+  if (grads.length) root.append(section("Gradients", null, h("div", { class: "bp-grid", style: "grid-template-columns:repeat(auto-fill,minmax(320px,1fr))" }, grads.map((d) =>
+    h("div", { class: "bp-token", "data-key": d.key }, h("div", { class: "bp-grad", style: `background:var(--${d.name})` }), nameRow(d), tokenInput(d), usage(d))))));
+
+  const fonts = light.filter((d) => k(d) === "font");
+  if (fonts.length) root.append(section("Typefaces", null, h("div", { class: "bp-grid", style: "grid-template-columns:repeat(auto-fill,minmax(320px,1fr))" }, fonts.map((d) =>
+    h("div", { class: "bp-token", "data-key": d.key }, h("p", { class: "bp-font", style: `font-family:var(--${d.name})` }, "Aa Bb 0123"), nameRow(d), tokenInput(d), usage(d))))));
+
+  const types = light.filter((d) => k(d) === "type");
+  if (types.length) {
+    const sample = (d) => /stat-label/.test(d.name) ? "Floor Area" : /stat/.test(d.name) ? "96" : /label/.test(d.name) ? "Enterprise device management" : /display|h1|h2/.test(d.name) ? "Device Management Reimagined" : /h3|h4/.test(d.name) ? "More capacity. Lower costs. Greater intelligence." : "Give employees immediate access to charged, functional devices without unnecessary delays.";
+    root.append(section("Type styles", "Each specimen is set with its --text-* token, plus the matching class for tracking and case.", ...types.map((d) => {
+      const cls = d.name.replace(/^text-/, "");
+      return h("div", { class: "bp-type", "data-key": d.key },
+        h("div", { class: "bp-token" }, nameRow(d, state.classes.has(cls) ? h("code", { class: "bp-muted" }, `.${cls}`) : null), tokenInput(d), usage(d)),
+        h("p", { class: `bp-type__sample ${state.classes.has(cls) ? cls : ""}`, style: `font:var(--${d.name})` }, sample(d)));
+    })));
+  }
+
+  const spaces = light.filter((d) => k(d) === "space");
+  if (spaces.length) root.append(section("Spacing", null, ...spaces.map((d) =>
+    h("div", { class: "bp-space", "data-key": d.key }, h("div", { class: "bp-token" }, nameRow(d), tokenInput(d)), h("div", {}, h("div", { class: "bp-space__bar", style: `width:var(--${d.name})` }), usage(d))))));
+
+  const radii = light.filter((d) => k(d) === "radius");
+  if (radii.length) root.append(section("Radius", null, h("div", { class: "bp-grid" }, radii.map((d) =>
+    h("div", { class: "bp-token", "data-key": d.key }, h("div", { class: "bp-radius", style: `border-radius:var(--${d.name})` }), nameRow(d), tokenInput(d), usage(d))))));
+
+  const shadows = light.filter((d) => k(d) === "shadow");
+  if (shadows.length) root.append(section("Shadows", null, h("div", { class: "bp-grid", style: "grid-template-columns:repeat(auto-fill,minmax(320px,1fr))" }, shadows.map((d) =>
+    h("div", { class: "bp-token", "data-key": d.key }, h("div", { style: "background:var(--surface-alt);padding:var(--space-5)" }, h("div", { class: "bp-shadow", style: `box-shadow:var(--${d.name})` })), nameRow(d), tokenInput(d), usage(d))))));
+
+  const shown = new Set([...palette, ...semantic, ...grads, ...fonts, ...types, ...spaces, ...radii, ...shadows].map((d) => d.key));
+  const rest = light.filter((d) => !shown.has(d.key));
+  if (rest.length) root.append(section("Other", null, h("div", { class: "bp-grid" }, rest.map((d) => h("div", { class: "bp-token", "data-key": d.key }, nameRow(d), tokenInput(d), usage(d))))));
+}
+
+/* ---------- framed previews (components, slides) ---------- */
+// The CSS is inlined from the brand data (a srcdoc frame on file:// cannot rely on fetching it);
+// <base> points at the folder the markup came from, so its relative image paths resolve.
+const styleTag = (css) => `<style>${css.replace(/<\/style/gi, "<\\/style")}</style>`;
+function frameHead(base, extraCss = []) {
+  const sheets = ["tokens.css", "components/bundle.css", ...extraCss].map(cssText);
+  return `<base href="${esc(base)}"><link rel="icon" href="data:,">` +
+    (state.fontsUrl ? `<link rel="stylesheet" href="${esc(state.fontsUrl)}">` : "") +
+    sheets.map(styleTag).join("") +
+    `<style id="bp-overrides">${overridesCss()}</style>`;
+}
+function wireFrame(iframe, onload) {
+  state.frames.add(iframe);
+  iframe.addEventListener("load", () => {
+    const doc = iframe.contentDocument; if (!doc) return;
+    const st = doc.getElementById("bp-overrides"); if (st) st.textContent = overridesCss();
+    // An image whose file is missing shows as a labelled box instead of a broken icon
+    doc.querySelectorAll("img").forEach((img) => {
+      const mark = () => {
+        const ph = doc.createElement("span");
+        ph.textContent = "Image file missing";
+        ph.setAttribute("style", `display:inline-flex;align-items:flex-end;box-sizing:border-box;padding:8px;width:${img.style.width || "120px"};height:${img.style.height || img.getAttribute("height") || "120px"};background:var(--surface-alt);color:var(--ink-muted);font:var(--text-label);text-transform:uppercase;letter-spacing:.08em`);
+        if (img.className) ph.className = img.className;
+        img.replaceWith(ph);
+      };
+      if (img.complete && img.naturalWidth === 0) mark(); else img.addEventListener("error", mark);
+    });
+    onload && onload(doc);
+  });
+}
+
+async function renderComponents() {
+  const root = $("#bp-components"); root.replaceChildren();
+  const entries = DATA.components.map((c) => ({ ...c, url: fileUrl(c.path + "/") }));
+  if (!entries.length) { root.append(h("div", { class: "bp-empty" }, "No components found.")); return; }
+  for (const e of entries) {
+    const { preview, readme } = e;
+    const meta = {};
+    const first = preview && preview.match(/^\s*<!--\s*@dsCard([\s\S]*?)-->/);
+    if (first) for (const m of first[1].matchAll(/(\w+)=("([^"]*)"|(\S+))/g)) meta[m[1]] = m[3] ?? m[4];
+    const title = h("div", { class: "bp-comp__title" }, h("h3", { class: "web-h2", style: "margin:0" }, e.name), meta.group ? h("span", { class: "label bp-muted" }, meta.group) : null);
+    const left = h("div", {}, title, meta.subtitle ? h("p", { class: "web-small bp-muted", style: "margin:calc(-1 * var(--space-2)) 0 var(--space-4)" }, meta.subtitle) : null);
+    if (preview) {
+      let doc = preview.replace(/^\s*<!--\s*@dsCard[\s\S]*?-->\s*/, "");
+      const head = frameHead(e.url);
+      doc = /<head[^>]*>/i.test(doc) ? doc.replace(/<head[^>]*>/i, (m) => m + head) : `<head>${head}</head>${doc}`;
+      const iframe = h("iframe", { class: "bp-comp__frame", title: `${e.name} preview`, loading: "lazy", style: `height:${parseInt(meta.height, 10) || 240}px` });
+      iframe.srcdoc = doc;
+      wireFrame(iframe, (d) => {
+        d.documentElement.setAttribute("data-theme", state.compTheme || "light");
+        const fit = () => { const hgt = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); if (hgt) iframe.style.height = hgt + "px"; };
+        fit(); setTimeout(fit, 400); d.fonts && d.fonts.ready.then(fit);
+      });
+      left.append(iframe);
+    } else left.append(h("div", { class: "bp-empty" }, "No preview.html in this folder."));
+    const right = h("div", { class: "bp-md" });
+    right.innerHTML = readme ? md(readme) : `<p class="bp-muted">No README in this folder.</p>`;
+    root.append(h("article", { class: "bp-comp" }, left, right));
+  }
+}
+
+/* ---------- slides ---------- */
+function scaleStage(stage) {
+  const canvas = stage.querySelector(".bp-canvas"); if (!canvas) return;
+  const ro = new ResizeObserver(() => { canvas.style.transform = `scale(${stage.clientWidth / 1920})`; });
+  ro.observe(stage);
+}
+function slideDoc(fragment, layoutsUrl, deckUrl) {
+  return `<!doctype html><html data-theme="light"><head><meta charset="utf-8">${frameHead(layoutsUrl, deckUrl ? [deckUrl] : [])}<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden}</style></head><body class="sg">${fragment}</body></html>`;
+}
+function slideThumb(it, label, extra = {}) {
+  const { layoutsUrl, deck } = state.slideCtx;
+  const stage = h("div", { class: "bp-stage" });
+  const iframe = h("iframe", { class: "bp-canvas", title: label, loading: "lazy", tabindex: "-1" });
+  iframe.srcdoc = slideDoc(it.html, layoutsUrl, deck);
+  wireFrame(iframe); stage.append(iframe); scaleStage(stage);
+  return h("button", { class: "bp-thumb", type: "button", ...extra, onclick: () => openSlide(it, layoutsUrl, deck, label) }, stage, h("span", {}, label));
+}
+async function renderSlides() {
+  const root = $("#bp-slides"); root.replaceChildren();
+  const layoutsUrl = fileUrl("slides/layouts/");
+  const files = DATA.layouts;
+  if (!files.length) { root.append(h("div", { class: "bp-empty" }, "No slide layouts yet. They will appear here once brand/slides/layouts/ has *.html files.")); return; }
+  const deck = "slides/deck.css" in DATA.css ? "slides/deck.css" : null;
+  state.slideCtx = { layoutsUrl, deck };
+  const groups = new Map();
+  for (const f of files) {
+    const html = f.html; if (html == null) continue;
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const el = doc.querySelector("[data-layout]");
+    const base = f.name.replace(/\.html?$/i, "");
+    const layout = el?.getAttribute("data-layout") || base.replace(/--.*$/, "");
+    const id = el?.id || el?.getAttribute("data-id") || layout;
+    const variant = el?.getAttribute("data-variant") || (base.includes("--") ? base.split("--").pop() : "default");
+    if (!groups.has(layout)) groups.set(layout, []);
+    groups.get(layout).push({ f, html, layout, variant, label: el?.getAttribute("data-variant") ? `${id}/${variant}` : base });
+  }
+  for (const [layout, items] of groups) {
+    const head = h("h3", { class: "web-h3 bp-h3", "data-layout": layout }, layout, h("span", { class: "label bp-muted bp-slide-note" }));
+    const grid = h("div", { class: "bp-slides", "data-layout": layout });
+    for (const it of items) { it.thumb = slideThumb(it, it.label, { "data-layout": layout, "data-variant": it.variant }); grid.append(it.thumb); }
+    root.append(head, grid);
+  }
+  state.slideGroups = groups;
+  const [stylesText, structText] = ["slides/STYLES.md", "slides/STRUCTURES.md"].map(docText);
+  let styles = [], structures = [];
+  try { styles = parseStyles(stylesText || ""); } catch (e) { console.warn("STYLES.md not parsed", e); }
+  try { structures = parseStructures(structText || ""); } catch (e) { console.warn("STRUCTURES.md not parsed", e); }
+  renderDeckPickers(styles, structures);
+}
+function openSlide(it, layoutsUrl, deckUrl, label = it.label) {
+  const stage = $("#bp-modal-stage"); stage.replaceChildren();
+  const iframe = h("iframe", { class: "bp-canvas", title: label });
+  iframe.srcdoc = slideDoc(it.html, layoutsUrl, deckUrl);
+  wireFrame(iframe); stage.append(iframe);
+  $("#bp-modal-title").textContent = label;
+  $("#bp-modal").showModal();
+  requestAnimationFrame(() => { iframe.style.transform = `scale(${stage.clientWidth / 1920})`; });
+}
+// Styles: the "Layout → default variant" table in slides/STYLES.md. Header cells name the styles in
+// backticks; rows whose first cell is a backticked layout ID map each style to `variant` or a note like "(skip)".
+function parseStyles(text) {
+  const cells = (row) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+  const lines = text.split("\n");
+  const start = lines.findIndex((l) => /^#{2,4}\s.*default variant/i.test(l));
+  if (start < 0) return [];
+  let names = null; const styles = [];
+  for (const line of lines.slice(start + 1)) {
+    if (/^#{1,4}\s/.test(line)) break;
+    if (!line.trim().startsWith("|")) { if (names) break; continue; }
+    const row = cells(line);
+    if (row.every((c) => /^:?-+:?$/.test(c))) continue;
+    if (!names) {
+      names = row.slice(1).map((c) => c.match(/^`([^`]+)`$/)?.[1] || null);
+      names.forEach((n) => n && styles.push({ name: n, map: new Map() }));
+      continue;
+    }
+    const layout = row[0].match(/^`([\w-]+)`$/)?.[1]; if (!layout) continue;
+    row.slice(1).forEach((c, i) => {
+      const s = names[i] && styles.find((x) => x.name === names[i]); if (!s) return;
+      const v = c.match(/^`([\w-]+)`$/)?.[1];
+      s.map.set(layout, v ? { variant: v } : { skip: c.replace(/[()`]/g, "").trim() || "skip" });
+    });
+  }
+  return styles.filter((s) => s.map.size);
+}
+// Structures: each "## `name` (…)" heading followed by a numbered list whose items start with `layout` or `layout/variant`.
+function parseStructures(text) {
+  const out = []; let cur = null;
+  for (const line of text.split("\n")) {
+    const hd = line.match(/^##\s+`([\w-]+)`(.*)$/);
+    if (hd) { cur = { name: hd[1], note: hd[2].trim(), slides: [] }; out.push(cur); continue; }
+    if (/^#{1,2}\s/.test(line)) { cur = null; continue; }
+    const it = cur && line.match(/^\s*\d+\.\s+`([\w-]+)(?:\/([\w-]+))?`(.*)$/);
+    if (it) cur.slides.push({ layout: it[1], variant: it[2] || null, opt: /\*\(opt\b/i.test(it[3]), job: it[3].replace(/\*\(opt\)\*/gi, "").replace(/^\s*·\s*/, "").replace(/\*/g, "").trim() });
+  }
+  return out.filter((s) => s.slides.length);
+}
+function renderDeckPickers(styles, structures) {
+  const bar = $("#bp-style-bar"); bar.replaceChildren();
+  const strip = $("#bp-deck"); strip.replaceChildren(); strip.hidden = true;
+  if (!styles.length && !structures.length) { bar.hidden = true; return; }
+  bar.hidden = false;
+  const pick = { style: null, structure: null };
+  const seg = (label, opts, key, onPick) => {
+    const s = h("div", { class: "bp-seg" });
+    const set = (v) => { pick[key] = v; s.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.value || null) === v))); onPick(); };
+    [{ v: null, t: "All" }, ...opts].forEach((o) => s.append(h("button", { type: "button", "data-value": o.v || "", "aria-pressed": String(o.v === null), onclick: () => set(o.v) }, o.v === null ? (key === "structure" ? "None" : "All") : o.t)));
+    bar.append(h("div", { class: "bp-pick" }, h("span", { class: "label bp-muted" }, label), s));
+  };
+  const style = () => styles.find((s) => s.name === pick.style);
+  const applyStyle = () => {
+    const st = style();
+    for (const [layout, items] of state.slideGroups || []) {
+      const rule = st?.map.get(layout);
+      const note = $(`.bp-h3[data-layout="${CSS.escape(layout)}"] .bp-slide-note`);
+      if (note) note.textContent = !st ? "" : !rule ? " · not in this style's table" : rule.skip ? ` · ${rule.skip}` : ` · ${st.name}: ${rule.variant}`;
+      for (const it of items) {
+        it.thumb.classList.toggle("is-pick", !!rule?.variant && rule.variant === it.variant);
+        it.thumb.classList.toggle("is-dim", !!st && !(rule?.variant && rule.variant === it.variant));
+      }
+    }
+  };
+  const renderDeck = () => {
+    strip.replaceChildren();
+    const sx = structures.find((s) => s.name === pick.structure);
+    if (!sx) { strip.hidden = true; return; }
+    strip.hidden = false;
+    const st = style();
+    const row = h("ol", { class: "bp-deck__row" });
+    sx.slides.forEach((sl, i) => {
+      const items = state.slideGroups?.get(sl.layout) || [];
+      const rule = st?.map.get(sl.layout);
+      const want = sl.variant || rule?.variant || "default";
+      const it = items.find((x) => x.variant === want) || items.find((x) => x.variant === "default") || items[0];
+      const label = `${i + 1}. ${sl.layout}/${it && it.variant !== want ? `${want}→${it.variant}` : want}${sl.opt ? " (opt)" : ""}`;
+      const skipped = !sl.variant && rule?.skip;
+      const cls = ["bp-deck__slide", sl.opt ? "is-opt" : "", skipped ? "is-dim" : ""].join(" ");
+      const tag = [sl.opt ? "optional" : "", skipped ? `${st.name}: ${rule.skip}` : ""].filter(Boolean).join(" · ");
+      row.append(h("li", { class: cls },
+        it ? slideThumb(it, label) : h("div", { class: "bp-stage bp-deck__missing" }, h("span", {}, `No layout file for ${sl.layout}/${want}`)),
+        it ? null : h("span", { class: "bp-thumb" }, label),
+        tag ? h("span", { class: "label bp-deck__tag" }, tag) : null,
+        sl.job ? h("span", { class: "bp-deck__job bp-muted" }, sl.job) : null));
+    });
+    strip.append(h("h3", { class: "web-h3 bp-h3" }, `${sx.name} deck`, h("span", { class: "label bp-muted bp-slide-note" }, ` · ${st ? st.name : "no style: default variants"} · ${sx.slides.length} slides`)), row);
+  };
+  if (styles.length) seg("Style", styles.map((s) => ({ v: s.name, t: s.name })), "style", () => { applyStyle(); renderDeck(); });
+  if (structures.length) seg("Structure", structures.map((s) => ({ v: s.name, t: s.name })), "structure", renderDeck);
+}
+
+/* ---------- assets ---------- */
+function logoGround(name) {
+  if (/white|gradient/i.test(name) && !/reversed/i.test(name)) return /gradient/i.test(name) ? "" : "bp-file__ground--red";
+  if (/reversed/i.test(name)) return "bp-file__ground--black";
+  return "";
+}
+async function renderAssets() {
+  const root = $("#bp-assets"); root.replaceChildren();
+  const folders = DATA.assets.filter((a) => a.files.length).map((a) => ({ ...a, name: a.folder.split("/").pop(), path: a.folder.startsWith("../") ? a.folder.slice(3) : `brand/${a.folder}` }));
+  if (!folders.length) { root.append(h("div", { class: "bp-empty" }, "No asset folders found.")); return; }
+  for (const folder of folders) {
+    const files = folderFiles(folder);
+    const images = files.filter((f) => isImage(f.name));
+    const docs = files.filter((f) => /\.md$/i.test(f.name));
+    const readme = docs.find((f) => /^readme\.md$/i.test(f.name));
+    const prov = docs.find((f) => /^provenance\.md$/i.test(f.name));
+    const notes = new Map();
+    let provText = null;
+    if (prov) {
+      provText = docText(prov.path);
+      // Pull "file | what it shows" rows from a provenance table, when there is one
+      for (const row of (provText || "").split("\n")) {
+        const cells = row.split("|").map((c) => c.trim()).filter(Boolean);
+        if (cells.length >= 2) for (const n of cells[0].split(",").map((s) => s.trim())) if (isImage(n)) notes.set(n, cells[1]);
+      }
+    }
+    const isLogo = /logo/i.test(folder.name);
+    const isPhoto = (n) => /\.(jpe?g|webp|avif)$/i.test(n) || (/\.png$/i.test(n) && !isLogo);
+    const grid = h("div", { class: "bp-assets__files" }, images.map((f) => {
+      const ground = isLogo ? logoGround(f.name) : isPhoto(f.name) ? "bp-file__ground--photo" + (/\.png$/i.test(f.name) ? " bp-file__ground--contain" : "") : "";
+      return h("figure", { class: "bp-file", style: "margin:0" },
+        h("div", { class: `bp-file__ground ${ground}` }, h("img", { src: f.url, alt: f.name, loading: "lazy" })),
+        h("figcaption", { class: "bp-file__meta" }, h("span", {}, f.name), h("a", { href: f.url, download: f.name }, "Download")),
+        notes.get(f.name) ? h("p", { class: "bp-file__note" }, notes.get(f.name)) : null);
+    }));
+    const side = h("div", { class: "bp-readme bp-md" });
+    const readmeText = readme ? docText(readme.path) : provText;
+    side.innerHTML = readmeText ? md(readmeText) : `<p>No README in this folder.</p>`;
+    if (readme && prov) side.append(h("p", {}, h("a", { href: prov.url, target: "_blank", rel: "noopener" }, prov.name)));
+    const others = docs.filter((d) => d !== readme && d !== prov);
+    if (others.length) side.append(h("p", {}, "Also in this folder: ", ...others.flatMap((d, i) => [i ? ", " : "", h("a", { href: d.url, target: "_blank", rel: "noopener" }, d.name)])));
+    root.append(h("h3", { class: "web-h2 bp-h3" }, folder.label, " ", h("span", { class: "label bp-muted", style: "vertical-align:middle" }, `${folder.path} · ${images.length} files`)),
+      h("div", { class: "bp-assets" }, images.length ? grid : h("div", { class: "bp-empty" }, "No images."), side));
+  }
+}
+
+/* ---------- rulebooks ---------- */
+async function renderRulebooks() {
+  // README first, then brand/*.md, then slides/*.md (the build script sets the order)
+  const books = DATA.rulebooks.map((path) => ({ name: path, path }));
+  const tabs = $("#bp-tabs"), panels = $("#bp-tabpanels");
+  tabs.replaceChildren(); panels.replaceChildren();
+  const texts = books.map((b) => docText(b.path));
+  books.forEach((b, i) => {
+    const id = `book-${i}`;
+    const label = /^readme\.md$/i.test(b.name) ? "Brand book" : b.name.replace(/\.md$/i, "").replace(/^slides\//, "Slides · ");
+    b.label = label; b.id = id;
+    const tab = h("button", { class: "bp-tab", role: "tab", id: `${id}-tab`, "aria-controls": id, "aria-selected": String(i === 0), tabindex: i === 0 ? "0" : "-1", type: "button" }, label);
+    const panel = h("div", { class: "bp-md", role: "tabpanel", id, "aria-labelledby": `${id}-tab`, hidden: i !== 0 });
+    panel.innerHTML = texts[i] != null ? md(texts[i]) : `<p>Could not read ${esc(b.name)}.</p>`;
+    tab.addEventListener("click", () => selectTab(id));
+    tab.addEventListener("keydown", (e) => {
+      if (!/Arrow(Left|Right)/.test(e.key)) return;
+      const all = [...tabs.children]; const at = all.indexOf(tab);
+      const next = all[(at + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
+      selectTab(next.getAttribute("aria-controls")); next.focus();
+    });
+    tabs.append(tab); panels.append(panel);
+  });
+  return { books, texts };
+}
+function selectTab(id) {
+  document.querySelectorAll(".bp-tab").forEach((t) => { const on = t.getAttribute("aria-controls") === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll("#bp-tabpanels > [role=tabpanel]").forEach((p) => { p.hidden = p.id !== id; });
+}
+
+/* ---------- overview ---------- */
+function renderOverview(books, texts, logos, elements) {
+  const ri = books.findIndex((b) => /^readme\.md$/i.test(b.name));
+  const readme = ri >= 0 ? texts[ri] || "" : "";
+  const h1 = readme.match(/^#\s+(.+)$/m); if (h1) $("#bp-title").textContent = h1[1].trim();
+  const vision = readme.match(/^>\s*\*\*Brand vision:?\*\*:?\s*(.+)$/im);
+  if (vision) $("#bp-vision").textContent = vision[1].replace(/\*\*/g, "").trim();
+  const intro = readme.split("\n").find((l) => l.trim() && !/^[#>]/.test(l));
+  if (intro) $("#bp-intro").innerHTML = inline(intro);
+  const links = $("#bp-links"); links.replaceChildren();
+  books.forEach((b, i) => {
+    const t = texts[i] || "";
+    const firstPara = t.split("\n").find((l) => l.trim() && !/^[#>|`-]/.test(l.trim())) || "";
+    const sentence = firstPara.replace(/\*\*|`|\*/g, "").split(/(?<=\.)\s/)[0].slice(0, 110);
+    links.append(h("a", { href: `#rulebooks`, onclick: () => selectTab(b.id) }, h("span", { class: "web-h3" }, b.label), h("span", { class: "web-small" }, sentence)));
+  });
+  const wordmark = logos.find((f) => /logo/i.test(f.name) && !/tagline|reversed|white/i.test(f.name));
+  if (wordmark) $("#bp-nav-logo").replaceChildren(h("img", { class: "bp-nav__logo", src: wordmark.url, alt: "Signifi" }));
+  const shape = elements.find((f) => /single/i.test(f.name) && !/warm/i.test(f.name)) || elements.find((f) => !/warm/i.test(f.name));
+  if (shape) $("#bp-hero-shape").append(h("img", { src: shape.url, alt: "" }));
+}
+
+/* ---------- brochure and web samples ---------- */
+function fragmentOf(html, selector) {
+  if (!html) return null;
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  return doc.querySelector(selector);
+}
+function scaled(node, caption) {
+  const stage = h("div", { class: "bp-stage" });
+  node.classList.add("bp-canvas"); stage.append(node); scaleStage(stage);
+  return h("figure", {}, stage, h("figcaption", {}, caption));
+}
+async function renderSamples(logos, photos) {
+  // Reuse the markup of whichever component preview carries each pattern
+  const previews = DATA.components.map((c) => c.preview).filter(Boolean);
+  const find = (sel) => { for (const p of previews) { const el = fragmentOf(p, sel); if (el) return el; } return null; };
+  const features = find(".sg-features");
+  const bullets = find(".sg-bullets");
+  const stats = find(".sg-stats");
+  // keep sourced stats only: drop any stat flagged as a placeholder
+  if (stats) stats.querySelectorAll(".sg-stat").forEach((s) => { if (/placeholder/i.test(s.textContent)) s.remove(); });
+  const pick = (re, not) => logos.find((f) => re.test(f.name) && !(not && not.test(f.name)));
+  const logoWhiteTag = pick(/tagline-white/i);
+  const logoBlack = pick(/logo/i, /tagline|reversed|white/i);
+  const logoRevTag = pick(/tagline-reversed/i, /web/i) || pick(/tagline-reversed/i);
+  const logoRev = pick(/logo-reversed/i);
+  const photo = (i) => photos[i % Math.max(photos.length, 1)]?.url;
+  const ph = (label) => h("div", { class: "br__ph label" }, label);
+  const photoCell = (i) => photo(i) ? h("div", { class: "br__photo", style: `background-image:url("${photo(i)}")`, role: "img", "aria-label": photos[i % photos.length].name }) : ph("Photo · in-use environment · 16:9");
+  const logoImg = (f, cls) => f ? h("img", { src: f.url, alt: "Signifi", class: cls || null }) : null;
+
+  const b = $("#bp-brochure"); b.replaceChildren();
+  // 1. Cover
+  b.append(scaled(h("div", { class: "br br--cover" },
+    h("div", { class: "br__panel" }, logoImg(logoWhiteTag),
+      h("div", {}, h("h3", { class: "slide-h3", style: "margin:0" }, "Device Management Reimagined"),
+        h("p", { class: "slide-body", style: "margin:var(--space-6) 0 0" }, "Introducing the next generation of intelligent enterprise device management."))),
+    photoCell(0)), "1 · Cover: Calm Red panel, white logo with tag line, in-use photo"));
+  // 2. Proof
+  b.append(scaled(h("div", { class: "br br--split" },
+    h("div", { class: "br__text" }, h("h3", { class: "slide-h3" }, "More devices per dollar. More devices per square foot."), stats ? stats.cloneNode(true) : ph("Stats")),
+    photoCell(1), logoImg(logoRev, "br__logo")), "2 · Proof: headline and two stats, hero environment shot"));
+  // 3. Value story
+  b.append(scaled(h("div", { class: "br br--split" },
+    h("div", { class: "br__text" }, h("h3", { class: "slide-h3" }, "We didn't just improve device management. We changed its economics."),
+      h("h4", { class: "slide-h4", style: "margin-top:auto" }, "More capacity. Lower costs. Greater intelligence."), bullets ? bullets.cloneNode(true) : ph("Bullets")),
+    photoCell(2), logoImg(logoRev, "br__logo")), "3 · Value story: statement, second headline, three mid-dot bullets"));
+  // 4. Benefits
+  b.append(scaled(h("div", { class: "br" },
+    h("div", { class: "br__full" }, h("h3", { class: "slide-h3", style: "margin:0" }, "Device Management Reimagined"), features ? features.cloneNode(true) : ph("Feature grid")),
+    logoImg(logoBlack, "br__logo")), "4 · Benefits: six features, two rows of three"));
+
+  // Web sample
+  const w = $("#bp-web"); w.replaceChildren();
+  const page = h("div", { class: "wb sg", "data-theme": "light", id: "bp-web-page" });
+  const headerLogo = h("img", { alt: "Signifi", src: logoBlack?.url || "" });
+  page.append(
+    h("header", { class: "wb__header" }, h("div", { class: "wb__inner" }, headerLogo,
+      h("nav", { class: "wb__nav label", "aria-label": "Sample navigation" }, ["Products", "Solutions", "SignifiVISION™", "Company"].map((t) => h("a", { href: "#web" }, t))),
+      h("a", { class: "sg-btn sg-btn--primary sg-btn--sm", href: "#web" }, "Book a demo"))),
+    h("section", { class: "sg-hero" },
+      h("div", { class: "sg-hero__panel" }, logoImg(logoWhiteTag, "sg-hero__logo"),
+        h("div", {}, h("span", { class: "sg-eyebrow" }, "Enterprise device management"), h("h1", { class: "sg-hero__title" }, "Device Management Reimagined"),
+          h("p", { class: "sg-hero__intro" }, "Introducing the next generation of intelligent enterprise device management."),
+          h("p", { style: "margin:var(--space-5) 0 0" }, h("a", { class: "sg-btn sg-btn--dark", href: "#web" }, "Learn more")))),
+      photo(0) ? h("div", { class: "sg-hero__media", style: `background-image:url("${photo(0)}")`, role: "img", "aria-label": photos[0].name }) : ph("Photo")),
+    h("section", { class: "wb__section" }, h("div", { class: "wb__inner" },
+      h("div", { class: "sg-heading" }, h("span", { class: "sg-eyebrow" }, "HD Locker"), h("h2", { class: "sg-heading__title web-h1" }, "More devices per square foot.")),
+      stats ? stats.cloneNode(true) : null)),
+    h("section", { class: "wb__section", style: "background:var(--surface-alt)" }, h("div", { class: "wb__inner" },
+      h("div", { class: "sg-heading" }, h("span", { class: "sg-eyebrow" }, "Benefits"), h("h2", { class: "sg-heading__title web-h1" }, "We changed its economics.")),
+      features ? features.cloneNode(true) : null)),
+    h("section", { class: "wb__cta", "data-theme": "dark" }, h("div", { class: "wb__inner" },
+      h("h2", { class: "web-h1" }, "Simplified Access. Greater Control."),
+      h("a", { class: "sg-btn sg-btn--primary", href: "#web" }, "Book a demo"))),
+    h("footer", { class: "wb__footer", "data-theme": "dark" }, h("div", { class: "wb__inner" }, logoImg(logoRevTag),
+      h("nav", { class: "web-small", "aria-label": "Sample footer" }, ["Products", "Support", "Privacy", "Contact"].map((t) => h("a", { href: "#web" }, t))))));
+  w.append(page);
+  state.webLogos = { light: logoBlack?.url, dark: logoRev?.url, el: headerLogo };
+}
+
+/* ---------- theme toggles, nav ---------- */
+function wireToggles() {
+  document.querySelectorAll("[data-theme-toggle]").forEach((seg) => {
+    seg.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-value]"); if (!btn) return;
+      const theme = btn.dataset.value;
+      seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      if (seg.dataset.themeToggle === "components") {
+        state.compTheme = theme;
+        $("#components").setAttribute("data-theme", theme);
+        for (const f of state.frames) if (f.closest("#bp-components")) f.contentDocument?.documentElement.setAttribute("data-theme", theme);
+      } else {
+        const page = $("#bp-web-page"); if (page) page.setAttribute("data-theme", theme);
+        if (state.webLogos?.el) state.webLogos.el.src = (theme === "dark" ? state.webLogos.dark : state.webLogos.light) || state.webLogos.el.src;
+      }
+    });
+  });
+}
+function wireNav() {
+  const ol = $("#bp-nav-list");
+  const sections = [...document.querySelectorAll(".bp-section[data-nav]")];
+  for (const s of sections) ol.append(h("li", {}, h("a", { href: `#${s.id}`, "data-target": s.id }, s.dataset.nav)));
+  const links = [...ol.querySelectorAll("a")];
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) if (en.isIntersecting) links.forEach((a) => a.setAttribute("aria-current", String(a.dataset.target === en.target.id)));
+  }, { rootMargin: "-30% 0px -65% 0px" });
+  sections.forEach((s) => io.observe(s));
+}
+
+/* ---------- edit actions ---------- */
+function status(msg) { $("#bp-edit-status").textContent = msg; }
+function wireEditActions() {
+  $("#bp-export").addEventListener("click", () => {
+    const blob = new Blob([exportText()], { type: "text/css" });
+    const a = h("a", { href: URL.createObjectURL(blob), download: "tokens.css" });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    status("Downloaded tokens.css. Hand it to /signifi-marketing:update-knowledge.");
+  });
+  $("#bp-copy").addEventListener("click", async () => {
+    const text = diffText();
+    try { await navigator.clipboard.writeText(text); status("Diff copied."); }
+    catch { const ta = h("textarea", { style: "position:fixed;opacity:0" }); ta.value = text; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); status("Diff copied."); }
+  });
+  $("#bp-reset").addEventListener("click", () => { state.edits = {}; applyEdits(); status("All edits reset."); });
+  $("#bp-modal-close").addEventListener("click", () => $("#bp-modal").close());
+  $("#bp-modal").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+}
+
+/* ---------- start ---------- */
+function fail(where, err) {
+  const box = $(where); if (box) box.replaceChildren(h("div", { class: "bp-error" }, `Could not load: ${err.message || err}`));
+  console.warn(where, err);
+}
+async function main() {
+  wireNav(); wireToggles(); wireEditActions();
+  if (!DATA) {
+    const b = $("#bp-banner"); b.hidden = false;
+    b.innerHTML = "No brand data found. Run <code>python3 bin/build_brand_preview.py</code> from the plugin folder, then reload.";
+    return;
+  }
+  try {
+    state.text = cssText("tokens.css");
+    if (!state.text) throw new Error("tokens.css is not in preview-data.js");
+    const { decls, classes } = parseTokens(state.text);
+    state.decls = decls; state.classes = classes;
+    state.byKey = new Map(decls.map((d) => [d.key, d]));
+    try { const saved = JSON.parse(localStorage.getItem(STORE) || "{}"); for (const [k, v] of Object.entries(saved)) if (state.byKey.has(k) && v !== state.byKey.get(k).value) state.edits[k] = v; } catch {}
+    renderTokens();
+    applyEdits();
+  } catch (e) { fail("#bp-tokens", e); }
+  const fonts = cssText("components/bundle.css").match(/@import\s+url\(\s*["']?([^"')]+)["']?\s*\)/); if (fonts) state.fontsUrl = fonts[1];
+
+  const logosFolder = assetFolder(/logo/i);
+  const elementsFolder = assetFolder(/element/i);
+  const photoFolder = assetFolder(/photo/i);
+  const logos = folderFiles(logosFolder).filter((f) => isImage(f.name));
+  const elements = folderFiles(elementsFolder).filter((f) => isImage(f.name));
+  const photos = folderFiles(photoFolder).filter((f) => isImage(f.name));
+  // Order photos by where the folder README says they were used: "cover" first, then "panel N"
+  const photoNotes = (photoFolder && docText(`${photoFolder.folder}/README.md`)) || "";
+  const rank = (f) => { const line = photoNotes.split("\n").find((l) => l.includes(f.name)) || ""; return /cover/i.test(line) ? 1 : +(line.match(/panel\s*(\d+)/i)?.[1] || 99); };
+  photos.sort((a, b) => rank(a) - rank(b));
+
+  const tasks = [
+    renderRulebooks().then(({ books, texts }) => renderOverview(books, texts, logos, elements)).catch((e) => fail("#bp-tabpanels", e)),
+    renderAssets().catch((e) => fail("#bp-assets", e)),
+    renderComponents().catch((e) => fail("#bp-components", e)),
+    renderSlides().catch((e) => fail("#bp-slides", e)),
+    renderSamples(logos, photos).catch((e) => fail("#bp-brochure", e)),
+  ];
+  await Promise.all(tasks);
+  refreshEditUi();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+main();
+})();
+</script>
+</body>
+</html>
