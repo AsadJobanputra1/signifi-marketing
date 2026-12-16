@@ -14,6 +14,11 @@ Names are for internal documents only. Public material uses the label until the 
 | Micron | Vending and lockers on lab and fab floors | Micron | Yes (approved, `company/product.md`) |
 | NBCUniversal | — | — | Open |
 | Loblaw (Loblaws, PC Express) | Refrigerated BOPIS lockers for online grocery orders; source of guide P1 and P2 | A Canadian grocer | No: never the name, logo or URL without express written consent (call, 14 Dec 2026) |
+| Santander | ITAM: peripherals self-service across 4 sites (500–600 users per site); source of ITAM guide I1–I4 | Santander | Yes (Asad, 16 Dec 2026): results only with their scope (proof bank) |
+| ServiceNow | Runs Signifi lockers and vending for its own internal ITAM/ITSM (ITAM guide I5) | ServiceNow | Yes, name and logo (Asad, 16 Dec 2026): a customer use, not a partnership or endorsement; logo clearance open |
+| LinkedIn (via TD Synnex) | ITAM customer | LinkedIn | Yes, name and logo only (Asad, 16 Dec 2026); logo clearance open |
+| Google | ITAM customer | Google | Yes, name and logo only (Asad, 16 Dec 2026); logo clearance open |
+| Unisys | Partner (ITAM) | Unisys | Yes, as a partner, name and logo only (Asad, 16 Dec 2026); logo clearance open |
 
 ## Competition: Arc (ChargeItSpot)
 

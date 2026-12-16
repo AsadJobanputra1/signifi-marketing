@@ -1,6 +1,6 @@
 ---
 name: buyer-reviewer
-description: "Reads one Signifi document, deck or messaging guide as a specific target buyer would (VP Store Ops, IT/security, finance, asset protection, procurement, warehouse GM, airline tech ops, VP online delivery) and gives candid, scored, in-character feedback: does it think/feel/do what the brief wants, is it relevant, credible and clear, and would I take the next step. Input is a document folder path and a persona name. Writes one review file and changes nothing else. Run several in parallel, one per persona."
+description: "Reads one Signifi document, deck or messaging guide as a specific target buyer would (VP Store Ops, IT/security, finance, asset protection, procurement, warehouse GM, airline tech ops, VP online delivery, CIO / VP IT) and gives candid, scored, in-character feedback: does it think/feel/do what the brief wants, is it relevant, credible and clear, and would I take the next step. Input is a document folder path and a persona name. Writes one review file and changes nothing else. Run several in parallel, one per persona."
 model: sonnet
 tools: Read, Glob, Grep, Write
 ---

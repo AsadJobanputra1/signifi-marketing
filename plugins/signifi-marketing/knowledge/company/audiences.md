@@ -26,5 +26,6 @@ Full assumptions: `knowledge/sales-process/sales-process-icp.md`.
 | Warehouse site GM / VP Operations | Decides with IT | Scanners ready, throughput | Downtime at shift start | `knowledge/personas/warehouse-gm.md` |
 | VP / Product lead, Online Delivery (grocery) | Primary buyer; builds the case for finance | Delivery promise kept at peak, online order growth, partner service levels | Late, wrong and cancelled orders | `knowledge/personas/vp-online-delivery.md` |
 | Airline technical operations | Decides with quality and compliance | Traceability, aircraft ready | An audit finding | `knowledge/personas/airline-tech-ops.md` |
+| CIO / VP IT (IT Asset Management) | Primary buyer and sponsor; delegates evaluation to end-user computing and the service desk | Employees productive fast, IT hours back, every device accounted for, ServiceNow as the record | Another island of hardware to babysit | `knowledge/personas/cio-vp-it.md` (full ITAM committee: `product-lines/itam/messaging-guide.md`, Communication Pillars by Role) |
 
 Story at three heights: one store's bad morning → multiplied across the chain → a line on the P&L.

@@ -66,3 +66,22 @@ Full guide: `knowledge/product-lines/refrigerated-bopis-locker/messaging-guide.m
 | 05 | Intelligent operations, enterprise-grade security | "Every locker, every store, in view." |
 
 Never: the customer's name; "integrated with" a delivery app (say "works with"); "no doors" or "refrigerated room"; "ice-free"; "patent pending" or patented cooling; any ROI dollar figure, payback or price; HD Locker proof.
+
+## IT Asset Management (ITAM)
+
+Full guide: `knowledge/product-lines/itam/messaging-guide.md` (approved 2026-12-16). Its rules override the HD Locker lines above for this product.
+
+- **Headline / tagline:** Hardware in hand. Ticket closed. / Self-serve for employees. On the record for IT.
+- **Category:** self-serve IT hardware handoff, connected to your ITSM (Smart Lockers, Spark vending, the Tech Express Desk).
+- **Primary buyer:** CIO / VP IT (`knowledge/personas/cio-vp-it.md`).
+- **Proof line:** At Santander, a peripherals program saved 1,125 hours of employee downtime and a further 605 IT hours in a year across 4 sites (I1, I2; always with that scope).
+- **The ask:** "Give us 45 minutes with your head of end-user computing to map how a laptop swap and a new-hire kit move today."
+
+| # | Pillar | Tagline | Approved line |
+|---|---|---|---|
+| 01 | Higher service levels for your employees | Devices when people need them | "Drop it off. Pick up a loaner. Back to work." |
+| 02 | Less work for IT | IT spends time on real problems | "Load once. Let employees collect." |
+| 03 | Better asset accountability | A clear record of every device | "ServiceNow keeps the record. Signifi makes the handoff." |
+| 04 | Enterprise grade | Secure, with support at every site | "Built in-house. Supported worldwide." |
+
+Never: Santander's hours as laptop break-fix, loaner or onboarding results; I1 and I2 added together; "24/7 support"; the 90%+ remote-fix figure for anything but Spark; industry research (R1–R3) as Signifi proof; any price, TCO or payback figure; HD Locker or BOPIS proof.
