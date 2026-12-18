@@ -4,7 +4,7 @@ A Claude Code plugin that gives the Signifi marketing team a working agent team.
 
 The plugin holds the rules and the knowledge. **Everything you make goes to your work folder**, which you choose in `/signifi-marketing:setup` (default: your Downloads folder).
 
-Install it from the `signifi-marketing` marketplace (see the repo README):
+Install it from the `signifi-plugins` marketplace (see the repo README):
 
 ```
 Teammates you add to the repo can install the plugin with /plugin marketplace add AsadJobanputra1/signifi-marketing.

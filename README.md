@@ -1,6 +1,13 @@
-# Signifi marketing plugins
+# Signifi Plugins
 
-A Claude Code plugin marketplace for the Signifi marketing department. It holds one plugin today: **`signifi-marketing`**, an agent team for decks, brochures, one-pagers, case studies and messaging, with Signifi's positioning, proof and brand built in. See [plugins/signifi-marketing/README.md](plugins/signifi-marketing/README.md).
+The Signifi Claude Code plugin marketplace (`signifi-plugins`). Plugins:
+
+| Plugin | Status |
+|---|---|
+| `signifi-marketing` | Agent team for decks, brochures, one-pagers, case studies and messaging, with Signifi's positioning, proof and brand built in. See [plugins/signifi-marketing/README.md](plugins/signifi-marketing/README.md). |
+| `signifi-sales` | Placeholder, no commands yet |
+| `signifi-support` | Placeholder, no commands yet |
+| `signifi-sdm` | Placeholder, no commands yet |
 
 ## Install
 
@@ -8,7 +15,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add <path or git URL of this repo>
-/plugin install signifi-marketing@signifi-marketing
+/plugin install signifi-marketing@signifi-plugins
 ```
 
 Then restart Claude Code and run:
@@ -52,7 +59,7 @@ Examples of the marketplace source:
 ## Update
 
 ```
-/plugin marketplace update signifi-marketing
+/plugin marketplace update signifi-plugins
 ```
 
 Then restart Claude Code.
@@ -80,7 +87,10 @@ claude plugin validate .
 
 ```
 .claude-plugin/marketplace.json   the marketplace
-plugins/signifi-marketing/        the plugin (agents, skills, procedures, knowledge, brand, templates, bin)
+plugins/signifi-marketing/        marketing plugin (agents, skills, procedures, knowledge, brand, templates, bin)
+plugins/signifi-sales/            sales plugin (placeholder)
+plugins/signifi-support/          support plugin (placeholder)
+plugins/signifi-sdm/              SDM plugin (placeholder)
 ```
 
 Deliverables are never stored here. They live in each user's work folder.

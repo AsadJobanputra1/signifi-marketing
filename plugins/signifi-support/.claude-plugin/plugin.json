@@ -1,0 +1,13 @@
+{
+  "name": "signifi-support",
+  "version": "0.1.0",
+  "description": "Signifi Support plugin for Claude Code. Placeholder: no commands or agents yet.",
+  "author": {
+    "name": "Signifi"
+  },
+  "keywords": [
+    "signifi",
+    "support"
+  ],
+  "license": "UNLICENSED"
+}

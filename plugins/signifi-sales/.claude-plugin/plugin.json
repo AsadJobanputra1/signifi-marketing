@@ -1,0 +1,13 @@
+{
+  "name": "signifi-sales",
+  "version": "0.1.0",
+  "description": "Signifi Sales plugin for Claude Code. Placeholder: no commands or agents yet.",
+  "author": {
+    "name": "Signifi"
+  },
+  "keywords": [
+    "signifi",
+    "sales"
+  ],
+  "license": "UNLICENSED"
+}

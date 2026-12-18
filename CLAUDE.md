@@ -1,6 +1,6 @@
-# Signifi marketing plugins: maintainer notes
+# Signifi plugins: maintainer notes
 
-This repo is a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`) with one plugin, `plugins/signifi-marketing/`. Read `README.md`, then `plugins/signifi-marketing/README.md` and `plugins/signifi-marketing/WORKFLOW.md`.
+This repo is the `signifi-plugins` Claude Code plugin marketplace (`.claude-plugin/marketplace.json`). Plugins: `plugins/signifi-marketing/` (the only one with content), plus placeholders `signifi-sales`, `signifi-support` and `signifi-sdm`. The notes below are about the marketing plugin. Read `README.md`, then `plugins/signifi-marketing/README.md` and `plugins/signifi-marketing/WORKFLOW.md`.
 
 - **No deliverables here.** Decks, brochures and other work go to each user's work folder (`/signifi-marketing:setup`), never into this repo.
 - **Local files are the source of truth.** `plugins/signifi-marketing/knowledge/` and `plugins/signifi-marketing/brand/` have nothing remote behind them. Never add claude.ai links or a "sync from live doc" step.

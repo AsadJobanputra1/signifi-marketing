@@ -1,0 +1,13 @@
+{
+  "name": "signifi-sdm",
+  "version": "0.1.0",
+  "description": "Signifi SDM plugin for Claude Code. Placeholder: no commands or agents yet.",
+  "author": {
+    "name": "Signifi"
+  },
+  "keywords": [
+    "signifi",
+    "sdm"
+  ],
+  "license": "UNLICENSED"
+}

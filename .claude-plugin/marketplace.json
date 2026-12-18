@@ -1,8 +1,8 @@
 {
-  "name": "signifi-marketing",
-  "description": "Signifi marketing plugins for Claude Code",
+  "name": "signifi-plugins",
+  "description": "Signifi plugins for Claude Code: marketing, sales, support and SDM",
   "owner": {
-    "name": "Signifi Marketing"
+    "name": "Signifi"
   },
   "plugins": [
     {
@@ -10,7 +10,7 @@
       "source": "./plugins/signifi-marketing",
       "description": "Signifi marketing team: agent teams for decks, brochures, one-pagers, case studies and messaging guides, with Signifi's positioning, proof bank, personas, sales process and brand design system built in.",
       "author": {
-        "name": "Signifi Marketing"
+        "name": "Signifi"
       },
       "category": "productivity",
       "keywords": [
@@ -19,6 +19,45 @@
         "sales",
         "brand",
         "agent-teams"
+      ]
+    },
+    {
+      "name": "signifi-sales",
+      "source": "./plugins/signifi-sales",
+      "description": "Signifi Sales plugin for Claude Code. Placeholder: no commands or agents yet.",
+      "author": {
+        "name": "Signifi"
+      },
+      "category": "productivity",
+      "keywords": [
+        "signifi",
+        "sales"
+      ]
+    },
+    {
+      "name": "signifi-support",
+      "source": "./plugins/signifi-support",
+      "description": "Signifi Support plugin for Claude Code. Placeholder: no commands or agents yet.",
+      "author": {
+        "name": "Signifi"
+      },
+      "category": "productivity",
+      "keywords": [
+        "signifi",
+        "support"
+      ]
+    },
+    {
+      "name": "signifi-sdm",
+      "source": "./plugins/signifi-sdm",
+      "description": "Signifi SDM plugin for Claude Code. Placeholder: no commands or agents yet.",
+      "author": {
+        "name": "Signifi"
+      },
+      "category": "productivity",
+      "keywords": [
+        "signifi",
+        "sdm"
       ]
     }
   ]
