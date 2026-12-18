@@ -29,7 +29,7 @@ The main session is always the lead: agent teams can't nest, and teammates ignor
   STATUS.md                  portfolio board (program-manager)
   registry/deliverables.csv  every finished piece: type, product line, where the final file lives
   <slug>/                    one folder per piece
-    brief.md                 design brief, ≤750 words (templates/design-brief.md)
+    brief.md                 design brief (templates/design-brief.md)
     status.md                stage, tasks, claims, verdicts, change requests (templates/status.md)
     outline.md               narrative + slide/panel list mapped to pillars and proof
     copy.md                  every section's copy, proof and visual note; speaker notes for decks
@@ -76,7 +76,6 @@ Every command, procedure and agent follows these. Other files point here instead
 ## Stages (document)
 
 **0. Brief (lead).** Follow `procedures/brief.md`.
-- Keep it under 750 words.
 - Fill in: the objective, and whether the piece informs or persuades; one reader (role, segment, sales stage, their tension); think / feel / do; one message with up to three proofs; the value lever the piece pulls; the reviewers (see Rules); public, sales-only or internal; format; mandatories; approver.
 - Nothing is drafted until the brief passes its self-check and the user approves it.
 

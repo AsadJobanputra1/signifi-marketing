@@ -1,5 +1,5 @@
 # Design brief: <title>
-> Max 750 words. One reader, one message, one action. Fill every line; if you can't, the brief isn't ready. Owner · date · product line · deliverable type · due.
+> One reader, one message, one action. Fill every line; if you can't, the brief isn't ready. Owner · date · product line · deliverable type · due.
 
 ## 1. Objective
 **Business goal (one sentence):** <what changes for Signifi if this works, e.g. "VP Store Ops agrees to a store walk">

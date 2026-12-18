@@ -1,8 +1,8 @@
 # Procedure: brief
 
-The lead follows this to write a short, high-quality design brief (under 750 words) for any Signifi marketing or sales piece: deck, brochure, one-pager, case study, web page, email. `/signifi-marketing:write-collateral` uses it for new pieces, adapted pieces and brief-only requests, and when a change request alters the reader or the message.
+The lead follows this to write a complete, high-quality design brief for any Signifi marketing or sales piece: deck, brochure, one-pager, case study, web page, email. `/signifi-marketing:write-collateral` uses it for new pieces, adapted pieces and brief-only requests, and when a change request alters the reader or the message.
 
-A good brief is short and single-minded: one reader, one message, one action. It gives a real insight about the reader (a tension or a moment), not a demographic. It states the response we want: what they should think, feel and do. Everything else is support.
+A good brief is single-minded and scannable: one reader, one message, one action. It gives a real insight about the reader (a tension or a moment), not a demographic. It states the response we want: what they should think, feel and do. Everything else is support.
 
 1. **Work folder.** Read `work_folder` from `${CLAUDE_PLUGIN_DATA}/config.json`. If the file is missing, run `/signifi-marketing:setup` first. Pick a short slug (`one-pager-warehouse`). Create `<work>/<slug>/` and copy `${CLAUDE_PLUGIN_ROOT}/templates/status.md` there as `status.md`. If the folder already exists, ask before reusing it. When adapting an existing piece, start from its `brief.md` and change only what differs.
 
@@ -21,7 +21,7 @@ A good brief is short and single-minded: one reader, one message, one action. It
    - Ask the user only for the gaps that change the work: at most four questions, each with 2–3 options, using AskUserQuestion. Typical gaps: the reader, inform vs persuade, the next action, the feeling, public vs internal, a blocker reviewer.
 
 4. **Write `<work>/<slug>/brief.md`** from the template. Rules:
-   - **Under 750 words.** Count them: `wc -w <work>/<slug>/brief.md`. Cut adjectives and background first.
+   - **Complete before short.** Give the writer, designer and reviewers everything they need; cut repetition, not substance.
    - **Objective:** one sentence. Pick **Inform** or **Persuade**, not both.
    - **Reader:** one named role in one situation, with their tension in their own words. Use the guide's "before" lines; never invent a quote.
    - **Feel:** one emotion, and the concrete image that carries it.
@@ -41,5 +41,5 @@ A good brief is short and single-minded: one reader, one message, one action. It
 
 6. **Hand over.**
    - Set `status.md` to Stage `brief`.
-   - Show the user the brief, its word count, the reviewer list and the open items, and ask for approval.
+   - Show the user the brief, the reviewer list and the open items, and ask for approval.
    - The approved brief is the input for the build and for every reviewer.

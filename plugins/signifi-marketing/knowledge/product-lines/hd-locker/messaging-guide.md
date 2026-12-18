@@ -1,4 +1,4 @@
-> Signifi HD Locker messaging guide, version 2026-12-14. This file is the source of truth; change it with /signifi-marketing:update-knowledge.
+> Signifi HD Locker messaging guide, version 2026-12-16. This file is the source of truth; change it with /signifi-marketing:update-knowledge.
 
 
 # Signifi High-Density Locker Messaging Guide
@@ -214,6 +214,19 @@ More time for meaningful work |
 Free managers and employees from everyday device management tasks so they can focus on their core responsibilities. | 
 04 Economics
 The brochure's capacity bullet ("Higher storage density. More devices. Less floor space.") is the plain-language version of 01 Space Efficiency.
+## How it connects: software integration
+
+Every kiosk talks to the SignifiVISION platform. The platform is the one connection point to the customer's IT estate, so IT integrates once, not kiosk by kiosk.
+
+| Customer system | How it connects | What IT gets |
+|---|---|---|
+| Identity management | Kiosk log-in by SSO, through the customer's identity management system | Associates sign in with the credentials they already have; access follows the customer's own identity rules |
+| Reporting and BI | Vision Insights, part of the software platform | Dashboards, or the customer's own reporting portals, built on device, user and transaction data |
+| Help desk (ServiceNow) | Native Signifi ServiceNow app | Integration that works today, without custom build |
+| Other systems (ERP, asset management, other ITSM) | Signifi RESTful API | Locker activity feeds the systems of record |
+
+Use with IT and InfoSec buyers (pillar 05). Say "native ServiceNow app" only for ServiceNow. Do not name identity or reporting products as supported until confirmed (proof bank).
+
 ## Message by audience
 One story told at three heights: one store's bad morning, multiplied across the chain, showing up on the P&L.
  | 

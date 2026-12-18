@@ -33,7 +33,7 @@ Teammates don't see your conversation or the config. Every spawn prompt gives: t
 
 ## Stage by stage
 
-1. **Brief.** Create `<work>/<slug>/` with `status.md` from `templates/status.md`. Write `brief.md` with `procedures/brief.md` (≤750 words; one reader, inform or persuade, think/feel/do, one next action, the value lever, reviewers, public or internal). Ask the user only for what's missing, with AskUserQuestion. Show the reviewer list when the user approves the brief.
+1. **Brief.** Create `<work>/<slug>/` with `status.md` from `templates/status.md`. Write `brief.md` with `procedures/brief.md` (one reader, inform or persuade, think/feel/do, one next action, the value lever, reviewers, public or internal). Ask the user only for what's missing, with AskUserQuestion. Show the reviewer list when the user approves the brief.
 2. **Outline** (decks and documents over two pages). Write `outline.md`: section arc, then for each slide or panel its id, its job, its pillar, the proof row from `knowledge/company/proof-bank.md` and a layout ID (`<id>/<variant>` from `brand/slides/LAYOUTS.md`). Decks start from the structure and style the brief names (`brand/slides/STRUCTURES.md`, `STYLES.md`), which also set the length. Send it to `content` for a messaging check, then freeze it.
 3. **Team and tasks.** Spawn the subteam. Create tasks with owners and dependencies: the copy for a slide blocks its build, and all builds block review. Aim for 5–6 tasks per teammate.
 4. **Gate A.**
