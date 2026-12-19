@@ -7,7 +7,7 @@ The Signifi Claude Code plugin marketplace (`signifi-plugins`). Plugins:
 | `signifi-marketing` | Agent team for decks, brochures, one-pagers, case studies and messaging, with Signifi's positioning, proof and brand built in. See [plugins/signifi-marketing/README.md](plugins/signifi-marketing/README.md). |
 | `signifi-sales` | Placeholder, no commands yet |
 | `signifi-support` | Placeholder, no commands yet |
-| `signifi-sdm` | Placeholder, no commands yet |
+| `signifi-sdm` | Service Delivery Managers. Placeholder, no commands yet |
 
 ## Install
 

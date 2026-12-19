@@ -1,7 +1,7 @@
 {
   "name": "signifi-sdm",
   "version": "0.1.0",
-  "description": "Signifi SDM plugin for Claude Code. Placeholder: no commands or agents yet.",
+  "description": "Signifi plugin for Service Delivery Managers (SDM). Placeholder: no commands or agents yet.",
   "author": {
     "name": "Signifi"
   },

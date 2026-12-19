@@ -1,5 +1,5 @@
 # signifi-sdm
 
-The Signifi SDM plugin. It has no commands, agents or skills yet.
+The Signifi plugin for Service Delivery Managers (SDM). It has no commands, agents or skills yet.
 
 Install: `/plugin install signifi-sdm@signifi-plugins`
